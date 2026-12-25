@@ -1,0 +1,173 @@
+{
+ "schema": "wbs-setup",
+ "version": 1,
+ "modes": [
+  {
+   "id": "realistic",
+   "code": "R",
+   "label": "現実準拠",
+   "desc": "実在の自然・歴史・社会を土台にする。魔法や人外の候補は折りたたむ。"
+  },
+  {
+   "id": "alt_real",
+   "code": "A",
+   "label": "架空世界・現実寄り",
+   "desc": "国や歴史は架空、自然法則はおおむね現実。"
+  },
+  {
+   "id": "fantasy",
+   "code": "F",
+   "label": "ファンタジー",
+   "desc": "魔法・人外・神話などを含む世界。"
+  },
+  {
+   "id": "sf",
+   "code": "S",
+   "label": "SF・未来世界",
+   "desc": "未来技術や宇宙を軸にする世界。"
+  },
+  {
+   "id": "mixed",
+   "code": "X",
+   "label": "混合・自由設定",
+   "desc": "絞り込みをせず、すべての候補を表示する。"
+  }
+ ],
+ "levels": [
+  {
+   "n": 0,
+   "id": "mythic",
+   "label": "神話時代・先史時代"
+  },
+  {
+   "n": 1,
+   "id": "ancient",
+   "label": "古代"
+  },
+  {
+   "n": 2,
+   "id": "medieval",
+   "label": "中世"
+  },
+  {
+   "n": 3,
+   "id": "early_modern",
+   "label": "近世"
+  },
+  {
+   "n": 4,
+   "id": "industrial",
+   "label": "産業革命期・蒸気文明"
+  },
+  {
+   "n": 5,
+   "id": "modern",
+   "label": "近代"
+  },
+  {
+   "n": 6,
+   "id": "contemporary",
+   "label": "現代"
+  },
+  {
+   "n": 7,
+   "id": "near_future",
+   "label": "近未来"
+  },
+  {
+   "n": 8,
+   "id": "future",
+   "label": "未来・宇宙文明"
+  },
+  {
+   "n": 9,
+   "id": "post_collapse",
+   "label": "文明崩壊後"
+  }
+ ],
+ "levelSpecial": [
+  {
+   "id": "mixed",
+   "label": "文明混在"
+  },
+  {
+   "id": "free",
+   "label": "自由設定・未設定"
+  }
+ ],
+ "levelAxes": [
+  {
+   "id": "era",
+   "label": "時代の雰囲気",
+   "desc": "制度・服装・価値観の目安。"
+  },
+  {
+   "id": "tech",
+   "label": "技術水準",
+   "desc": "動力・医療・通信などの目安。時代とは独立に、複数選べる。"
+  }
+ ],
+ "specials": [
+  "魔法",
+  "異能",
+  "人外・異種族",
+  "神・精霊",
+  "怪異・呪術",
+  "超科学",
+  "人工生命",
+  "身体改造",
+  "異世界転移",
+  "独自の自然法則",
+  "独自の社会制度"
+ ],
+ "scales": [
+  {
+   "id": "facility",
+   "label": "施設・学校・集落"
+  },
+  {
+   "id": "city",
+   "label": "都市・地域"
+  },
+  {
+   "id": "nation",
+   "label": "国家"
+  },
+  {
+   "id": "continent",
+   "label": "大陸・複数国家"
+  },
+  {
+   "id": "planet",
+   "label": "世界全体・惑星"
+  },
+  {
+   "id": "cosmos",
+   "label": "複数世界・宇宙"
+  },
+  {
+   "id": "free",
+   "label": "自由設定"
+  }
+ ],
+ "densities": [
+  {
+   "id": "brief",
+   "n": 1,
+   "label": "簡易",
+   "desc": "短いAIチャット作品やアイデアの整理。"
+  },
+  {
+   "id": "standard",
+   "n": 2,
+   "label": "標準",
+   "desc": "小説やキャラクター作品の設定資料。"
+  },
+  {
+   "id": "full",
+   "n": 3,
+   "label": "詳細",
+   "desc": "長編、RPG、複数作品で共有する世界。"
+  }
+ ]
+}

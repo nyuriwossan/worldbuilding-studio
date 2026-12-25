@@ -1,0 +1,643 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "religion",
+ "no": "05",
+ "label": "宗教・神話",
+ "subcategories": [
+  {
+   "id": "religion.belief",
+   "label": "信仰のあり方",
+   "fields": [
+    {
+     "id": "religion.landscape",
+     "label": "信仰の分布",
+     "type": "single",
+     "density": 1,
+     "question": "社会全体で、信仰がどう並んでいるか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.landscape.one",
+       "label": "一つが圧倒的",
+       "hint": "信じていることより、信じないことに説明が要る。"
+      },
+      {
+       "id": "religion.landscape.plural",
+       "label": "複数が並び立つ",
+       "hint": "休日も食事の決まりも、隣の家と違う。"
+      },
+      {
+       "id": "religion.landscape.mixed",
+       "label": "混ざり合っている",
+       "hint": "婚礼と葬儀で別の作法を使い、誰も矛盾と思わない。"
+      },
+      {
+       "id": "religion.landscape.official",
+       "label": "国の宗教と庶民の信仰が別",
+       "hint": "表の儀式のあとに、台所で本当の祈りがある。"
+      },
+      {
+       "id": "religion.landscape.secular",
+       "label": "信仰は個人の問題",
+       "hint": "公の場で宗教を語らないことが、礼儀になる。"
+      },
+      {
+       "id": "religion.landscape.banned",
+       "label": "禁じられている",
+       "hint": "祈りの場が、別の施設に偽装される。"
+      }
+     ]
+    },
+    {
+     "id": "religion.influence",
+     "label": "信仰と政治の近さ",
+     "type": "single",
+     "density": 2,
+     "question": "教えが法や政策にどれだけ届くか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.influence.rule",
+       "label": "宗教者が治める",
+       "hint": "破門が、失職と同じ意味をもつ。"
+      },
+      {
+       "id": "religion.influence.legitimize",
+       "label": "統治者を認める役",
+       "hint": "戴冠や任命に、司祭の手が要る。"
+      },
+      {
+       "id": "religion.influence.advise",
+       "label": "相談役にとどまる",
+       "hint": "従う義務はないが、無視すると評判が落ちる。"
+      },
+      {
+       "id": "religion.influence.separate",
+       "label": "制度上は切り離す",
+       "hint": "境目の事例が、いつも裁判になる。"
+      },
+      {
+       "id": "religion.influence.oppose",
+       "label": "権力と対立",
+       "hint": "逃げ込んだ者を渡すかどうかで、緊張が走る。"
+      }
+     ]
+    },
+    {
+     "id": "religion.practice",
+     "label": "暮らしの中の信仰",
+     "type": "multi",
+     "density": 2,
+     "question": "普段の一日や一年に、どう現れるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.practice.daily",
+       "label": "毎日の祈り",
+       "hint": "仕事の手を止める時刻が決まっている。"
+      },
+      {
+       "id": "religion.practice.weekly",
+       "label": "定期の集まり",
+       "hint": "噂話と縁談も、ここでまとまる。"
+      },
+      {
+       "id": "religion.practice.ancestor",
+       "label": "先祖を祀る",
+       "hint": "家の中に、死者の席がある。"
+      },
+      {
+       "id": "religion.practice.nature",
+       "label": "山や木や水を拝む",
+       "hint": "開発の話が、信仰の話になる。"
+      },
+      {
+       "id": "religion.practice.spirit",
+       "label": "身の回りの精霊に供える",
+       "hint": "供え物が翌朝なくなる理由を、大人は言わない。"
+      },
+      {
+       "id": "religion.practice.charm",
+       "label": "お守り・まじない",
+       "hint": "信じていないと言う人も、捨てられずにいる。"
+      },
+      {
+       "id": "religion.practice.hero",
+       "label": "英雄・聖人を敬う",
+       "hint": "実際の人物像とのずれを、研究者だけが知っている。"
+      }
+     ]
+    },
+    {
+     "id": "religion.deities",
+     "label": "神々・敬われる存在",
+     "type": "table",
+     "density": 1,
+     "question": "一柱だけでも、名もない土地の神でもよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "名",
+      "司るもの",
+      "姿や印",
+      "性格の言い伝え",
+      "敬う人々"
+     ],
+     "naming": "deity"
+    }
+   ]
+  },
+  {
+   "id": "religion.faith",
+   "label": "信仰・宗教（宗教ごと）",
+   "fields": [
+    {
+     "id": "religion.faith_name",
+     "label": "宗教・信仰の名",
+     "type": "text",
+     "density": 1,
+     "question": "信者自身の呼び方と、外からの呼び方が違うこともある。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith",
+     "naming": "faith"
+    },
+    {
+     "id": "religion.deity_view",
+     "label": "神のとらえ方",
+     "type": "single",
+     "density": 1,
+     "question": "何を信じる教えか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith",
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.deity_view.poly",
+       "label": "多くの神々",
+       "hint": "職業や土地ごとに頼る神が違い、神々の仲も話題になる。"
+      },
+      {
+       "id": "religion.deity_view.mono",
+       "label": "唯一の神",
+       "hint": "正しさが一つなので、解釈の違いが分裂を生む。"
+      },
+      {
+       "id": "religion.deity_view.dual",
+       "label": "対立する二つの力",
+       "hint": "悪の側にも役割があると説く流れが、異端とされる。"
+      },
+      {
+       "id": "religion.deity_view.animism",
+       "label": "あらゆるものに宿る",
+       "hint": "道具の供養や、伐採前の挨拶が欠かせない。"
+      },
+      {
+       "id": "religion.deity_view.principle",
+       "label": "人格のない原理",
+       "hint": "祈る相手ではなく、従う道として語られる。"
+      },
+      {
+       "id": "religion.deity_view.living",
+       "label": "生きている人や存在",
+       "hint": "老いる姿、失敗する姿をどう説明するか。"
+      },
+      {
+       "id": "religion.deity_view.machine",
+       "label": "技術や機械への信仰",
+       "hint": "整備が儀式になり、仕様書が聖典になる。",
+       "modes": [
+        "sf",
+        "fantasy"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "religion.presence",
+     "label": "神や霊は実在するか",
+     "type": "single",
+     "density": 2,
+     "question": "信者の確信とは別に、作者としての答え。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith",
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.presence.real",
+       "label": "実在し介入する",
+       "hint": "奇跡が起きるぶん、起きなかったときの説明が要る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "religion.presence.distant",
+       "label": "実在するが沈黙",
+       "hint": "いつから黙ったのかが、教義の争点。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "religion.presence.unclear",
+       "label": "確かめようがない",
+       "hint": "信じる側と疑う側の、どちらにも読める。"
+      },
+      {
+       "id": "religion.presence.not",
+       "label": "実在しない",
+       "hint": "それでも救われる人がいることは、事実として残る。"
+      },
+      {
+       "id": "religion.presence.other",
+       "label": "別の何かが神と呼ばれている",
+       "hint": "古代の機械、強大な生き物、為政者の作り話など。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "religion.doctrine",
+     "label": "教えの中心",
+     "type": "longtext",
+     "density": 1,
+     "question": "何を善しとし、何から救うのか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith"
+    },
+    {
+     "id": "religion.afterlife_belief",
+     "label": "死後の考え方",
+     "type": "single",
+     "density": 2,
+     "question": "信者がどう信じているか。事実かどうかは「世界の基礎」で決める。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith",
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.afterlife_belief.paradise",
+       "label": "善い行いは楽園へ",
+       "hint": "葬儀が、残された者への励ましになる。"
+      },
+      {
+       "id": "religion.afterlife_belief.judge",
+       "label": "裁きを受ける",
+       "hint": "生前の貸し借りを清算する習慣がある。"
+      },
+      {
+       "id": "religion.afterlife_belief.rebirth",
+       "label": "生まれ変わる",
+       "hint": "今の境遇を、前世の結果と受け取る危うさもある。"
+      },
+      {
+       "id": "religion.afterlife_belief.ancestor",
+       "label": "先祖に加わる",
+       "hint": "家が絶えることが、死者にとっての災いになる。"
+      },
+      {
+       "id": "religion.afterlife_belief.merge",
+       "label": "大きなものへ還る",
+       "hint": "個人の墓を立てない。"
+      },
+      {
+       "id": "religion.afterlife_belief.none",
+       "label": "死後は語らない",
+       "hint": "今をどう生きるかだけを説く。"
+      }
+     ]
+    },
+    {
+     "id": "religion.clergy",
+     "label": "担い手",
+     "type": "multi",
+     "density": 2,
+     "question": "儀式を行い、教えを伝える人々。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith",
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.clergy.priest",
+       "label": "専門の聖職者",
+       "hint": "結婚や財産の制限が、家族の物語を生む。"
+      },
+      {
+       "id": "religion.clergy.monastic",
+       "label": "修道者",
+       "hint": "俗世を離れたはずの場所に、また社会ができる。"
+      },
+      {
+       "id": "religion.clergy.shaman",
+       "label": "霊と交わる者",
+       "hint": "選ばれるというより、逃れられない役目になる。"
+      },
+      {
+       "id": "religion.clergy.lay",
+       "label": "信徒の持ち回り",
+       "hint": "普段は農夫や商人で、儀式の日だけ衣を替える。"
+      },
+      {
+       "id": "religion.clergy.hereditary",
+       "label": "世襲の家",
+       "hint": "信仰心のない跡取りが、最も詳しい。"
+      },
+      {
+       "id": "religion.clergy.oracle",
+       "label": "神託を伝える者",
+       "hint": "言葉を解釈する係のほうが、力を持つ。"
+      }
+     ]
+    },
+    {
+     "id": "religion.rites",
+     "label": "儀式と行事",
+     "type": "multi",
+     "density": 2,
+     "question": "信者の一生と一年を区切るもの。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith",
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.rites.initiation",
+       "label": "入信・成人の儀",
+       "hint": "戻れない線を越えたことを、周囲が確認する。"
+      },
+      {
+       "id": "religion.rites.pilgrimage",
+       "label": "巡礼",
+       "hint": "道中の宿と土産物屋が、信仰で食べている。"
+      },
+      {
+       "id": "religion.rites.fast",
+       "label": "断食・節制",
+       "hint": "明けた日の食卓が、一年で最も楽しい。"
+      },
+      {
+       "id": "religion.rites.confession",
+       "label": "告白・懺悔",
+       "hint": "秘密を知る者の、重さと危うさ。"
+      },
+      {
+       "id": "religion.rites.sacrifice",
+       "label": "供え物・奉納",
+       "hint": "何を捧げるかで、豊かさと残酷さの基準が見える。"
+      },
+      {
+       "id": "religion.rites.purify",
+       "label": "清め",
+       "hint": "穢れとされたものが、人なのか物なのかを決めておく。"
+      },
+      {
+       "id": "religion.rites.exorcism",
+       "label": "祓い・鎮め",
+       "hint": "効いたかどうかより、行われたことに意味がある。"
+      }
+     ]
+    },
+    {
+     "id": "religion.taboo",
+     "label": "禁忌",
+     "type": "multi",
+     "density": 2,
+     "question": "破ると何が起きるかまで決めると、場面になる。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "entity": "faith",
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.taboo.food",
+       "label": "食べてはならないもの",
+       "hint": "旅先と、縁談の席で問題になる。"
+      },
+      {
+       "id": "religion.taboo.word",
+       "label": "口にしてはならない言葉",
+       "hint": "言い換えの語が、いつのまにか日常語になる。"
+      },
+      {
+       "id": "religion.taboo.place",
+       "label": "入ってはならない場所",
+       "hint": "誰が入れるのかに、権力が出る。"
+      },
+      {
+       "id": "religion.taboo.day",
+       "label": "してはならない日",
+       "hint": "急病人や出産は、待ってくれない。"
+      },
+      {
+       "id": "religion.taboo.touch",
+       "label": "触れてはならない人や物",
+       "hint": "役目としてそれに触れる人々の、立場。"
+      },
+      {
+       "id": "religion.taboo.image",
+       "label": "像や絵にしてはならない",
+       "hint": "記録がないため、姿の説が分かれている。"
+      }
+     ]
+    },
+    {
+     "id": "religion.sacred_place",
+     "label": "聖地・聖なる物",
+     "type": "text",
+     "density": 2,
+     "question": "場所、器物、遺骸など。所有をめぐる争いも含めて。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith",
+     "naming": "facility"
+    },
+    {
+     "id": "religion.organization",
+     "label": "組織の形",
+     "type": "single",
+     "density": 3,
+     "question": "信者のまとまり方。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith",
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.organization.hierarchy",
+       "label": "階層のある教団",
+       "hint": "人事と相続の争いは、王家と変わらない。"
+      },
+      {
+       "id": "religion.organization.local",
+       "label": "各地が独立",
+       "hint": "同じ教えのはずが、隣の村では別物になっている。"
+      },
+      {
+       "id": "religion.organization.order",
+       "label": "修道会・騎士団をもつ",
+       "hint": "武力や病院を持つ教団は、国の中の国になる。"
+      },
+      {
+       "id": "religion.organization.network",
+       "label": "地下の連絡網",
+       "hint": "互いの本名を知らない。"
+      },
+      {
+       "id": "religion.organization.none",
+       "label": "組織をもたない",
+       "hint": "教祖も本部もなく、習慣だけが続く。"
+      }
+     ]
+    },
+    {
+     "id": "religion.schism",
+     "label": "内部の対立",
+     "type": "text",
+     "density": 3,
+     "question": "解釈の違い、改革派と保守派、聖地の管理権など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "faith"
+    }
+   ]
+  },
+  {
+   "id": "religion.myth",
+   "label": "神話と世界観",
+   "fields": [
+    {
+     "id": "religion.creation",
+     "label": "世界の始まりの物語",
+     "type": "multi",
+     "density": 2,
+     "question": "人々が語る創世。事実かどうかは問わない。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.creation.birth",
+       "label": "神々から生まれた",
+       "hint": "王家が、その血を引くと主張する。"
+      },
+      {
+       "id": "religion.creation.corpse",
+       "label": "大いなるものの亡骸",
+       "hint": "山は骨、川は血。掘ることが冒涜になる。"
+      },
+      {
+       "id": "religion.creation.craft",
+       "label": "作り手が形づくった",
+       "hint": "作り手に失敗作があったという異説が残る。"
+      },
+      {
+       "id": "religion.creation.dream",
+       "label": "誰かの夢",
+       "hint": "目覚めたら終わる、という不安が底にある。"
+      },
+      {
+       "id": "religion.creation.war",
+       "label": "戦いの結果",
+       "hint": "敗れた側の神が、今は魔と呼ばれている。"
+      },
+      {
+       "id": "religion.creation.arrival",
+       "label": "よそから来た",
+       "hint": "旅立った元の土地が、楽園として語られる。"
+      },
+      {
+       "id": "religion.creation.none",
+       "label": "特に語らない",
+       "hint": "始まりを問うこと自体が、子どもっぽいとされる。"
+      }
+     ]
+    },
+    {
+     "id": "religion.prophecy",
+     "label": "予言と終末観",
+     "type": "single",
+     "density": 3,
+     "question": "未来について、共有されている語り。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "religion.prophecy.hero",
+       "label": "救う者が現れる",
+       "hint": "名乗る者が多すぎて、本物が信じてもらえない。"
+      },
+      {
+       "id": "religion.prophecy.doom",
+       "label": "滅びの日が来る",
+       "hint": "備える者、享楽に走る者、煽って儲ける者。"
+      },
+      {
+       "id": "religion.prophecy.cycle",
+       "label": "同じことが繰り返す",
+       "hint": "前回の記録を持つ者が、次の備えを握る。"
+      },
+      {
+       "id": "religion.prophecy.vague",
+       "label": "どうとでも読める",
+       "hint": "事件のたびに、予言だったことになる。"
+      }
+     ]
+    },
+    {
+     "id": "religion.relation",
+     "label": "信仰どうしの関係",
+     "type": "table",
+     "density": 2,
+     "question": "共存・競合・弾圧・習合など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "信仰A",
+      "信仰B",
+      "関係",
+      "きっかけ"
+     ]
+    }
+   ]
+  }
+ ]
+}

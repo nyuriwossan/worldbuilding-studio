@@ -1,0 +1,394 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "history",
+ "no": "20",
+ "label": "歴史・伝承",
+ "subcategories": [
+  {
+   "id": "history.eras",
+   "label": "時代区分（時代ごと）",
+   "fields": [
+    {
+     "id": "history.er_name",
+     "label": "時代の名",
+     "type": "text",
+     "density": 1,
+     "question": "後の世が付けた名か、当時の呼び名か。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "era",
+     "naming": "term"
+    },
+    {
+     "id": "history.er_span",
+     "label": "始まりと終わり",
+     "type": "text",
+     "density": 1,
+     "question": "年号でも「祖父の頃まで」でもよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "era"
+    },
+    {
+     "id": "history.er_feature",
+     "label": "どんな時代か",
+     "type": "longtext",
+     "density": 1,
+     "question": "暮らし、支配者、流行、恐れられていたもの。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "era"
+    },
+    {
+     "id": "history.er_order",
+     "label": "古い順の番号",
+     "type": "number",
+     "density": 2,
+     "question": "数字が小さいほど古い。年表と適用時期の並べ替えに使う。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "era"
+    }
+   ]
+  },
+  {
+   "id": "history.shape",
+   "label": "歴史の流れ",
+   "fields": [
+    {
+     "id": "history.now",
+     "label": "今に至る大きな流れ",
+     "type": "multi",
+     "density": 1,
+     "question": "現在の空気を作った、過去の型。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "history.now.postwar",
+       "label": "大きな戦の後",
+       "hint": "傷の残る人と、知らない世代が同居する。"
+      },
+      {
+       "id": "history.now.revolution",
+       "label": "体制が変わった後",
+       "hint": "昔の肩書きで、つい呼んでしまう。"
+      },
+      {
+       "id": "history.now.peace",
+       "label": "長い平和",
+       "hint": "戦い方を知る者が、いない。"
+      },
+      {
+       "id": "history.now.ruin",
+       "label": "古い文明の跡の上",
+       "hint": "遺跡の石で、家が建っている。"
+      },
+      {
+       "id": "history.now.restore",
+       "label": "失われたものを取り戻す途中",
+       "hint": "何を戻さないかで、意見が割れる。"
+      },
+      {
+       "id": "history.now.migrate",
+       "label": "移り住んだ人々の土地",
+       "hint": "元の住民の話は、式典では触れない。"
+      },
+      {
+       "id": "history.now.disaster",
+       "label": "災害からの復興",
+       "hint": "慰霊碑の高さまで、水が来た。"
+      },
+      {
+       "id": "history.now.plague",
+       "label": "疫病の記憶",
+       "hint": "抱擁の代わりの挨拶が、残っている。"
+      },
+      {
+       "id": "history.now.innovation",
+       "label": "急な技術の変化",
+       "hint": "親の仕事が、博物館にある。"
+      }
+     ]
+    },
+    {
+     "id": "history.turning",
+     "label": "歴史の転換点",
+     "type": "longtext",
+     "density": 1,
+     "question": "それがなければ、今の世界はなかった出来事。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "history.event",
+   "label": "出来事（出来事ごと）",
+   "fields": [
+    {
+     "id": "history.ev_name",
+     "label": "出来事の名",
+     "type": "text",
+     "density": 1,
+     "question": "勝った側と負けた側で、名が違うことがある。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "event",
+     "naming": "term"
+    },
+    {
+     "id": "history.ev_kind",
+     "label": "種類",
+     "type": "single",
+     "density": 1,
+     "question": "何が起きたか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "event",
+     "axis": "era",
+     "options": [
+      {
+       "id": "history.ev_kind.founding",
+       "label": "建国・誕生",
+       "hint": "日付が、後から決められている。"
+      },
+      {
+       "id": "history.ev_kind.war",
+       "label": "戦争・争い",
+       "hint": "始まりの理由が、教科書と違う。"
+      },
+      {
+       "id": "history.ev_kind.disaster",
+       "label": "災害・事故",
+       "hint": "前触れを伝えた者がいた。"
+      },
+      {
+       "id": "history.ev_kind.reform",
+       "label": "改革・革命",
+       "hint": "成功した後の、仲間割れ。"
+      },
+      {
+       "id": "history.ev_kind.discovery",
+       "label": "発見・発明",
+       "hint": "名を残さなかった、協力者がいる。"
+      },
+      {
+       "id": "history.ev_kind.migration",
+       "label": "移住・追放",
+       "hint": "置いてきた物の、一覧。"
+      },
+      {
+       "id": "history.ev_kind.death",
+       "label": "誰かの死",
+       "hint": "本当に、死んだのか。"
+      },
+      {
+       "id": "history.ev_kind.treaty",
+       "label": "約束・条約",
+       "hint": "署名した部屋が、残っている。"
+      },
+      {
+       "id": "history.ev_kind.supernatural",
+       "label": "超常の出来事",
+       "hint": "見た者の証言が、そろいすぎている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "history.ev_when",
+     "label": "時期",
+     "type": "text",
+     "density": 1,
+     "question": "いつ、何年前か。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "event"
+    },
+    {
+     "id": "history.ev_what",
+     "label": "何が起きたか",
+     "type": "longtext",
+     "density": 1,
+     "question": "事実として起きたこと。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "event"
+    },
+    {
+     "id": "history.ev_said",
+     "label": "人々にどう伝わっているか",
+     "type": "longtext",
+     "density": 2,
+     "question": "公式の話、噂、歌。事実とのずれを書く。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "event"
+    },
+    {
+     "id": "history.ev_effect",
+     "label": "今に残る影響",
+     "type": "text",
+     "density": 1,
+     "question": "法律、習慣、地名、傷跡、恨み。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "event"
+    },
+    {
+     "id": "history.ev_who",
+     "label": "関わった者",
+     "type": "text",
+     "density": 2,
+     "question": "国、組織、人物。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "event"
+    }
+   ]
+  },
+  {
+   "id": "history.memory",
+   "label": "記憶と記録",
+   "fields": [
+    {
+     "id": "history.record",
+     "label": "歴史の残り方",
+     "type": "multi",
+     "density": 2,
+     "question": "過去を、どうやって知るか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "history.record.official",
+       "label": "公の歴史書",
+       "hint": "余白に、誰かの書き込みがある。"
+      },
+      {
+       "id": "history.record.oral",
+       "label": "語り継ぎ",
+       "hint": "孫にだけ、話したこと。"
+      },
+      {
+       "id": "history.record.faith",
+       "label": "宗教の伝承",
+       "hint": "史実と教訓が、溶け合っている。"
+      },
+      {
+       "id": "history.record.song",
+       "label": "歌や芝居",
+       "hint": "悪役の名が、本名のまま。"
+      },
+      {
+       "id": "history.record.relic",
+       "label": "遺物や遺跡",
+       "hint": "用途の分からない部屋がある。"
+      },
+      {
+       "id": "history.record.witness",
+       "label": "当時を知る者",
+       "hint": "記憶が、少しずつ都合よくなる。"
+      },
+      {
+       "id": "history.record.secret",
+       "label": "禁じられた記録",
+       "hint": "写しの写しが、出回っている。"
+      }
+     ]
+    },
+    {
+     "id": "history.distort",
+     "label": "歴史のゆがみ",
+     "type": "multi",
+     "density": 2,
+     "question": "伝えられていることと、事実の差。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "history.distort.erased",
+       "label": "消された出来事",
+       "hint": "年表に、不自然な空白がある。"
+      },
+      {
+       "id": "history.distort.glorified",
+       "label": "美化された英雄",
+       "hint": "子孫が、いちばん困っている。"
+      },
+      {
+       "id": "history.distort.disputed",
+       "label": "史料が食い違う",
+       "hint": "どちらも、嘘は書いていない。"
+      },
+      {
+       "id": "history.distort.forgotten",
+       "label": "ただ忘れられた",
+       "hint": "隠した者は、誰もいなかった。"
+      },
+      {
+       "id": "history.distort.altered",
+       "label": "過去そのものが変えられた",
+       "hint": "違う記憶をもつ人が、まれにいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "history.legend",
+     "label": "有名な伝説",
+     "type": "table",
+     "density": 1,
+     "question": "子どもの寝物語から、国の神話まで。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "題",
+      "あらすじ",
+      "信じている人",
+      "本当のところ"
+     ]
+    },
+    {
+     "id": "history.ruins",
+     "label": "遺跡と遺物",
+     "type": "text",
+     "density": 2,
+     "question": "場所、守る者、狙う者。",
+     "allowFree": false,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "naming": "facility"
+    }
+   ]
+  }
+ ]
+}

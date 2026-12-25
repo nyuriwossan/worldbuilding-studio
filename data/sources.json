@@ -1,0 +1,581 @@
+{
+ "schema": "wbs-sources",
+ "note": "各AI調査が挙げた出典の一覧。unverifiedは、本プロジェクトで内容を確かめていないもの。辞書の選択肢と説明文は創作用の提案(basis: creative)で、個別の出典による裏付けを示すものではない。",
+ "sources": [
+  {
+   "id": "muse-SRC01",
+   "title": "ファイナルファンタジーシリーズ",
+   "url": "https://ja.wikipedia.org/wiki/ファイナルファンタジーシリーズ",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC02",
+   "title": "ドラゴンクエストシリーズ",
+   "url": "https://ja.everybodywiki.com/index.php?title=%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA&oldid=522075",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC03",
+   "title": "Sa・Gaシリーズ",
+   "url": "https://www.weblio.jp/content/Sa%E3%83%BBGa%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC04",
+   "title": "テイルズ オブ シリーズ",
+   "url": "https://ja.wikipedia.org/wiki/%E3%83%86%E3%82%A4%E3%83%AB%E3%82%BA_%E3%82%AA%E3%83%96_%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC05",
+   "title": "ファイアーエムブレム",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%83%BC%E3%82%A8%E3%83%A0%E3%83%96%E3%83%AC%E3%83%A0&oldid=108074817",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC06",
+   "title": "幻想水滸伝シリーズの世界観",
+   "url": "https://ja.wikipedia.org/wiki/%E5%B9%BB%E6%83%B3%E6%B0%B4%E6%BB%B8%E4%BC%9D%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA%E3%81%AE%E4%B8%96%E7%95%8C%E8%A6%B3",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC07",
+   "title": "OCTOPATH TRAVELER",
+   "url": "https://ja.wikipedia.org/wiki/OCTOPATH_TRAVELER",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC08",
+   "title": "ゼノブレイド",
+   "url": "https://ja.wikipedia.org/wiki/%E3%82%BC%E3%83%8E%E3%83%96%E3%83%AC%E3%82%A4%E3%83%89",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC09",
+   "title": "The Elder Scrolls Currency",
+   "url": "https://www.gamemall.org/en/games/wiki-library/the-elder-scrolls-lore/currency-b4b364226f70",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC10",
+   "title": "Warcraft races",
+   "url": "https://dotesports.com/wow/news/all-races-in-world-of-warcraft",
+   "kind": "ゲーム情報サイト",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC11",
+   "title": "D&D Coins",
+   "url": "https://roll20.net/compendium/dnd5e/Rules:Coins?expansion=32231",
+   "kind": "専門資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC12",
+   "title": "Fallout Bottle cap",
+   "url": "https://fallout.fandom.com/wiki/Bottle_cap",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC13",
+   "title": "Cyberpunk 2077 FAQ",
+   "url": "https://www.powerpyx.com/cyberpunk-2077-faq-all-info-known-so-far/",
+   "kind": "ゲーム情報サイト",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC14",
+   "title": "牧場物語 ミネラルタウンのなかまたち",
+   "url": "https://ja.wikipedia.org/wiki/%E7%89%A7%E5%A0%B4%E7%89%A9%E8%AA%9E_%E3%83%9F%E3%83%8D%E3%83%A9%E3%83%AB%E3%82%BF%E3%82%A6%E3%83%B3%E3%81%AE%E3%81%AA%E3%81%8B%E3%81%BE%E3%81%9F%E3%81%A1",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC15",
+   "title": "Rune Factory series",
+   "url": "https://boardgamegeek.com/videogameseries/10241/rune-factory",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC16",
+   "title": "Roman Society",
+   "url": "https://human.libretexts.org/@api/deki/pages/467036/pdf/9.6%253A%2bRoman%2bSociety.pdf",
+   "kind": "専門資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC17",
+   "title": "Merchant guild",
+   "url": "https://en.wikipedia.org/wiki/Merchant_Guild",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC18",
+   "title": "中世と江戸時代の旅行",
+   "url": "https://note.com/rosy_thyme5446/n/n5abf88cd87fa",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC19",
+   "title": "産業革命",
+   "url": "https://manapedia.jp/m/text/10593",
+   "kind": "専門資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC20",
+   "title": "令和7年版情報通信白書",
+   "url": "https://www.soumu.go.jp/main_content/001019264.pdf?ct_p2056i86409db80a=1.1.365.DDxHIl_ABvLNYpPF.365.DDxHIl_ABvLNYpPF.DDxHIl_ABvLNYpPF.null&",
+   "kind": "公式公開資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC21",
+   "title": "テイルズ オブ ゼスティリア世界観特集",
+   "url": "https://blog.ja.playstation.com/2015/01/09/20150109-toz/",
+   "kind": "公式系特集",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC22",
+   "title": "牧場物語 再会のミネラルタウン",
+   "url": "https://blog.ja.playstation.com/2021/11/25/20211125-saikai/",
+   "kind": "公式系特集",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC23",
+   "title": "ゼノブレイド GAME Watch",
+   "url": "http://game.watch.impress.co.jp/docs/review/381880.html",
+   "kind": "ゲーム情報サイト",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "muse-SRC24",
+   "title": "Fallout Currency",
+   "url": "https://fallout.fandom.com/wiki/Currency",
+   "kind": "二次資料",
+   "reportedBy": "Muse",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-1",
+   "title": "",
+   "url": "https://press.na.square-enix.com/FINAL-FANTASY-IVS-TIMELESS-STORY-AND-DYNAMIC-BATTLES-COME-TO-LIFE-ON-S",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-2",
+   "title": "",
+   "url": "https://www.square-enix-games.com/news/introduction-to-saga",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-3",
+   "title": "",
+   "url": "https://www.bandainamcoent.com/games/tales-of-arise",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-4",
+   "title": "",
+   "url": "https://www.nintendo.com/en-gb/News/2016/May/Choose-the-family-that-raised-you-or-side-with-your-true-homeland-when-Fire-Emblem-Fates-launches-in-Europe-this-Friday-1107452.html",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-5",
+   "title": "",
+   "url": "https://www.konami.com/games/suikoden/en/history",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-6",
+   "title": "",
+   "url": "https://www.nintendo.com/ph/switch/agy7/index.html",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-7",
+   "title": "",
+   "url": "https://www.nintendo.com/en-gb/News/2017/July/Get-up-to-speed-on-Xenoblade-Chronicles-2-s-world-and-combat--1244128.html",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-8",
+   "title": "",
+   "url": "https://www.nintendo.com/jp/fe/en/history/index.html",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-9",
+   "title": "",
+   "url": "https://www.konami.com/games/suikoden/en/",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-10",
+   "title": "",
+   "url": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/equipment",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-11",
+   "title": "",
+   "url": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/adventuring",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-12",
+   "title": "",
+   "url": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spellcasting",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-13",
+   "title": "",
+   "url": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/races",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-14",
+   "title": "",
+   "url": "https://worldofwarcraft.blizzard.com/game/races",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-15",
+   "title": "",
+   "url": "https://worldofwarcraft.blizzard.com/game/classes/shaman",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-16",
+   "title": "",
+   "url": "https://en.uesp.net/wiki/Lore:Calendar",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-17",
+   "title": "",
+   "url": "https://en.uesp.net/wiki/Lore:Currency",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-18",
+   "title": "",
+   "url": "https://fallout.bethesda.net/en/fallout-franchise",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-19",
+   "title": "",
+   "url": "https://rtalsoriangames.com/cyberpunk/",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-20",
+   "title": "",
+   "url": "https://rtalsoriangames.com/2020/11/06/cyberpunk-red-alert-the-economy/",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-21",
+   "title": "",
+   "url": "https://marvelousgames.com/games/story-of-seasons-a-wonderful-life",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-22",
+   "title": "",
+   "url": "https://manuals.marvelousgames.com/sosawl/nsw/17/index.html",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-23",
+   "title": "",
+   "url": "https://marvelousgames.com/games/story-of-seasons-grand-bazaar",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-24",
+   "title": "",
+   "url": "https://marvelousgames.com/games/story-of-seasons-pioneers-of-olive-town",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-25",
+   "title": "",
+   "url": "https://marvelousgames.com/news/calling-all-rangers-rune-factory-5-is-now-available-on-steam-with-a-10-discount",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-26",
+   "title": "",
+   "url": "https://www.bokumono.com/series/runefactory/news.html",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-27",
+   "title": "",
+   "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/literacy.html",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "claims_rechecked",
+   "checkedAt": "2026-12-25",
+   "checkMethod": "ページを取得し、読み取り役のAIに該当箇所を報告させて照合（人による全文確認ではない）",
+   "finding": "古代エジプトの識字率1〜5%という推定は証拠が限られ、都市では高かった可能性があること、読み書きに段階があることを確認。",
+   "informs": [
+    "work.literacy_step"
+   ]
+  },
+  {
+   "id": "manus-28",
+   "title": "",
+   "url": "https://www.penn.museum/sites/expedition/roman-aqueducts/",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "claims_rechecked",
+   "checkedAt": "2026-12-25",
+   "checkMethod": "ページを取得し、読み取り役のAIに該当箇所を報告させて照合（人による全文確認ではない）",
+   "finding": "アッピア水道が紀元前312年に提案され、ほぼ地下を通り、一日推定54,750立方メートルを運んだという記述を確認。",
+   "informs": [
+    "housing.water"
+   ]
+  },
+  {
+   "id": "manus-29",
+   "title": "",
+   "url": "https://www.cambridge.org/core/journals/urban-history/article/king-of-dirt-public-health-and-sanitation-in-late-medieval-ghent/B730B9F9E0B88C4D88B9607BF36A73EA",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-30",
+   "title": "",
+   "url": "https://mappinghistory.uoregon.edu/english/EU/EU11-00.html",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-31",
+   "title": "",
+   "url": "https://www.loc.gov/classroom-materials/industrial-revolution-in-the-united-states/",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "claims_rechecked",
+   "checkedAt": "2026-12-25",
+   "checkMethod": "ページを取得し、読み取り役のAIに該当箇所を報告させて照合（人による全文確認ではない）",
+   "finding": "初期の工場が水力に頼り、立地が偏ったという記述を確認。",
+   "informs": [
+    "technology.power_limit"
+   ]
+  },
+  {
+   "id": "manus-32",
+   "title": "",
+   "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "unverified"
+  },
+  {
+   "id": "manus-33",
+   "title": "",
+   "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/global-drinking-water.html",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "claims_rechecked",
+   "checkedAt": "2026-12-25",
+   "checkMethod": "ページを取得し、読み取り役のAIに該当箇所を報告させて照合（人による全文確認ではない）",
+   "finding": "飲料水の区分（敷地内・往復30分以内・30分超・未改善・地表水）を確認。",
+   "informs": [
+    "housing.water",
+    "housing.water_time"
+   ]
+  },
+  {
+   "id": "manus-34",
+   "title": "",
+   "url": "https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx",
+   "kind": "記載なし",
+   "reportedBy": "Manus",
+   "status": "claims_rechecked",
+   "checkedAt": "2026-12-25",
+   "checkMethod": "ページを取得し、読み取り役のAIに該当箇所を報告させて照合（人による全文確認ではない）",
+   "finding": "2025年の利用者約60億人、都市85%・農村58%、高所得国94%・低所得国23%を確認。",
+   "informs": [
+    "transport.co_spread"
+   ]
+  },
+  {
+   "id": "copilot-S01",
+   "title": "",
+   "url": "https://finalfantasy.com/titles/finalfantasy6/",
+   "kind": "記載なし",
+   "reportedBy": "Copilot",
+   "status": "unverified"
+  },
+  {
+   "id": "copilot-S02",
+   "title": "",
+   "url": "https://jp.finalfantasy.com/titles/finalfantasy7/",
+   "kind": "記載なし",
+   "reportedBy": "Copilot",
+   "status": "unverified"
+  },
+  {
+   "id": "copilot-S03",
+   "title": "",
+   "url": "https://www.dndbeyond.com/sources/dnd/br-2024/character-origins",
+   "kind": "記載なし",
+   "reportedBy": "Copilot",
+   "status": "unverified"
+  },
+  {
+   "id": "copilot-S04",
+   "title": "",
+   "url": "https://en.uesp.net/wiki/Lore:Races",
+   "kind": "記載なし",
+   "reportedBy": "Copilot",
+   "status": "unverified"
+  },
+  {
+   "id": "copilot-S05",
+   "title": "",
+   "url": "https://databank.worldbank.org/",
+   "kind": "記載なし",
+   "reportedBy": "Copilot",
+   "status": "unverified"
+  },
+  {
+   "id": "copilot-S06",
+   "title": "",
+   "url": "https://www.copyright.gov/help/faq/faq-general.html",
+   "kind": "記載なし",
+   "reportedBy": "Copilot",
+   "status": "unverified"
+  },
+  {
+   "id": "copilot-S07",
+   "title": "",
+   "url": "https://finalfantasy.com/titles/finalfantasy1/",
+   "kind": "記載なし",
+   "reportedBy": "Copilot",
+   "status": "unverified"
+  },
+  {
+   "id": "copilot-S08",
+   "title": "",
+   "url": "https://www.dndbeyond.com/sources/dnd/br-2024",
+   "kind": "記載なし",
+   "reportedBy": "Copilot",
+   "status": "unverified"
+  },
+  {
+   "id": "grok-1",
+   "title": "Final Fantasy Wiki",
+   "url": "https://finalfantasy.fandom.com/",
+   "kind": "二次資料",
+   "reportedBy": "Grok",
+   "status": "unverified"
+  },
+  {
+   "id": "grok-2",
+   "title": "UESP Wiki",
+   "url": "https://en.uesp.net/",
+   "kind": "二次資料",
+   "reportedBy": "Grok",
+   "status": "unverified"
+  }
+ ]
+}

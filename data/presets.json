@@ -1,0 +1,374 @@
+{
+ "schema": "wbs-presets",
+ "version": 1,
+ "note": "プリセットは出発点の提案。適用前に一覧で確認し、既存の設定との競合は一件ずつ選ぶ。",
+ "presets": [
+  {
+   "id": "classic_fantasy",
+   "label": "剣と魔法の王国",
+   "desc": "複数種族と魔法のある、街道と宿場の世界。",
+   "setup": {
+    "modes": [
+     "fantasy"
+    ],
+    "era": [
+     2,
+     3
+    ],
+    "tech": [
+     2,
+     3
+    ],
+    "scale": "continent"
+   },
+   "picks": {
+    "foundation.tone": [
+     "foundation.tone.wonder"
+    ],
+    "foundation.supernatural": [
+     "foundation.supernatural.open"
+    ],
+    "geography.terrain": [
+     "geography.terrain.plain",
+     "geography.terrain.forest"
+    ],
+    "politics.government": [
+     "politics.government.monarchy"
+    ],
+    "species.composition": [
+     "species.composition.mixed"
+    ],
+    "magic.exists": [
+     "magic.exists.profession"
+    ],
+    "transport.main": [
+     "transport.main.walk",
+     "transport.main.ride",
+     "transport.main.cart"
+    ],
+    "transport.hub": [
+     "transport.hub.inn"
+    ],
+    "food.eatout": [
+     "food.eatout.inn"
+    ]
+   }
+  },
+  {
+   "id": "faith_state",
+   "label": "祈りが法になる国",
+   "desc": "信仰・身分・力の規制が一続きになった国。",
+   "setup": {
+    "modes": [
+     "fantasy",
+     "alt_real"
+    ],
+    "era": [
+     2,
+     3
+    ],
+    "tech": [
+     2,
+     3
+    ],
+    "scale": "nation"
+   },
+   "picks": {
+    "politics.government": [
+     "politics.government.clerical"
+    ],
+    "politics.law_form": [
+     "politics.law_form.religious"
+    ],
+    "politics.court": [
+     "politics.court.priest"
+    ],
+    "religion.landscape": [
+     "religion.landscape.one"
+    ],
+    "religion.influence": [
+     "religion.influence.rule"
+    ],
+    "magic.law": [
+     "magic.law.monopoly"
+    ],
+    "work.school": [
+     "work.school.temple"
+    ],
+    "calendar.type": [
+     "calendar.type.faith"
+    ]
+   }
+  },
+  {
+   "id": "steam_city",
+   "label": "蒸気と煤の工業都市",
+   "desc": "蒸気機関と異能が同じ街で働く都市。",
+   "setup": {
+    "modes": [
+     "fantasy",
+     "alt_real"
+    ],
+    "era": [
+     4,
+     5
+    ],
+    "tech": [
+     4,
+     5
+    ],
+    "scale": "city"
+   },
+   "picks": {
+    "technology.power": [
+     "technology.power.steam"
+    ],
+    "technology.manufacture": [
+     "technology.manufacture.factory"
+    ],
+    "technology.frontier": [
+     "technology.frontier.automata"
+    ],
+    "transport.main": [
+     "transport.main.rail",
+     "transport.main.airship"
+    ],
+    "housing.light": [
+     "housing.light.gas"
+    ],
+    "housing.home_type": [
+     "housing.home_type.row",
+     "housing.home_type.apartment"
+    ],
+    "economy.industry": [
+     "economy.industry.factory"
+    ],
+    "conflict.gap": [
+     "conflict.gap.wealth"
+    ]
+   }
+  },
+  {
+   "id": "hidden_powers",
+   "label": "隠された異能のある現代",
+   "desc": "表は現実と同じ。一部の人だけが別の層を知っている。",
+   "setup": {
+    "modes": [
+     "alt_real",
+     "fantasy"
+    ],
+    "era": [
+     6
+    ],
+    "tech": [
+     6
+    ],
+    "scale": "city"
+   },
+   "picks": {
+    "foundation.reality": [
+     "foundation.reality.hidden"
+    ],
+    "foundation.supernatural": [
+     "foundation.supernatural.secret"
+    ],
+    "magic.exists": [
+     "magic.exists.secret"
+    ],
+    "magic.law": [
+     "magic.law.register"
+    ],
+    "technology.power": [
+     "technology.power.electric",
+     "technology.power.engine"
+    ],
+    "transport.main": [
+     "transport.main.rail",
+     "transport.main.car"
+    ]
+   }
+  },
+  {
+   "id": "real_life",
+   "label": "現代の街と暮らし",
+   "desc": "魔法も人外もない、身近な施設と人間関係の世界。",
+   "setup": {
+    "modes": [
+     "realistic"
+    ],
+    "era": [
+     6
+    ],
+    "tech": [
+     6
+    ],
+    "scale": "facility"
+   },
+   "picks": {
+    "foundation.reality": [
+     "foundation.reality.same"
+    ],
+    "foundation.tone": [
+     "foundation.tone.quiet"
+    ],
+    "species.composition": [
+     "species.composition.human_only"
+    ],
+    "technology.power": [
+     "technology.power.electric",
+     "technology.power.engine"
+    ],
+    "housing.home_type": [
+     "housing.home_type.apartment",
+     "housing.home_type.detached"
+    ],
+    "family.household": [
+     "family.household.nuclear",
+     "family.household.single"
+    ],
+    "work.school": [
+     "work.school.public"
+    ],
+    "calendar.real_units": [
+     "calendar.real_units.real"
+    ]
+   }
+  },
+  {
+   "id": "after_fall",
+   "label": "崩れた後の街",
+   "desc": "旧時代の設備を直しながら暮らす、再建期の世界。",
+   "setup": {
+    "modes": [
+     "alt_real",
+     "sf"
+    ],
+    "era": [
+     9
+    ],
+    "tech": [
+     9
+    ],
+    "scale": "city"
+   },
+   "picks": {
+    "foundation.phase": [
+     "foundation.phase.rebuilding"
+    ],
+    "foundation.spread": [
+     "foundation.spread.relic"
+    ],
+    "geography.resources": [
+     "geography.resources.salvage",
+     "geography.resources.water"
+    ],
+    "technology.lost_tech": [
+     "technology.lost_tech.relic"
+    ],
+    "economy.exchange": [
+     "economy.exchange.barter",
+     "economy.exchange.labor"
+    ],
+    "economy.money_state": [
+     "economy.money_state.chaos"
+    ],
+    "housing.material": [
+     "housing.material.salvage"
+    ],
+    "history.now": [
+     "history.now.ruin",
+     "history.now.restore"
+    ]
+   }
+  },
+  {
+   "id": "orbital",
+   "label": "星と星のあいだの居住区",
+   "desc": "空気も天気も管理された、宇宙の街。",
+   "setup": {
+    "modes": [
+     "sf"
+    ],
+    "era": [
+     8
+    ],
+    "tech": [
+     8
+    ],
+    "scale": "cosmos"
+   },
+   "picks": {
+    "foundation.layout": [
+     "foundation.layout.worlds"
+    ],
+    "foundation.tone": [
+     "foundation.tone.controlled"
+    ],
+    "geography.terrain": [
+     "geography.terrain.artificial"
+    ],
+    "geography.climate": [
+     "geography.climate.controlled"
+    ],
+    "transport.main": [
+     "transport.main.space"
+    ],
+    "food.staple": [
+     "food.staple.synth"
+    ],
+    "housing.home_type": [
+     "housing.home_type.pod"
+    ],
+    "housing.water": [
+     "housing.water.recycle"
+    ]
+   }
+  },
+  {
+   "id": "arcane_modern",
+   "label": "術で動く都市文明",
+   "desc": "術式が電気の代わりに、灯りも乗り物も動かす世界。",
+   "setup": {
+    "modes": [
+     "fantasy"
+    ],
+    "era": [
+     5,
+     6
+    ],
+    "tech": [
+     5,
+     6
+    ],
+    "scale": "nation"
+   },
+   "picks": {
+    "foundation.fusion": [
+     "foundation.fusion.fused"
+    ],
+    "magic.exists": [
+     "magic.exists.daily"
+    ],
+    "technology.power": [
+     "technology.power.arcane"
+    ],
+    "housing.light": [
+     "housing.light.magic"
+    ],
+    "food.preserve": [
+     "food.preserve.magic"
+    ],
+    "transport.main": [
+     "transport.main.rail",
+     "transport.main.gate"
+    ],
+    "economy.industry": [
+     "economy.industry.arcane"
+    ],
+    "magic.law": [
+     "magic.law.license"
+    ]
+   }
+  }
+ ]
+}

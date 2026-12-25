@@ -1,0 +1,404 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "calendar",
+ "no": "19",
+ "label": "暦・時間・単位",
+ "subcategories": [
+  {
+   "id": "calendar.year",
+   "label": "一年の決まり",
+   "fields": [
+    {
+     "id": "calendar.type",
+     "label": "暦の種類",
+     "type": "multi",
+     "density": 1,
+     "question": "何を見て、日付を決めているか。複数選ぶと、暦が併存する世界になる。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "calendar.type.solar",
+       "label": "太陽の動き",
+       "hint": "種まきの日が、毎年ほぼ同じになる。"
+      },
+      {
+       "id": "calendar.type.lunar",
+       "label": "月の満ち欠け",
+       "hint": "夜の明るさと、日付が一致する。"
+      },
+      {
+       "id": "calendar.type.lunisolar",
+       "label": "太陽と月を合わせる",
+       "hint": "数年に一度、月が一つ増える。"
+      },
+      {
+       "id": "calendar.type.farm",
+       "label": "農作業や自然の兆し",
+       "hint": "鳥が来たら、次の月。"
+      },
+      {
+       "id": "calendar.type.faith",
+       "label": "宗教の行事",
+       "hint": "祭りの日を決める者が、時間を支配する。"
+      },
+      {
+       "id": "calendar.type.rule",
+       "label": "統治者の治世",
+       "hint": "改まった日に、書類がすべて書き直される。"
+      },
+      {
+       "id": "calendar.type.machine",
+       "label": "機械や基準時刻",
+       "hint": "自転の遅い星でも、同じ一日。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      },
+      {
+       "id": "calendar.type.own",
+       "label": "独自の天体や現象",
+       "hint": "二つ目の月、潮、塔の光など。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "calendar.year_name",
+     "label": "年の数え方",
+     "type": "text",
+     "density": 1,
+     "question": "元号、建国から、災厄からなど。物語の今は何年か。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "naming": "term"
+    },
+    {
+     "id": "calendar.months",
+     "label": "一年の月数",
+     "type": "number",
+     "density": 2,
+     "question": "月の区切りがない暦なら「存在しない」にする。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "unit": "か月"
+    },
+    {
+     "id": "calendar.month_days",
+     "label": "一か月の日数",
+     "type": "number",
+     "density": 3,
+     "question": "月によって違う場合は、代表的な日数。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "unit": "日"
+    },
+    {
+     "id": "calendar.year_days",
+     "label": "一年の日数",
+     "type": "number",
+     "density": 2,
+     "question": "月数と月の日数を両方決めると、計算が合うかを確かめられる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "unit": "日"
+    },
+    {
+     "id": "calendar.month_names",
+     "label": "月や季節の名",
+     "type": "table",
+     "density": 2,
+     "question": "名前だけで季節が浮かぶと、本文で説明がいらない。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "名",
+      "時期",
+      "主な行事や仕事"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calendar.week",
+   "label": "週と一日",
+   "fields": [
+    {
+     "id": "calendar.week_days",
+     "label": "一週間の日数",
+     "type": "number",
+     "density": 1,
+     "question": "週という区切りがない世界なら「存在しない」に。",
+     "allowFree": false,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "unit": "日"
+    },
+    {
+     "id": "calendar.weekday_names",
+     "label": "曜日の名",
+     "type": "table",
+     "density": 2,
+     "question": "数が一週間の日数と合っているかを確かめられる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "名",
+      "由来",
+      "休みかどうか"
+     ]
+    },
+    {
+     "id": "calendar.day_hours",
+     "label": "一日の長さ",
+     "type": "number",
+     "density": 3,
+     "question": "現実と違う場合に。体感や睡眠にも影響する。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "unit": "時間"
+    },
+    {
+     "id": "calendar.clock",
+     "label": "時刻の知り方",
+     "type": "multi",
+     "density": 1,
+     "question": "待ち合わせが、どれくらい正確か。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "calendar.clock.sun",
+       "label": "太陽の高さ",
+       "hint": "曇りの日の約束は、大ざっぱ。"
+      },
+      {
+       "id": "calendar.clock.bell",
+       "label": "鐘や太鼓",
+       "hint": "鳴らす人が寝坊した日の、話がある。"
+      },
+      {
+       "id": "calendar.clock.clock",
+       "label": "公共の時計",
+       "hint": "塔の時計が、少し進めてある。",
+       "levels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "calendar.clock.watch",
+       "label": "各自の時計",
+       "hint": "止まった時計を、着けている人がいる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "calendar.clock.standard",
+       "label": "統一された標準時",
+       "hint": "地方の昼が、時計の昼とずれる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "calendar.clock.magic",
+       "label": "術や生き物で知る",
+       "hint": "時を告げる花が、咲かない日。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "calendar.day_split",
+     "label": "一日の区切り方",
+     "type": "text",
+     "density": 3,
+     "question": "日の出が一日の始まりか、日没か、真夜中か。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "calendar.age",
+   "label": "年齢と記念日",
+   "fields": [
+    {
+     "id": "calendar.age_count",
+     "label": "年齢の数え方",
+     "type": "single",
+     "density": 2,
+     "question": "「何歳」の意味が、国や種族で違うことがある。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "calendar.age_count.birthday",
+       "label": "誕生日ごとに",
+       "hint": "日付を知らない者は、どうするか。"
+      },
+      {
+       "id": "calendar.age_count.newyear",
+       "label": "新年に皆が一つ増える",
+       "hint": "大晦日に生まれた子の、二日目。"
+      },
+      {
+       "id": "calendar.age_count.season",
+       "label": "越えた冬や季節の数",
+       "hint": "冬の来ない土地では、数えられない。"
+      },
+      {
+       "id": "calendar.age_count.stage",
+       "label": "数えず段階で呼ぶ",
+       "hint": "子・若者・大人・長老。境目は、周囲が決める。"
+      },
+      {
+       "id": "calendar.age_count.unknown",
+       "label": "数えない",
+       "hint": "尋ねられて、初めて考える。"
+      }
+     ]
+    },
+    {
+     "id": "calendar.birthday",
+     "label": "誕生日の過ごし方",
+     "type": "text",
+     "density": 2,
+     "question": "祝う、祝わない、知られると困るなど。",
+     "allowFree": false,
+     "allowAbsent": true,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "calendar.unit",
+   "label": "単位",
+   "fields": [
+    {
+     "id": "calendar.unit_state",
+     "label": "単位の統一",
+     "type": "single",
+     "density": 2,
+     "question": "隣町で、同じ一杯が同じ量か。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "calendar.unit_state.one",
+       "label": "統一されている",
+       "hint": "基準の器が、厳重に保管されている。"
+      },
+      {
+       "id": "calendar.unit_state.local",
+       "label": "土地ごとに違う",
+       "hint": "旅の商人が、換算表を売っている。"
+      },
+      {
+       "id": "calendar.unit_state.trade",
+       "label": "業種ごとに違う",
+       "hint": "布の一尺と、大工の一尺。"
+      },
+      {
+       "id": "calendar.unit_state.reform",
+       "label": "統一の途中",
+       "hint": "老人は、頭の中で直している。"
+      }
+     ]
+    },
+    {
+     "id": "calendar.units",
+     "label": "独自の単位",
+     "type": "table",
+     "density": 2,
+     "question": "長さ、重さ、量、時間、お金。身体や道具から作ると覚えやすい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "単位名",
+      "何を測る",
+      "現実の単位でいうと",
+      "由来"
+     ]
+    },
+    {
+     "id": "calendar.real_units",
+     "label": "現実の単位を使うか",
+     "type": "single",
+     "density": 1,
+     "question": "作中で「メートル」や「時間」と書くかどうか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "calendar.real_units.real",
+       "label": "そのまま使う",
+       "hint": "読者に、すぐ伝わる。"
+      },
+      {
+       "id": "calendar.real_units.mixed",
+       "label": "身近なものだけ独自",
+       "hint": "「二つ鐘の間」と「三メートル」が、並ぶ。"
+      },
+      {
+       "id": "calendar.real_units.own",
+       "label": "すべて独自",
+       "hint": "最初に、体の大きさなどで示しておく。"
+      },
+      {
+       "id": "calendar.real_units.avoid",
+       "label": "数字を避ける",
+       "hint": "「大人の背丈ほど」「歌を一曲歌う間」。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

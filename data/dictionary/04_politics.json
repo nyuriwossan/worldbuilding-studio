@@ -1,0 +1,793 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "politics",
+ "no": "04",
+ "label": "政治・法律",
+ "subcategories": [
+  {
+   "id": "politics.rule",
+   "label": "統治のしくみ",
+   "fields": [
+    {
+     "id": "politics.government",
+     "label": "統治の方式",
+     "type": "single",
+     "density": 1,
+     "question": "誰が最終的に決めるか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.government.monarchy",
+       "label": "君主が治める",
+       "hint": "決断は早いが、人物しだいで国が変わる。"
+      },
+      {
+       "id": "politics.government.constitutional",
+       "label": "君主はいるが法に従う",
+       "hint": "君主の言葉は重いが、政策を決めるのは別の機関。"
+      },
+      {
+       "id": "politics.government.elected",
+       "label": "選挙で選ぶ",
+       "hint": "誰に投票権がないかが、その社会の輪郭になる。"
+      },
+      {
+       "id": "politics.government.council",
+       "label": "評議会・合議",
+       "hint": "顔ぶれの決め方（家柄・職能・地区・種族）が性格を決める。"
+      },
+      {
+       "id": "politics.government.feudal",
+       "label": "領主と臣下の契約",
+       "hint": "王の命令も、領主の協力がなければ届かない。",
+       "levels": [
+        2,
+        3
+       ]
+      },
+      {
+       "id": "politics.government.clerical",
+       "label": "聖職者が治める",
+       "hint": "政策の誤りを認めることが、教義の問題になる。"
+      },
+      {
+       "id": "politics.government.military",
+       "label": "軍が握る",
+       "hint": "非常時の体制が、終わらないまま続いている。"
+      },
+      {
+       "id": "politics.government.corporate",
+       "label": "企業が決める",
+       "hint": "採算の合わない地区から、行政が消えていく。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "politics.government.machine",
+       "label": "人工知能や託宣に委ねる",
+       "hint": "理由を説明されない決定に、従うか疑うか。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "politics.government.village",
+       "label": "長老や寄合",
+       "hint": "決まるまで帰れない。反対者の面子を潰さない技がある。"
+      }
+     ]
+    },
+    {
+     "id": "politics.succession",
+     "label": "権力の受け継ぎ方",
+     "type": "single",
+     "density": 2,
+     "question": "交代のたびに何が起きるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.succession.blood",
+       "label": "血筋で継ぐ",
+       "hint": "継承順位が、幼い子どもの身の安全に関わる。"
+      },
+      {
+       "id": "politics.succession.appoint",
+       "label": "前任者が指名",
+       "hint": "指名の証拠が本物かどうかで争う。"
+      },
+      {
+       "id": "politics.succession.vote",
+       "label": "選挙や選挙会議",
+       "hint": "投票までの駆け引きが、本番になる。"
+      },
+      {
+       "id": "politics.succession.trial",
+       "label": "試練や決闘",
+       "hint": "強さと統治の才が、別物であることが問題になる。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "politics.succession.oracle",
+       "label": "神意・占い",
+       "hint": "占う者を押さえた者が勝つ。"
+      },
+      {
+       "id": "politics.succession.lot",
+       "label": "くじ・輪番",
+       "hint": "全員が統治される側の気持ちを知っている。"
+      }
+     ]
+    },
+    {
+     "id": "politics.real_power",
+     "label": "実際に力をもつ者",
+     "type": "multi",
+     "density": 2,
+     "question": "表の統治者とは別に、動かしている人々。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.real_power.regent",
+       "label": "後見人・側近",
+       "hint": "若い当主の隣で、いつも先に口を開く。"
+      },
+      {
+       "id": "politics.real_power.bureaucracy",
+       "label": "役人の組織",
+       "hint": "上が替わっても、書類の流し方は変わらない。"
+      },
+      {
+       "id": "politics.real_power.army",
+       "label": "軍・騎士団",
+       "hint": "忠誠の相手が、国か指揮官かで結末が変わる。"
+      },
+      {
+       "id": "politics.real_power.merchants",
+       "label": "大商人・銀行",
+       "hint": "戦費の貸し手は、戦いの終わらせ方にも口を出す。"
+      },
+      {
+       "id": "politics.real_power.temple",
+       "label": "宗教組織",
+       "hint": "人々が役所より先に相談に行く場所。"
+      },
+      {
+       "id": "politics.real_power.consort",
+       "label": "王家の親族・外戚",
+       "hint": "家族の夕食が、もう一つの会議になる。"
+      },
+      {
+       "id": "politics.real_power.foreign",
+       "label": "外国の後ろ盾",
+       "hint": "独立しているという建前を、皆が守っている。"
+      }
+     ]
+    },
+    {
+     "id": "politics.administration",
+     "label": "地方の治め方",
+     "type": "single",
+     "density": 3,
+     "question": "中央の決定がどう届くか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.administration.direct",
+       "label": "役人を派遣",
+       "hint": "数年で替わる役人と、代々の有力者が張り合う。"
+      },
+      {
+       "id": "politics.administration.hereditary",
+       "label": "世襲の領主",
+       "hint": "領地ごとに法も税も違う。"
+      },
+      {
+       "id": "politics.administration.autonomy",
+       "label": "自治を認める",
+       "hint": "税さえ納めれば、中のことは問われない。"
+      },
+      {
+       "id": "politics.administration.contract",
+       "label": "請負・委託",
+       "hint": "徴税や治安が商売になり、取り立てが厳しくなる。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "politics.status",
+   "label": "身分と権利",
+   "fields": [
+    {
+     "id": "politics.class",
+     "label": "身分のしくみ",
+     "type": "single",
+     "density": 1,
+     "question": "生まれや職業による法的な区分。所得の差とは別。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.class.fixed",
+       "label": "生まれで決まり動かない",
+       "hint": "越えようとする行為そのものが罪になりうる。"
+      },
+      {
+       "id": "politics.class.mobile",
+       "label": "功績や財産で動ける",
+       "hint": "上がった者は、元の仲間と新しい仲間の両方から浮く。"
+      },
+      {
+       "id": "politics.class.functional",
+       "label": "職能による区分",
+       "hint": "戦う者・祈る者・作る者など、役割と権利が結びつく。"
+      },
+      {
+       "id": "politics.class.ability",
+       "label": "能力の有無による区分",
+       "hint": "検査の結果が一生を左右し、判定の誤りが悲劇を生む。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "politics.class.citizenship",
+       "label": "市民か否か",
+       "hint": "納税・兵役・出生など、市民になる条件が焦点。"
+      },
+      {
+       "id": "politics.class.equal",
+       "label": "法の上では平等",
+       "hint": "平等の建前と実態の差が、告発の言葉になる。"
+      }
+     ]
+    },
+    {
+     "id": "politics.nobility",
+     "label": "貴族・特権層",
+     "type": "multi",
+     "density": 2,
+     "question": "特別な権利をもつ人々の性格。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.nobility.land",
+       "label": "土地を治める",
+       "hint": "領民の暮らしに、直接の責任と利害がある。"
+      },
+      {
+       "id": "politics.nobility.court",
+       "label": "宮廷に仕える",
+       "hint": "領地より、誰の隣に立てるかが財産。"
+      },
+      {
+       "id": "politics.nobility.service",
+       "label": "官位や軍功による",
+       "hint": "一代限りか世襲かで、必死さが違う。"
+      },
+      {
+       "id": "politics.nobility.merchant",
+       "label": "富で得た地位",
+       "hint": "金はあるが、家名の古さで笑われる。"
+      },
+      {
+       "id": "politics.nobility.arcane",
+       "label": "血統の力による",
+       "hint": "力が薄れた家が、それを隠している。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "politics.unfree",
+     "label": "自由でない人々",
+     "type": "multi",
+     "density": 3,
+     "question": "制度として移動や契約を制限された人々。扱いの説明は、誰の視点で語るかに注意したい。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.unfree.serf",
+       "label": "土地に縛られた農民",
+       "hint": "売られはしないが、村を出る自由もない。"
+      },
+      {
+       "id": "politics.unfree.slave",
+       "label": "人を所有する制度",
+       "hint": "廃止を求める動きと、依存する産業の両方を描く余地がある。"
+      },
+      {
+       "id": "politics.unfree.debt",
+       "label": "借金による拘束",
+       "hint": "契約書は合法で、終わりの日だけが動いていく。"
+      },
+      {
+       "id": "politics.unfree.convict",
+       "label": "刑罰としての労働",
+       "hint": "鉱山や開拓地が、刑場を兼ねる。"
+      },
+      {
+       "id": "politics.unfree.created",
+       "label": "作られた存在の所有",
+       "hint": "人工生命や使い魔を、物として扱う法が残っている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "politics.rights",
+     "label": "守られている権利",
+     "type": "multi",
+     "density": 2,
+     "question": "実際に行使できるかは、格差の欄で決める。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.rights.property",
+       "label": "財産を持つ",
+       "hint": "女性・子ども・異種族にも認められるかで社会が変わる。"
+      },
+      {
+       "id": "politics.rights.move",
+       "label": "移動する",
+       "hint": "旅券や通行手形がなくても歩けるか。"
+      },
+      {
+       "id": "politics.rights.speech",
+       "label": "意見を言う",
+       "hint": "酒場で王の悪口を言えるか。"
+      },
+      {
+       "id": "politics.rights.trial",
+       "label": "裁判を受ける",
+       "hint": "捕まった後に、誰かが話を聞いてくれるか。"
+      },
+      {
+       "id": "politics.rights.faith",
+       "label": "信仰を選ぶ",
+       "hint": "信じないと言える自由も含むか。"
+      },
+      {
+       "id": "politics.rights.work",
+       "label": "仕事を選ぶ",
+       "hint": "家業を継がないと言えるか。"
+      }
+     ]
+    },
+    {
+     "id": "politics.voice",
+     "label": "声を上げる方法",
+     "type": "multi",
+     "density": 3,
+     "question": "困ったとき、統治者に届ける手段。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.voice.petition",
+       "label": "請願・直訴",
+       "hint": "届ける行為に、命がけの作法がある。"
+      },
+      {
+       "id": "politics.voice.assembly",
+       "label": "集会・寄合",
+       "hint": "発言の順番に、序列が表れる。"
+      },
+      {
+       "id": "politics.voice.vote",
+       "label": "投票",
+       "hint": "一票の重さが、本当に同じか。"
+      },
+      {
+       "id": "politics.voice.press",
+       "label": "新聞や掲示",
+       "hint": "誰が印刷機や掲示板を持っているか。"
+      },
+      {
+       "id": "politics.voice.riot",
+       "label": "打ちこわし・暴動",
+       "hint": "交渉の一手段として、暗黙の作法ができている。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "politics.law",
+   "label": "法律と裁き",
+   "fields": [
+    {
+     "id": "politics.law_form",
+     "label": "法のあり方",
+     "type": "multi",
+     "density": 1,
+     "question": "複数が併存してもよい。食い違うとき、どちらが優先かが物語になる。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.law_form.custom",
+       "label": "慣習法",
+       "hint": "書かれていないので、覚えている者の証言が法になる。"
+      },
+      {
+       "id": "politics.law_form.written",
+       "label": "成文法",
+       "hint": "読める者が有利になる。抜け道も条文から生まれる。"
+      },
+      {
+       "id": "politics.law_form.religious",
+       "label": "宗教の法",
+       "hint": "罪と穢れが重なり、赦しの手続きも宗教が持つ。"
+      },
+      {
+       "id": "politics.law_form.guild",
+       "label": "業界や団体の掟",
+       "hint": "除名が、事実上の追放になる。"
+      },
+      {
+       "id": "politics.law_form.precedent",
+       "label": "先例を積み重ねる",
+       "hint": "昔の変わった事件が、今日の判決を決める。"
+      },
+      {
+       "id": "politics.law_form.multiple",
+       "label": "人により別の法が適用",
+       "hint": "身分・信仰・種族で裁判所が違う。"
+      }
+     ]
+    },
+    {
+     "id": "politics.court",
+     "label": "裁く者",
+     "type": "multi",
+     "density": 2,
+     "question": "訴えたとき、誰の前に立つか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.court.lord",
+       "label": "領主・君主",
+       "hint": "裁判が、統治者の人柄を見せる場になる。"
+      },
+      {
+       "id": "politics.court.judge",
+       "label": "専門の裁判官",
+       "hint": "独立しているか、任命者の顔色を見るか。"
+      },
+      {
+       "id": "politics.court.jury",
+       "label": "住民の代表",
+       "hint": "噂と評判が、証拠と並ぶ。"
+      },
+      {
+       "id": "politics.court.priest",
+       "label": "聖職者",
+       "hint": "告白と自白の区別が問題になる。"
+      },
+      {
+       "id": "politics.court.elder",
+       "label": "長老・調停人",
+       "hint": "勝ち負けより、明日も隣で暮らせることを優先する。"
+      },
+      {
+       "id": "politics.court.algorithm",
+       "label": "機械の判定",
+       "hint": "誤りを訴える窓口が、見つからない。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "politics.proof",
+     "label": "真実の確かめ方",
+     "type": "multi",
+     "density": 3,
+     "question": "何をもって証拠とするか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.proof.witness",
+       "label": "証言",
+       "hint": "身分によって、証言の重さが違うことがある。"
+      },
+      {
+       "id": "politics.proof.document",
+       "label": "書類・記録",
+       "hint": "改ざんと、焼失と、読めない人が争点になる。"
+      },
+      {
+       "id": "politics.proof.forensic",
+       "label": "鑑定・捜査",
+       "hint": "技術のある街でだけ、真相が分かる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "politics.proof.ordeal",
+       "label": "神判・決闘裁判",
+       "hint": "結果より、受ける覚悟があるかを周囲は見ている。"
+      },
+      {
+       "id": "politics.proof.magic",
+       "label": "術による鑑定",
+       "hint": "術者を信じられるか、という問いが残る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "politics.punishment",
+     "label": "刑罰",
+     "type": "multi",
+     "density": 2,
+     "question": "罪を犯すとどうなるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.punishment.fine",
+       "label": "罰金・賠償",
+       "hint": "払える者にとっては、料金にすぎない。"
+      },
+      {
+       "id": "politics.punishment.prison",
+       "label": "拘禁",
+       "hint": "食費や世話を誰が負担するかで、中の格差が決まる。"
+      },
+      {
+       "id": "politics.punishment.labor",
+       "label": "労役",
+       "hint": "刑務所が、安い労働力の供給元になる。"
+      },
+      {
+       "id": "politics.punishment.exile",
+       "label": "追放",
+       "hint": "家族がついて行くかどうかの選択が生まれる。"
+      },
+      {
+       "id": "politics.punishment.shame",
+       "label": "さらし・名誉の剥奪",
+       "hint": "狭い社会ほど、重い罰になる。"
+      },
+      {
+       "id": "politics.punishment.corporal",
+       "label": "身体への刑",
+       "hint": "見せしめの意味が強く、廃止論が出やすい。"
+      },
+      {
+       "id": "politics.punishment.death",
+       "label": "死刑",
+       "hint": "執行する役目の人の暮らしにも、物語がある。"
+      },
+      {
+       "id": "politics.punishment.seal",
+       "label": "能力や記憶の封印",
+       "hint": "罰と治療の境目が、あいまいになる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "politics.order",
+     "label": "治安を守る者",
+     "type": "multi",
+     "density": 2,
+     "question": "夜道で助けを呼ぶと、誰が来るか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.order.watch",
+       "label": "夜回り・自警団",
+       "hint": "隣人が隣人を取り締まる気まずさがある。"
+      },
+      {
+       "id": "politics.order.police",
+       "label": "警察",
+       "hint": "制服と手続きがあり、所属の中の政治もある。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "politics.order.soldier",
+       "label": "兵士が兼ねる",
+       "hint": "戦うための訓練が、喧嘩の仲裁に向くとは限らない。"
+      },
+      {
+       "id": "politics.order.private",
+       "label": "雇われた警備",
+       "hint": "払った人だけが守られる。"
+      },
+      {
+       "id": "politics.order.hunter",
+       "label": "賞金稼ぎ・請負人",
+       "hint": "生死を問わないかどうかで、街の空気が変わる。"
+      },
+      {
+       "id": "politics.order.none",
+       "label": "自分の身は自分で",
+       "hint": "血縁や仲間の報復が、抑止力になっている。"
+      }
+     ]
+    },
+    {
+     "id": "politics.censorship",
+     "label": "禁じられた言葉や情報",
+     "type": "multi",
+     "density": 3,
+     "question": "口にすると危ない話題。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.censorship.ruler",
+       "label": "統治者への批判",
+       "hint": "遠回しに言う技術や、笑い話が発達する。"
+      },
+      {
+       "id": "politics.censorship.history",
+       "label": "過去の事件",
+       "hint": "年長者が、急に話題を変える。"
+      },
+      {
+       "id": "politics.censorship.magic",
+       "label": "術の知識",
+       "hint": "写本や図面の所持だけで罪になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "politics.censorship.foreign",
+       "label": "外国の情報",
+       "hint": "密輸される本に、娯楽小説が混じっている。"
+      },
+      {
+       "id": "politics.censorship.faith",
+       "label": "異端の教え",
+       "hint": "隠れた集まりの合図が、日用品に紛れている。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "politics.duty",
+   "label": "義務",
+   "fields": [
+    {
+     "id": "politics.duties",
+     "label": "人々の義務",
+     "type": "multi",
+     "density": 2,
+     "question": "税の細目は「経済・通貨」で決める。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "politics.duties.tax",
+       "label": "納税",
+       "hint": "数え方（頭数・土地・売上）で、損をする人が変わる。"
+      },
+      {
+       "id": "politics.duties.military",
+       "label": "兵役",
+       "hint": "誰が免除されるかに、不公平が集まる。"
+      },
+      {
+       "id": "politics.duties.labor",
+       "label": "公共工事への労役",
+       "hint": "農繁期と重なると、恨みを買う。"
+      },
+      {
+       "id": "politics.duties.register",
+       "label": "届け出・登録",
+       "hint": "登録されていない人が、制度の外で生きている。"
+      },
+      {
+       "id": "politics.duties.worship",
+       "label": "礼拝・祭礼への参加",
+       "hint": "欠席が、思想の表明と受け取られる。"
+      },
+      {
+       "id": "politics.duties.ability",
+       "label": "能力の届け出",
+       "hint": "便利な制度として始まり、名簿として使われる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{"自治共同体":{"to":["politics.administration.autonomy"],"action":"設定項目へ分解","note":"自治の有無は場所の種類ではなく、地方の治め方で表す"},
+"身分制":{"to":["politics.class"],"action":"設定項目へ分解"},
+"宗教改革":{"to":["religion.schism","history.ev_kind.reform"],"action":"設定項目へ分解"},
+"生態的適応":{"to":["species.sp_habitat","species.sp_need"],"action":"設定項目へ分解"},
+"制度的課題":{"to":["conflict.movement","conflict.resistance"],"action":"設定項目へ分解"},
+"長命存在":{"to":["species.sp_kind.long","species.sp_lifespan"],"action":"設定項目へ分解","note":"種族名ではなく性質として扱い、どの種族にも付けられるようにした"}}

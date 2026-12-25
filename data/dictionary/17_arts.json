@@ -1,0 +1,475 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "arts",
+ "no": "17",
+ "label": "芸術・娯楽",
+ "subcategories": [
+  {
+   "id": "arts.art",
+   "label": "芸術",
+   "fields": [
+    {
+     "id": "arts.art",
+     "label": "親しまれている芸術",
+     "type": "multi",
+     "density": 1,
+     "question": "人々の口にのぼる、作品の種類。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "arts.art.oral",
+       "label": "語り・口承",
+       "hint": "同じ話が、語る人の数だけある。"
+      },
+      {
+       "id": "arts.art.music",
+       "label": "音楽",
+       "hint": "仕事の歌と、弔いの歌と、恋の歌。"
+      },
+      {
+       "id": "arts.art.dance",
+       "label": "踊り",
+       "hint": "手の形に、古い意味が残っている。"
+      },
+      {
+       "id": "arts.art.theater",
+       "label": "演劇",
+       "hint": "実在の人を、名前だけ変えて笑う。"
+      },
+      {
+       "id": "arts.art.letters",
+       "label": "詩や物語",
+       "hint": "写して回す間に、結末が変わる。"
+      },
+      {
+       "id": "arts.art.paint",
+       "label": "絵・彫刻",
+       "hint": "注文主の顔だけ、少し若い。"
+      },
+      {
+       "id": "arts.art.craft",
+       "label": "工芸",
+       "hint": "使うために作られ、飾られてしまう。"
+      },
+      {
+       "id": "arts.art.film",
+       "label": "映像",
+       "hint": "知らない街を、よく知っている気がする。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "arts.art.arcane",
+       "label": "術による芸術",
+       "hint": "見た人の記憶を、混ぜて見せる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "arts.artist",
+     "label": "作り手の立場",
+     "type": "single",
+     "density": 2,
+     "question": "作品を作る人が、どう生きているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "arts.artist.patron",
+       "label": "支援者に仕える",
+       "hint": "描きたくないものを、上手に描く。"
+      },
+      {
+       "id": "arts.artist.market",
+       "label": "売って暮らす",
+       "hint": "売れた作品を、もう一度作れと言われる。"
+      },
+      {
+       "id": "arts.artist.guild",
+       "label": "組合の職人",
+       "hint": "署名をしない。"
+      },
+      {
+       "id": "arts.artist.free",
+       "label": "自由な表現者",
+       "hint": "自由の分だけ、家賃が払えない。"
+      },
+      {
+       "id": "arts.artist.hidden",
+       "label": "隠れて作る",
+       "hint": "筆名の数だけ、別人になる。"
+      },
+      {
+       "id": "arts.artist.amateur",
+       "label": "誰もが少しずつ",
+       "hint": "専門家という言葉がない。"
+      }
+     ]
+    },
+    {
+     "id": "arts.topic",
+     "label": "好まれる題材",
+     "type": "text",
+     "density": 2,
+     "question": "英雄譚、恋、滑稽、怪談、実際の事件など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "arts.banned_art",
+     "label": "禁じられた作品",
+     "type": "text",
+     "density": 3,
+     "question": "理由と、今どこにあるか。",
+     "allowFree": false,
+     "allowAbsent": true,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "arts.play",
+   "label": "遊びと楽しみ",
+   "fields": [
+    {
+     "id": "arts.play",
+     "label": "大人の楽しみ",
+     "type": "multi",
+     "density": 1,
+     "question": "仕事の後や、休みの日に。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "arts.play.tavern",
+       "label": "酒場で過ごす",
+       "hint": "歌の順番が、決まっている。"
+      },
+      {
+       "id": "arts.play.game",
+       "label": "札遊び・盤上遊戯",
+       "hint": "弱いふりの上手な人がいる。"
+      },
+      {
+       "id": "arts.play.gamble",
+       "label": "賭け事",
+       "hint": "負けた分の話は、しない。"
+      },
+      {
+       "id": "arts.play.sport",
+       "label": "競技を見る・する",
+       "hint": "負けた日の街は、静か。"
+      },
+      {
+       "id": "arts.play.league",
+       "label": "贔屓のチーム",
+       "hint": "親子で、応援先が違う。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "arts.play.read",
+       "label": "読書",
+       "hint": "同じ本を読んだ人に、会いたくなる。"
+      },
+      {
+       "id": "arts.play.screen",
+       "label": "放送や配信",
+       "hint": "話題についていくために、見ている。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "arts.play.virtual",
+       "label": "仮想の世界で遊ぶ",
+       "hint": "そちらの友人の葬式に、出る。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "arts.play.garden",
+       "label": "園芸・釣り",
+       "hint": "結果より、時間の過ごし方。"
+      },
+      {
+       "id": "arts.play.gossip",
+       "label": "噂話",
+       "hint": "広める人ほど、口が堅いと言う。"
+      },
+      {
+       "id": "arts.play.travel",
+       "label": "旅行",
+       "hint": "土産を配る相手の顔を、先に思い出す。"
+      },
+      {
+       "id": "arts.play.duel",
+       "label": "決闘や闘技を見る",
+       "hint": "血を見た夜の、食欲。"
+      }
+     ]
+    },
+    {
+     "id": "arts.child_play",
+     "label": "子どもの遊び",
+     "type": "text",
+     "density": 2,
+     "question": "道具、歌、場所。大人が禁じている遊びも。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "arts.celebrity",
+     "label": "人気者",
+     "type": "multi",
+     "density": 3,
+     "question": "街の人が、名前を知っている人。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "arts.celebrity.actor",
+       "label": "役者・歌い手",
+       "hint": "素顔で歩けない。"
+      },
+      {
+       "id": "arts.celebrity.athlete",
+       "label": "競技者・闘士",
+       "hint": "勝っている間だけ、皆が友人。"
+      },
+      {
+       "id": "arts.celebrity.hero",
+       "label": "英雄・騎士",
+       "hint": "銅像の顔に、本人が似ていない。"
+      },
+      {
+       "id": "arts.celebrity.criminal",
+       "label": "義賊や悪党",
+       "hint": "会ったという人が、多すぎる。"
+      },
+      {
+       "id": "arts.celebrity.royal",
+       "label": "王族",
+       "hint": "手を振る練習をしている。"
+      },
+      {
+       "id": "arts.celebrity.streamer",
+       "label": "発信者",
+       "hint": "休むと、忘れられる。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "arts.celebrity.none",
+       "label": "特にいない",
+       "hint": "隣村の人のことを、少し知っているくらい。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arts.festival",
+   "label": "祭りと行事（行事ごと）",
+   "fields": [
+    {
+     "id": "arts.fe_name",
+     "label": "行事名",
+     "type": "text",
+     "density": 1,
+     "question": "正式な名と、通称。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "festival",
+     "naming": "term"
+    },
+    {
+     "id": "arts.fe_kind",
+     "label": "性格",
+     "type": "multi",
+     "density": 1,
+     "question": "複数の意味が、重なっていることが多い。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "festival",
+     "axis": "era",
+     "options": [
+      {
+       "id": "arts.fe_kind.harvest",
+       "label": "収穫を祝う",
+       "hint": "不作の年ほど、盛大にする土地もある。"
+      },
+      {
+       "id": "arts.fe_kind.faith",
+       "label": "神や先祖のため",
+       "hint": "意味を忘れた所作が、残っている。"
+      },
+      {
+       "id": "arts.fe_kind.season",
+       "label": "季節の節目",
+       "hint": "家の飾りを、入れ替える。"
+      },
+      {
+       "id": "arts.fe_kind.light",
+       "label": "灯りを楽しむ",
+       "hint": "流した灯りの、行き先を誰も知らない。"
+      },
+      {
+       "id": "arts.fe_kind.market",
+       "label": "市が立つ",
+       "hint": "一年に一度しか会わない、店の人がいる。"
+      },
+      {
+       "id": "arts.fe_kind.contest",
+       "label": "競い合う",
+       "hint": "優勝者の名が、柱に彫ってある。"
+      },
+      {
+       "id": "arts.fe_kind.music",
+       "label": "歌と踊り",
+       "hint": "夜中を過ぎると、うまい人だけ残る。"
+      },
+      {
+       "id": "arts.fe_kind.memorial",
+       "label": "事件や死者を悼む",
+       "hint": "若い人は、休日としか思っていない。"
+      },
+      {
+       "id": "arts.fe_kind.state",
+       "label": "国の記念日",
+       "hint": "祝う人と、祝わない人がいる。"
+      },
+      {
+       "id": "arts.fe_kind.love",
+       "label": "出会い・恋の日",
+       "hint": "贈り物の意味を、知らずに渡す人。"
+      }
+     ]
+    },
+    {
+     "id": "arts.fe_when",
+     "label": "時期",
+     "type": "text",
+     "density": 1,
+     "question": "月日、星の並び、最初の雪など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "festival"
+    },
+    {
+     "id": "arts.fe_who",
+     "label": "参加できる人・役目",
+     "type": "text",
+     "density": 2,
+     "question": "担ぎ手、舞い手、裏方。参加できない人がいるか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "festival"
+    },
+    {
+     "id": "arts.fe_do",
+     "label": "当日の様子",
+     "type": "longtext",
+     "density": 1,
+     "question": "朝から夜まで。食べ物、服、音、終わった後の静けさ。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "festival"
+    },
+    {
+     "id": "arts.fe_work",
+     "label": "仕事はどうなるか",
+     "type": "single",
+     "density": 3,
+     "question": "休みになる人と、いちばん忙しい人。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "festival",
+     "axis": "era",
+     "options": [
+      {
+       "id": "arts.fe_work.closed",
+       "label": "皆が休む",
+       "hint": "前日の買い物が、戦いになる。"
+      },
+      {
+       "id": "arts.fe_work.shops",
+       "label": "店は書き入れ時",
+       "hint": "祭りを見たことがない、店の子。"
+      },
+      {
+       "id": "arts.fe_work.duty",
+       "label": "参加が義務",
+       "hint": "風邪を理由にするのは、一度まで。"
+      },
+      {
+       "id": "arts.fe_work.optional",
+       "label": "休むかは自由",
+       "hint": "雇い主の性格が出る。"
+      }
+     ]
+    },
+    {
+     "id": "arts.fe_origin",
+     "label": "本当の由来",
+     "type": "text",
+     "density": 3,
+     "question": "人々が信じている由来と、違っていてもよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "festival"
+    }
+   ]
+  }
+ ]
+}

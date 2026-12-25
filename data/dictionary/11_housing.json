@@ -1,0 +1,1167 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "housing",
+ "no": "11",
+ "label": "住居・建築",
+ "subcategories": [
+  {
+   "id": "housing.architecture",
+   "label": "建物と街並み",
+   "fields": [
+    {
+     "id": "housing.style",
+     "label": "街並みの印象",
+     "type": "longtext",
+     "density": 1,
+     "question": "屋根の色、窓の大きさ、道の幅、夜の明るさなど。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "housing.material",
+     "label": "建材",
+     "type": "multi",
+     "density": 2,
+     "question": "手に入る材料と、気候で決まる。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.material.wood",
+       "label": "木",
+       "hint": "香りと、火事の記憶がある。"
+      },
+      {
+       "id": "housing.material.stone",
+       "label": "石",
+       "hint": "冬は冷え、祖父の代の落書きが残っている。"
+      },
+      {
+       "id": "housing.material.earth",
+       "label": "土・れんが",
+       "hint": "土地の色が、そのまま街の色になる。"
+      },
+      {
+       "id": "housing.material.cloth",
+       "label": "布・皮",
+       "hint": "風の音がよく聞こえる。"
+      },
+      {
+       "id": "housing.material.iron",
+       "label": "鉄骨・コンクリート",
+       "hint": "上へ伸ばせるようになり、空が狭くなる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "housing.material.salvage",
+       "label": "廃材",
+       "hint": "元の用途が分かる壁。",
+       "levels": [
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "housing.material.living",
+       "label": "生きた木や生き物",
+       "hint": "家が育ち、機嫌を損ねる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "housing.material.magic",
+       "label": "術で支えた構造",
+       "hint": "術が切れた塔には、誰も近づかない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "housing.home_type",
+     "label": "普通の人の住まい",
+     "type": "multi",
+     "density": 1,
+     "question": "庶民の家。身分の差は次の欄で。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.home_type.farm",
+       "label": "農家",
+       "hint": "家畜と、道具と、家族が一つ屋根の下。"
+      },
+      {
+       "id": "housing.home_type.row",
+       "label": "長屋・連なった家",
+       "hint": "隣の夫婦喧嘩の内容を、知っている。"
+      },
+      {
+       "id": "housing.home_type.shop",
+       "label": "店や工房と一体の家",
+       "hint": "食事中でも、客が来れば立つ。"
+      },
+      {
+       "id": "housing.home_type.apartment",
+       "label": "集合住宅",
+       "hint": "上の階の足音だけを知っている。"
+      },
+      {
+       "id": "housing.home_type.detached",
+       "label": "一戸建て",
+       "hint": "庭の手入れで、評判が決まる。"
+      },
+      {
+       "id": "housing.home_type.tent",
+       "label": "移動できる家",
+       "hint": "畳む順番に、家族の役割がある。"
+      },
+      {
+       "id": "housing.home_type.under",
+       "label": "地下の家",
+       "hint": "外の天気を、匂いで知る。"
+      },
+      {
+       "id": "housing.home_type.tree",
+       "label": "樹上の家",
+       "hint": "子どもの最初の訓練は、落ちないこと。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "housing.home_type.boat",
+       "label": "船の家",
+       "hint": "住所の代わりに、船の名がある。"
+      },
+      {
+       "id": "housing.home_type.dorm",
+       "label": "寮・住み込み",
+       "hint": "仕事を失うと、寝る場所も失う。"
+      },
+      {
+       "id": "housing.home_type.pod",
+       "label": "極小の部屋",
+       "hint": "眠るだけの場所に、名前の札がある。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "housing.home_gap",
+     "label": "身分や収入による違い",
+     "type": "multi",
+     "density": 2,
+     "question": "同じ街で、何が違うか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.home_gap.height",
+       "label": "住む高さ",
+       "hint": "上が良いとされる街と、下が良いとされる街がある。"
+      },
+      {
+       "id": "housing.home_gap.distance",
+       "label": "中心からの距離",
+       "hint": "通う時間が、もう一つの家賃になる。"
+      },
+      {
+       "id": "housing.home_gap.size",
+       "label": "広さと部屋数",
+       "hint": "一人になれる場所があるかどうか。"
+      },
+      {
+       "id": "housing.home_gap.safety",
+       "label": "安全さ",
+       "hint": "鍵の数と、夜の人通り。"
+      },
+      {
+       "id": "housing.home_gap.water",
+       "label": "水や明かりの有無",
+       "hint": "同じ通りで、片側だけ灯りがともる。"
+      },
+      {
+       "id": "housing.home_gap.smell",
+       "label": "風上か風下か",
+       "hint": "工場や処理場の場所を、鼻が知っている。"
+      }
+     ]
+    },
+    {
+     "id": "housing.tenure",
+     "label": "住まいの持ち方",
+     "type": "multi",
+     "density": 3,
+     "question": "家は誰のものか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.tenure.own",
+       "label": "自分の家",
+       "hint": "手放すときに、柱の傷を見る。"
+      },
+      {
+       "id": "housing.tenure.rent",
+       "label": "借りている",
+       "hint": "家主の人柄が、暮らしの質になる。"
+      },
+      {
+       "id": "housing.tenure.lord",
+       "label": "領主や雇い主のもの",
+       "hint": "結婚にも引っ越しにも、許しが要る。"
+      },
+      {
+       "id": "housing.tenure.common",
+       "label": "共同体のもの",
+       "hint": "直すのも、祝うのも全員で。"
+      },
+      {
+       "id": "housing.tenure.squat",
+       "label": "無断で住む",
+       "hint": "長く住めば権利が生まれる、という噂。"
+      }
+     ]
+    },
+    {
+     "id": "housing.interior",
+     "label": "家の中の様子",
+     "type": "multi",
+     "density": 2,
+     "question": "室内の場面で、目に入るもの。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.interior.hearth",
+       "label": "火を囲む部屋",
+       "hint": "座る位置に、家の序列がある。"
+      },
+      {
+       "id": "housing.interior.floor",
+       "label": "床に座る暮らし",
+       "hint": "履き物を脱ぐ場所が、内と外の境。"
+      },
+      {
+       "id": "housing.interior.chair",
+       "label": "椅子と机の暮らし",
+       "hint": "椅子の数が、客を招ける人数。"
+      },
+      {
+       "id": "housing.interior.altar",
+       "label": "祈りの棚",
+       "hint": "手を合わせる順番がある。"
+      },
+      {
+       "id": "housing.interior.shared_bed",
+       "label": "寝る場所は共用",
+       "hint": "秘密の話は、外でする。"
+      },
+      {
+       "id": "housing.interior.screen",
+       "label": "画面や端末のある壁",
+       "hint": "家族が、別々のものを見ている。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "housing.public_art",
+     "label": "目印になる建物",
+     "type": "text",
+     "density": 2,
+     "question": "塔、橋、城、駅など、待ち合わせに使われるもの。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "naming": "facility"
+    }
+   ]
+  },
+  {
+   "id": "housing.water",
+   "label": "水まわり",
+   "fields": [
+    {
+     "id": "housing.water",
+     "label": "水の手に入れ方",
+     "type": "multi",
+     "density": 1,
+     "question": "毎日の水を、誰がどこから運ぶか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.water.tap",
+       "label": "家の中の水道",
+       "hint": "水の音に、誰も驚かない。"
+      },
+      {
+       "id": "housing.water.shared_tap",
+       "label": "共同の水栓・水汲み場",
+       "hint": "朝の列で、一日の話題が決まる。"
+      },
+      {
+       "id": "housing.water.aqueduct",
+       "label": "水路や水道橋で街へ",
+       "hint": "止める権限をもつ者が、街の喉元を押さえている。"
+      },
+      {
+       "id": "housing.water.well",
+       "label": "井戸",
+       "hint": "井戸の持ち主が、村の相談役でもある。"
+      },
+      {
+       "id": "housing.water.seller",
+       "label": "水売り",
+       "hint": "暑い日ほど、値が上がる。"
+      },
+      {
+       "id": "housing.water.surface",
+       "label": "川・池・雨水",
+       "hint": "上流で何をしているかを、皆が気にする。"
+      },
+      {
+       "id": "housing.water.recycle",
+       "label": "再生水",
+       "hint": "どこから来た水かを、考えないようにしている。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "housing.water.magic",
+       "label": "術で出す・清める",
+       "hint": "術者が倒れた日の、大騒ぎ。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "housing.water_time",
+     "label": "水汲みにかかる時間",
+     "type": "single",
+     "density": 3,
+     "question": "誰の時間が使われているかに、立場の差が出る。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.water_time.none",
+       "label": "かからない",
+       "hint": "水が時間を奪うことを、知らない世代。"
+      },
+      {
+       "id": "housing.water_time.short",
+       "label": "往復30分以内",
+       "hint": "子どもの朝の仕事。"
+      },
+      {
+       "id": "housing.water_time.long",
+       "label": "30分を超える",
+       "hint": "学校に行けない理由になる。"
+      },
+      {
+       "id": "housing.water_time.day",
+       "label": "一日がかり",
+       "hint": "水場の近くに、泊まることもある。"
+      }
+     ]
+    },
+    {
+     "id": "housing.sewer",
+     "label": "排水と下水",
+     "type": "single",
+     "density": 2,
+     "question": "使った水の行き先。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.sewer.pipe",
+       "label": "下水道",
+       "hint": "街の下に、もう一つの街がある。"
+      },
+      {
+       "id": "housing.sewer.ditch",
+       "label": "側溝・水路",
+       "hint": "雨の日に、街の地図が匂いで描ける。"
+      },
+      {
+       "id": "housing.sewer.pit",
+       "label": "溜めて汲み取る",
+       "hint": "集める仕事が、農村と都市をつないでいる。"
+      },
+      {
+       "id": "housing.sewer.open",
+       "label": "そのまま捨てる",
+       "hint": "窓の下を歩くときの、作法がある。"
+      },
+      {
+       "id": "housing.sewer.treat",
+       "label": "浄化して戻す",
+       "hint": "処理場の職員は、街の体調を知っている。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "housing.toilet",
+     "label": "トイレ",
+     "type": "multi",
+     "density": 2,
+     "question": "場面には出にくいが、暮らしの水準が最もよく出る。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.toilet.private",
+       "label": "各家にある",
+       "hint": "来客の前に、念入りに掃除する。"
+      },
+      {
+       "id": "housing.toilet.shared",
+       "label": "共同",
+       "hint": "夜中に行くのが怖い、という記憶。"
+      },
+      {
+       "id": "housing.toilet.public",
+       "label": "公衆便所",
+       "hint": "使用料を払う所と、そうでない所。"
+      },
+      {
+       "id": "housing.toilet.flush",
+       "label": "水洗",
+       "hint": "水の足りない日には、使えない。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "housing.toilet.outdoor",
+       "label": "決まった野外の場所",
+       "hint": "夜の安全が、問題になる。"
+      },
+      {
+       "id": "housing.toilet.device",
+       "label": "機械や術で処理",
+       "hint": "宇宙でも、いちばん故障が多い設備。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "housing.bath",
+     "label": "体を洗う習慣",
+     "type": "multi",
+     "density": 1,
+     "question": "どのくらいの頻度で、どこで。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.bath.home",
+       "label": "家の風呂",
+       "hint": "入る順番が、家での立場を示す。"
+      },
+      {
+       "id": "housing.bath.public",
+       "label": "公衆浴場",
+       "hint": "裸になれば身分がない、という建前。"
+      },
+      {
+       "id": "housing.bath.steam",
+       "label": "蒸し風呂",
+       "hint": "黙っている人の隣に、黙って座る。"
+      },
+      {
+       "id": "housing.bath.river",
+       "label": "川や泉",
+       "hint": "時刻で、使う人が分かれている。"
+      },
+      {
+       "id": "housing.bath.wipe",
+       "label": "布で拭く",
+       "hint": "湯は、病人と客のために沸かす。"
+      },
+      {
+       "id": "housing.bath.hot_spring",
+       "label": "温泉",
+       "hint": "効能の看板が、少し大げさ。"
+      },
+      {
+       "id": "housing.bath.rare",
+       "label": "めったに洗わない",
+       "hint": "香りを足す技術が、発達している。"
+      },
+      {
+       "id": "housing.bath.dry",
+       "label": "水を使わない洗浄",
+       "hint": "湯に浸かることが、贅沢の極み。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "housing.energy",
+   "label": "灯り・火・空調",
+   "fields": [
+    {
+     "id": "housing.light",
+     "label": "照明",
+     "type": "multi",
+     "density": 1,
+     "question": "夜に、どれだけのことができるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "housing.light.fire",
+       "label": "ろうそく・油・薪",
+       "hint": "灯りの減り具合で、夜更かしの長さが分かる。"
+      },
+      {
+       "id": "housing.light.gas",
+       "label": "ガス灯",
+       "hint": "点して歩く係の足音が、夜の合図。",
+       "levels": [
+        4,
+        5
+       ]
+      },
+      {
+       "id": "housing.light.electric",
+       "label": "電灯",
+       "hint": "夜が、昼の続きになる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "housing.light.magic",
+       "label": "術の灯り",
+       "hint": "消し忘れた部屋が、いつまでも明るい。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "housing.light.luminous",
+       "label": "光る石や生き物",
+       "hint": "餌を忘れると、部屋が暗くなる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "housing.light.moon",
+       "label": "月明かりだけ",
+       "hint": "新月の夜は、早く寝る。"
+      }
+     ]
+    },
+    {
+     "id": "housing.street",
+     "label": "夜の街の明るさ",
+     "type": "single",
+     "density": 2,
+     "question": "日が暮れた後の、外の様子。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.street.dark",
+       "label": "真っ暗",
+       "hint": "灯りを持つ者は、遠くから見える。"
+      },
+      {
+       "id": "housing.street.main",
+       "label": "大通りだけ明るい",
+       "hint": "一本裏に入ると、別の街。"
+      },
+      {
+       "id": "housing.street.bright",
+       "label": "一晩中明るい",
+       "hint": "星の名前を、知らない子どもが多い。"
+      },
+      {
+       "id": "housing.street.curfew",
+       "label": "夜間は外出禁止",
+       "hint": "窓の灯りの数を、数えている者がいる。"
+      }
+     ]
+    },
+    {
+     "id": "housing.heat",
+     "label": "暖房",
+     "type": "multi",
+     "density": 2,
+     "question": "冬の過ごし方。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "housing.heat.hearth",
+       "label": "炉・いろり",
+       "hint": "火のそばの席を、譲り合う。"
+      },
+      {
+       "id": "housing.heat.stove",
+       "label": "ストーブ",
+       "hint": "上で、何かがいつも煮えている。",
+       "levels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "housing.heat.floor",
+       "label": "床や壁を温める",
+       "hint": "家のいちばん温かい場所を、猫が知っている。"
+      },
+      {
+       "id": "housing.heat.central",
+       "label": "集中暖房",
+       "hint": "配管の音で、建物が目を覚ます。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "housing.heat.clothes",
+       "label": "着込む・寄り添う",
+       "hint": "家の中でも、息が白い。"
+      },
+      {
+       "id": "housing.heat.magic",
+       "label": "術や熱石",
+       "hint": "熱の石を、行火のように貸し借りする。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "housing.cool",
+     "label": "暑さのしのぎ方",
+     "type": "multi",
+     "density": 3,
+     "question": "夏の過ごし方。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "housing.cool.wind",
+       "label": "風通しと日陰",
+       "hint": "昼に眠り、夕方から働く。"
+      },
+      {
+       "id": "housing.cool.water",
+       "label": "打ち水・水辺",
+       "hint": "涼しい場所に、老人が集まる。"
+      },
+      {
+       "id": "housing.cool.ice",
+       "label": "氷",
+       "hint": "切り出して、運んで、溶ける前に使う。"
+      },
+      {
+       "id": "housing.cool.machine",
+       "label": "空調機",
+       "hint": "外に出た瞬間の、暑さの壁。",
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "housing.cool.magic",
+       "label": "術で冷やす",
+       "hint": "涼しい店に、用もなく入る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "housing.energy_supply",
+     "label": "エネルギーの届き方",
+     "type": "multi",
+     "density": 2,
+     "question": "燃料や電気が、家まで来る道筋。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "housing.energy_supply.gather",
+       "label": "自分で集める",
+       "hint": "薪拾いの範囲が、年々遠くなる。"
+      },
+      {
+       "id": "housing.energy_supply.buy",
+       "label": "燃料を買う",
+       "hint": "冬の前に買えるかどうかで、値段が違う。"
+      },
+      {
+       "id": "housing.energy_supply.grid",
+       "label": "網で送られる",
+       "hint": "止められるのは、払えなかった家から。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "housing.energy_supply.local",
+       "label": "建物ごとの設備",
+       "hint": "屋上や地下に、小さな発電所がある。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "housing.energy_supply.ration",
+       "label": "時間や量の制限つき",
+       "hint": "供給時間に合わせて、洗濯と料理を済ませる。"
+      }
+     ]
+    },
+    {
+     "id": "housing.utilities",
+     "label": "設備ごとの普及と費用",
+     "type": "table",
+     "density": 2,
+     "question": "照明・暖房・水道・下水・トイレ・浴場・ごみ・電力など。「ある」ことと「使える」ことを分けて書く。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "設備",
+      "どこまで普及",
+      "使える人",
+      "管理する者",
+      "費用"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "housing.waste",
+   "label": "清掃と廃棄",
+   "fields": [
+    {
+     "id": "housing.waste",
+     "label": "ごみの行き先",
+     "type": "multi",
+     "density": 2,
+     "question": "捨てた物は、誰が片づけるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.waste.reuse",
+       "label": "使い切る・回収する",
+       "hint": "捨てる物が、ほとんどない。"
+      },
+      {
+       "id": "housing.waste.collect",
+       "label": "集めて処理場へ",
+       "hint": "曜日を間違えると、近所に知られる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "housing.waste.dump",
+       "label": "街の外へ捨てる",
+       "hint": "捨て場で暮らす人々の、独自の市場がある。"
+      },
+      {
+       "id": "housing.waste.burn",
+       "label": "燃やす",
+       "hint": "風向きの苦情が、毎年出る。"
+      },
+      {
+       "id": "housing.waste.animal",
+       "label": "家畜に食べさせる",
+       "hint": "路地の豚が、清掃係を兼ねる。"
+      },
+      {
+       "id": "housing.waste.magic",
+       "label": "術や生き物に消させる",
+       "hint": "消えた物が、どこへ行ったかは聞かない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "housing.cleaner",
+     "label": "清掃を担う人",
+     "type": "single",
+     "density": 3,
+     "question": "街をきれいに保つ役目と、その扱い。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.cleaner.resident",
+       "label": "住民の当番",
+       "hint": "来ない家のことを、皆が覚えている。"
+      },
+      {
+       "id": "housing.cleaner.hired",
+       "label": "雇われた人",
+       "hint": "朝早く、誰にも会わずに終える。"
+      },
+      {
+       "id": "housing.cleaner.status",
+       "label": "特定の身分の人",
+       "hint": "必要とされながら、避けられている。"
+      },
+      {
+       "id": "housing.cleaner.official",
+       "label": "役所の職員",
+       "hint": "街の変化に、最初に気づく。"
+      },
+      {
+       "id": "housing.cleaner.machine",
+       "label": "機械や使い魔",
+       "hint": "落とし物も、一緒に片づけられる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "housing.facility",
+   "label": "施設（施設ごと）",
+   "fields": [
+    {
+     "id": "housing.fa_name",
+     "label": "施設名",
+     "type": "text",
+     "density": 1,
+     "question": "看板の名と、地元での呼び名が違ってもよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "facility",
+     "naming": "facility"
+    },
+    {
+     "id": "housing.fa_type",
+     "label": "種類",
+     "type": "single",
+     "density": 1,
+     "question": "何をする場所か。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "facility",
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.fa_type.inn",
+       "label": "宿屋・ホテル",
+       "hint": "泊まる理由を、尋ねない主人がいる。"
+      },
+      {
+       "id": "housing.fa_type.shop",
+       "label": "商店",
+       "hint": "棚の並びに、店主の性格が出る。"
+      },
+      {
+       "id": "housing.fa_type.tavern",
+       "label": "酒場・食堂",
+       "hint": "席の決まった常連がいる。"
+      },
+      {
+       "id": "housing.fa_type.hospital",
+       "label": "病院・治療所",
+       "hint": "待合室では、皆が少しだけ正直になる。"
+      },
+      {
+       "id": "housing.fa_type.school",
+       "label": "学校",
+       "hint": "放課後のほうが、記憶に残る。"
+      },
+      {
+       "id": "housing.fa_type.temple",
+       "label": "神殿・寺院・教会",
+       "hint": "昼は静かで、夜に人が来る。"
+      },
+      {
+       "id": "housing.fa_type.theater",
+       "label": "劇場・娯楽施設",
+       "hint": "裏口に、花を持った人が立っている。"
+      },
+      {
+       "id": "housing.fa_type.bathhouse",
+       "label": "浴場",
+       "hint": "湯気の向こうの会話は、広まりやすい。"
+      },
+      {
+       "id": "housing.fa_type.library",
+       "label": "図書館・書庫",
+       "hint": "閲覧に許可の要る棚がある。"
+      },
+      {
+       "id": "housing.fa_type.office",
+       "label": "役所・集会所",
+       "hint": "待たされる椅子の硬さを、皆が知っている。"
+      },
+      {
+       "id": "housing.fa_type.guild",
+       "label": "組合の会館",
+       "hint": "掲示板の前に、仕事を探す人が並ぶ。"
+      },
+      {
+       "id": "housing.fa_type.prison",
+       "label": "牢・収容施設",
+       "hint": "差し入れの日の、門の前の列。"
+      },
+      {
+       "id": "housing.fa_type.factory",
+       "label": "工場・工房",
+       "hint": "音が止まると、近所が心配する。"
+      },
+      {
+       "id": "housing.fa_type.castle",
+       "label": "城・館",
+       "hint": "使用人の通路を通れば、会わずに済む。"
+      },
+      {
+       "id": "housing.fa_type.lab",
+       "label": "研究施設",
+       "hint": "地下の部屋番号が、一つ飛んでいる。"
+      },
+      {
+       "id": "housing.fa_type.dormitory",
+       "label": "寮・宿舎",
+       "hint": "規則の抜け道が、代々伝わる。"
+      }
+     ]
+    },
+    {
+     "id": "housing.fa_owner",
+     "label": "管理主体",
+     "type": "text",
+     "density": 2,
+     "question": "国、街、教団、個人、企業。経営が苦しいかどうかも。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "facility"
+    },
+    {
+     "id": "housing.fa_access",
+     "label": "利用できる人",
+     "type": "text",
+     "density": 1,
+     "question": "会員、身分、年齢、性別、種族など。断られる場面を考えると具体的になる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "facility"
+    },
+    {
+     "id": "housing.fa_cost",
+     "label": "費用",
+     "type": "text",
+     "density": 2,
+     "question": "入場料、宿代、治療費。払えない人はどうするか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "facility"
+    },
+    {
+     "id": "housing.fa_hours",
+     "label": "開いている時間",
+     "type": "text",
+     "density": 3,
+     "question": "営業日、休みの日、夜間の扱い。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "facility"
+    },
+    {
+     "id": "housing.fa_look",
+     "label": "様子",
+     "type": "longtext",
+     "density": 1,
+     "question": "入口、匂い、音、名物の人。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "facility"
+    },
+    {
+     "id": "housing.fa_spread",
+     "label": "同じ種類の施設の多さ",
+     "type": "single",
+     "density": 2,
+     "question": "どこにでもあるか、ここにしかないか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "facility",
+     "axis": "era",
+     "options": [
+      {
+       "id": "housing.fa_spread.everywhere",
+       "label": "どの町にもある",
+       "hint": "違いを語れるのは、通の客。"
+      },
+      {
+       "id": "housing.fa_spread.cities",
+       "label": "都市にだけある",
+       "hint": "田舎から、泊まりがけで来る。"
+      },
+      {
+       "id": "housing.fa_spread.few",
+       "label": "国に数か所",
+       "hint": "予約や紹介がものを言う。"
+      },
+      {
+       "id": "housing.fa_spread.one",
+       "label": "ここだけ",
+       "hint": "代わりがないことが、弱みにもなる。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

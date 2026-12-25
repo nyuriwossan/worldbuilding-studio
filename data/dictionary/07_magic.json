@@ -1,0 +1,1001 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "magic",
+ "no": "07",
+ "label": "魔法・特殊能力",
+ "subcategories": [
+  {
+   "id": "magic.overview",
+   "label": "力の位置づけ",
+   "fields": [
+    {
+     "id": "magic.exists",
+     "label": "力の広まり方",
+     "type": "single",
+     "density": 1,
+     "question": "魔法や異能が、社会にどれだけあるか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.exists.daily",
+       "label": "日用品の一部",
+       "hint": "灯りも洗濯も術でまかなう。使えない人の不便が問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.exists.profession",
+       "label": "専門職の技",
+       "hint": "頼めば費用がかかる。資格の有無が信用になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.exists.rare",
+       "label": "ごく一部の人だけ",
+       "hint": "見つかった時点で、本人の進路がほぼ決まる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.exists.secret",
+       "label": "知られていない",
+       "hint": "使えることより、隠し続けることが難しい。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.exists.fading",
+       "label": "弱まりつつある",
+       "hint": "親にできたことが、子にはできない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.public_name",
+     "label": "力の呼び名",
+     "type": "text",
+     "density": 1,
+     "question": "「魔法」「異能」「奇跡」など。公的な名称と俗称が違うこともある。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "naming": "ability"
+    },
+    {
+     "id": "magic.attitude",
+     "label": "社会の受け止め方",
+     "type": "multi",
+     "density": 2,
+     "question": "使える人に向けられる視線。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.attitude.respect",
+       "label": "尊敬",
+       "hint": "頼られることを断れない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.attitude.fear",
+       "label": "恐れ",
+       "hint": "事件が起きると、真っ先に疑われる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.attitude.use",
+       "label": "便利な道具扱い",
+       "hint": "礼は言われるが、名前は覚えられない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.attitude.envy",
+       "label": "羨望",
+       "hint": "努力で得たものまで、才能と言われる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.attitude.normal",
+       "label": "特に何も思わない",
+       "hint": "足が速い人、くらいの扱い。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magic.system",
+   "label": "力の体系（系統ごと）",
+   "fields": [
+    {
+     "id": "magic.ab_name",
+     "label": "系統の名",
+     "type": "text",
+     "density": 1,
+     "question": "流派・種別・分類の名。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "ability",
+     "naming": "ability"
+    },
+    {
+     "id": "magic.ab_source",
+     "label": "力の源",
+     "type": "single",
+     "density": 1,
+     "question": "どこから力が来るか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "ability",
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.ab_source.element",
+       "label": "自然の元素",
+       "hint": "土地によって、使いやすい力が違う。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_source.inner",
+       "label": "使い手自身の生命力",
+       "hint": "無理をすれば、体にそのまま返る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_source.ambient",
+       "label": "空間に満ちる力",
+       "hint": "薄い土地では、熟練者もただの人になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_source.spirit",
+       "label": "精霊や異界の存在",
+       "hint": "力ではなく、協力してもらっている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_source.divine",
+       "label": "神や信仰",
+       "hint": "教えに背いたとき、使えなくなるのかどうか。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_source.object",
+       "label": "特定の物品や結晶",
+       "hint": "奪われ、売られ、壊れる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_source.knowledge",
+       "label": "術式や言葉そのもの",
+       "hint": "正しく書けば誰でも動くので、文字が管理される。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_source.tech",
+       "label": "未解明の技術",
+       "hint": "仕組みを知らずに使っている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_source.unknown",
+       "label": "分かっていない",
+       "hint": "研究者の数だけ説がある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.ab_origin",
+     "label": "身につけ方",
+     "type": "multi",
+     "density": 1,
+     "question": "どうすれば使えるようになるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "ability",
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.ab_origin.blood",
+       "label": "血筋",
+       "hint": "婚姻と養子が、力の問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_origin.innate",
+       "label": "生まれつき無作為に",
+       "hint": "きょうだいで一人だけ、ということが起こる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_origin.awaken",
+       "label": "出来事をきっかけに目覚める",
+       "hint": "命の危険や強い感情が引き金になりやすい。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_origin.study",
+       "label": "学んで習得",
+       "hint": "学費と時間のある者が有利になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_origin.contract",
+       "label": "契約する",
+       "hint": "条項の読み違いが、命取りになる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_origin.tool",
+       "label": "道具があれば使える",
+       "hint": "持ち主が変われば、使い手も変わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_origin.implant",
+       "label": "施術や移植",
+       "hint": "成功例だけが宣伝される。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_origin.practice",
+       "label": "実践の中で伸びる",
+       "hint": "安全な練習の場がないことが問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.ab_use",
+     "label": "発動のしかた",
+     "type": "multi",
+     "density": 1,
+     "question": "使っている場面が目に浮かぶように選ぶ。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "ability",
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.ab_use.chant",
+       "label": "言葉を唱える",
+       "hint": "口をふさがれると使えない。方言で効き目が変わる説もある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_use.gesture",
+       "label": "身ぶりや印",
+       "hint": "手袋、手枷、けがが死活問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_use.draw",
+       "label": "図形や文字を書く",
+       "hint": "時間はかかるが、残しておける。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_use.ritual",
+       "label": "儀式を行う",
+       "hint": "人数と日取りの調整が、いちばん大変。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_use.will",
+       "label": "念じるだけ",
+       "hint": "証拠が残らず、疑いも晴れない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_use.device",
+       "label": "装置で動かす",
+       "hint": "整備と燃料の話になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_use.song",
+       "label": "歌や踊り",
+       "hint": "芸能と見分けがつかない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_use.passive",
+       "label": "常に働いている",
+       "hint": "止められないことが、本人の悩みになる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.ab_effect",
+     "label": "できること",
+     "type": "multi",
+     "density": 1,
+     "question": "主な働き。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "ability",
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.ab_effect.attack",
+       "label": "攻撃・破壊",
+       "hint": "平時に、使い道のない人が生まれる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.heal",
+       "label": "癒やし・回復",
+       "hint": "医療と、値段と、順番の問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.protect",
+       "label": "守り・結界",
+       "hint": "内と外の線を引く力でもある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.move",
+       "label": "移動・転移",
+       "hint": "距離で成り立つ商売が、すべて変わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.know",
+       "label": "察知・予知・鑑定",
+       "hint": "知られたくない人との関係がこじれる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.mind",
+       "label": "心や記憶に触れる",
+       "hint": "同意を、どう確かめるかが問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.shape",
+       "label": "変身・変化",
+       "hint": "本人確認の制度が必要になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.create",
+       "label": "作り出す・変質させる",
+       "hint": "作れないものが何かが、経済を守っている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.summon",
+       "label": "呼び寄せる・使役する",
+       "hint": "呼ばれた側の都合を、誰が代弁するか。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.curse",
+       "label": "呪い・封じ",
+       "hint": "解く条件が、かけた側の未練を示す。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.weather",
+       "label": "天候・土地を動かす",
+       "hint": "隣の土地の雨を、奪うことになる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_effect.life",
+       "label": "暮らしの小さな手助け",
+       "hint": "火を起こす、乾かす、探し物を見つける。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.ab_detail",
+     "label": "具体的な使い方の例",
+     "type": "longtext",
+     "density": 2,
+     "question": "典型的な場面を一つ書いておくと、作中でぶれにくい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "ability"
+    }
+   ]
+  },
+  {
+   "id": "magic.limits",
+   "label": "制約と代償（系統ごと）",
+   "fields": [
+    {
+     "id": "magic.ab_cost",
+     "label": "代償",
+     "type": "multi",
+     "density": 1,
+     "question": "使うと何を失うか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "entity": "ability",
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.ab_cost.fatigue",
+       "label": "疲労",
+       "hint": "翌日の仕事に響く。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_cost.lifespan",
+       "label": "寿命",
+       "hint": "周囲は止めるが、本人は計算している。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_cost.memory",
+       "label": "記憶や感情",
+       "hint": "何を忘れたかを、本人は知らない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_cost.material",
+       "label": "材料・燃料",
+       "hint": "一回の値段が、帳簿に残る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_cost.body",
+       "label": "体の変化",
+       "hint": "隠しきれなくなる日が来る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_cost.luck",
+       "label": "別の誰かや場所に反動",
+       "hint": "気づくのは、ずっと後になってから。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_cost.debt",
+       "label": "契約相手への借り",
+       "hint": "返す時期を、相手が選べる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.ab_limit",
+     "label": "制約",
+     "type": "multi",
+     "density": 1,
+     "question": "できない条件。強い力ほど決めておくと扱いやすい。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "entity": "ability",
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.ab_limit.count",
+       "label": "回数や量に限りがある",
+       "hint": "最後の一回をいつ使うかが、場面になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_limit.range",
+       "label": "距離や範囲",
+       "hint": "近づかなければならない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_limit.time",
+       "label": "時間や時期",
+       "hint": "夜明けまで、満月の間だけ、など。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_limit.target",
+       "label": "対象に条件",
+       "hint": "生き物には効かない、名を知る相手だけ、など。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_limit.place",
+       "label": "場所に左右される",
+       "hint": "慣れない土地では、勝手が違う。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_limit.emotion",
+       "label": "感情に左右される",
+       "hint": "冷静でいられる人ほど強いのか、その逆か。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_limit.counter",
+       "label": "打ち消す手段がある",
+       "hint": "守る側にも、商売や職業が生まれる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.ab_impossible",
+     "label": "どうしてもできないこと",
+     "type": "text",
+     "density": 1,
+     "question": "死者を戻す、時間を戻すなど。ここが決まると物語の重みが保たれる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "ability"
+    },
+    {
+     "id": "magic.ab_failure",
+     "label": "失敗すると",
+     "type": "multi",
+     "density": 2,
+     "question": "うまくいかなかったときの結果。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "ability",
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.ab_failure.nothing",
+       "label": "何も起きない",
+       "hint": "恥だけが残る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_failure.backfire",
+       "label": "自分に返る",
+       "hint": "教える側が、最初に話すこと。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_failure.runaway",
+       "label": "暴走する",
+       "hint": "止める役が決められている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_failure.twist",
+       "label": "違う結果になる",
+       "hint": "願いの言い方が悪かった、と言われる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.ab_failure.trace",
+       "label": "痕跡が残る",
+       "hint": "後から追われる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magic.people",
+   "label": "担い手と制度",
+   "fields": [
+    {
+     "id": "magic.holders",
+     "label": "使い手の割合",
+     "type": "text",
+     "density": 2,
+     "question": "「村に一人」「千人に一人」「誰でも少しは」など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "magic.test",
+     "label": "適性の調べ方",
+     "type": "single",
+     "density": 3,
+     "question": "力の有無が、いつ、どう分かるか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.test.birth",
+       "label": "生まれてすぐ",
+       "hint": "親が、結果を伏せておくことがある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.test.school",
+       "label": "学校や成人のときに一斉に",
+       "hint": "結果の日を境に、友人関係が変わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.test.self",
+       "label": "本人が気づくまで",
+       "hint": "気づかないまま年を取る人もいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.test.none",
+       "label": "調べる方法がない",
+       "hint": "詐称と疑いが、どちらもなくならない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.law",
+     "label": "法での扱い",
+     "type": "multi",
+     "density": 2,
+     "question": "国や地域ごとに変えると、国境が意味をもつ。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.law.free",
+       "label": "規制なし",
+       "hint": "事故が起きても、裁く条文がない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.law.license",
+       "label": "免許が必要",
+       "hint": "無免許の腕利きが、裏通りにいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.law.register",
+       "label": "登録が必要",
+       "hint": "名簿を誰が見られるかで、意味が変わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.law.type",
+       "label": "特定の術だけ禁止",
+       "hint": "何が禁じられているかの一覧自体が、秘密になっている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.law.ban",
+       "label": "全面的に禁止",
+       "hint": "癒やしのために使った者を、どう裁くか。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.law.monopoly",
+       "label": "国や教団が独占",
+       "hint": "所属しないことが、違法になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.law.duty",
+       "label": "使い手に奉仕義務",
+       "hint": "才能が見つかることを、家族が恐れる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.abuse",
+     "label": "悪用と事故",
+     "type": "multi",
+     "density": 3,
+     "question": "社会が、実際に困っていること。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "magic.abuse.crime",
+       "label": "犯罪に使われる",
+       "hint": "手口に、捜査が追いつかない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.abuse.accident",
+       "label": "制御できない事故",
+       "hint": "補償を誰が払うか。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.abuse.addict",
+       "label": "使いすぎと依存",
+       "hint": "やめたいと言える場所がない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.abuse.traffic",
+       "label": "能力者や道具の売買",
+       "hint": "買い手の名簿に、意外な名前がある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "magic.abuse.weapon",
+       "label": "兵器への転用",
+       "hint": "癒やしの研究と、同じ予算で進んでいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "magic.substitute",
+     "label": "力がなければどうするか",
+     "type": "longtext",
+     "density": 3,
+     "question": "使えない人や、使えない日に、同じことをどう済ませているか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,746 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "nation",
+ "no": "03",
+ "label": "国家・地域・都市",
+ "subcategories": [
+  {
+   "id": "nation.state",
+   "label": "国の形（国家ごと）",
+   "fields": [
+    {
+     "id": "nation.name",
+     "label": "国名",
+     "type": "text",
+     "density": 1,
+     "question": "正式名称。通称が違うなら別称欄へ。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation",
+     "naming": "nation"
+    },
+    {
+     "id": "nation.alias",
+     "label": "通称・別称",
+     "type": "text",
+     "density": 2,
+     "question": "住民・隣国・敵国で呼び方が違うことがある。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation"
+    },
+    {
+     "id": "nation.form",
+     "label": "国家の形",
+     "type": "single",
+     "density": 1,
+     "question": "主権をどこに置く国か。統治の実際は「政治・法律」で決める。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation",
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.form.kingdom",
+       "label": "王国",
+       "hint": "一つの王家が領域をまとめる。王の力の強さは別の話。"
+      },
+      {
+       "id": "nation.form.empire",
+       "label": "帝国",
+       "hint": "出自の違う地域を、一つの中心がまとめて支配する。"
+      },
+      {
+       "id": "nation.form.republic",
+       "label": "共和国",
+       "hint": "君主を置かず、公の代表が国を運ぶ。代表を選べる人の範囲が焦点。"
+      },
+      {
+       "id": "nation.form.federation",
+       "label": "連邦・連合",
+       "hint": "各地が自分の法を持ち、共通の課題だけを中央に預ける。"
+      },
+      {
+       "id": "nation.form.citystate",
+       "label": "都市国家",
+       "hint": "一つの街と周辺だけの国。交易と外交で生き延びる。"
+      },
+      {
+       "id": "nation.form.theocracy",
+       "label": "神聖国家",
+       "hint": "信仰の指導者や教義が、国の正統性の根拠になる。"
+      },
+      {
+       "id": "nation.form.tribal",
+       "label": "部族・氏族の連合",
+       "hint": "血縁の集まりが対等に結び、長は調停役に近い。"
+      },
+      {
+       "id": "nation.form.corporate",
+       "label": "企業が治める領域",
+       "hint": "市民は社員や契約者で、解雇が追放に等しい。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "nation.form.colony",
+       "label": "植民地・従属地域",
+       "hint": "決定は遠い本国で下され、現地の役人が板挟みになる。"
+      },
+      {
+       "id": "nation.form.stateless",
+       "label": "国家をもたない地域",
+       "hint": "名乗る者はいても、税と裁判が行き届かない。"
+      }
+     ]
+    },
+    {
+     "id": "nation.origin",
+     "label": "成り立ち",
+     "type": "single",
+     "density": 3,
+     "question": "建国の正統性がどこに由来するか。詳しい出来事は「歴史・伝承」へ。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation",
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.origin.conquest",
+       "label": "征服",
+       "hint": "支配した側とされた側の記憶が、同じ国に同居している。"
+      },
+      {
+       "id": "nation.origin.union",
+       "label": "合意による統合",
+       "hint": "約束の文言の解釈が、何世代も争われる。"
+      },
+      {
+       "id": "nation.origin.independence",
+       "label": "独立",
+       "hint": "元の支配国との関係が、政治の軸に残る。"
+      },
+      {
+       "id": "nation.origin.settlement",
+       "label": "入植・開拓",
+       "hint": "開いた土地に、先に住んでいた者がいたかが問われる。"
+      },
+      {
+       "id": "nation.origin.successor",
+       "label": "滅びた国の後継",
+       "hint": "複数の国が、同じ過去の正統を名乗る。"
+      }
+     ]
+    },
+    {
+     "id": "nation.capital",
+     "label": "首都",
+     "type": "text",
+     "density": 1,
+     "question": "政治の中心。経済や信仰の中心と別でもよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation",
+     "naming": "city"
+    },
+    {
+     "id": "nation.capital_type",
+     "label": "都の性格",
+     "type": "single",
+     "density": 3,
+     "question": "都がどうしてそこにあるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation",
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.capital_type.old",
+       "label": "古都",
+       "hint": "歴史の重みで選ばれ、道が狭く家賃が高い。"
+      },
+      {
+       "id": "nation.capital_type.planned",
+       "label": "計画都市",
+       "hint": "整った街路に、設計者の理想と無理が残る。"
+      },
+      {
+       "id": "nation.capital_type.port",
+       "label": "港の都",
+       "hint": "富と情報と病気が、最初に入ってくる。"
+      },
+      {
+       "id": "nation.capital_type.moving",
+       "label": "移る都",
+       "hint": "季節や治世で移動し、政府は荷造りに慣れている。"
+      },
+      {
+       "id": "nation.capital_type.dual",
+       "label": "二つの都",
+       "hint": "儀礼と実務、王と商人など、役目が分かれている。"
+      }
+     ]
+    },
+    {
+     "id": "nation.territory",
+     "label": "広さと人口の目安",
+     "type": "longtext",
+     "density": 2,
+     "question": "「馬で何日」「一つの街に全員が入る」など感覚的な表現でもよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation"
+    },
+    {
+     "id": "nation.population",
+     "label": "人口",
+     "type": "number",
+     "density": 3,
+     "question": "おおよそで構わない。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation",
+     "unit": "人"
+    },
+    {
+     "id": "nation.features",
+     "label": "国の特色",
+     "type": "longtext",
+     "density": 1,
+     "question": "名物・気風・他国からの評判。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation"
+    },
+    {
+     "id": "nation.identity",
+     "label": "国としてのまとまり",
+     "type": "multi",
+     "density": 2,
+     "question": "人々が「同じ国の者」と感じる根拠。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "nation",
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.identity.crown",
+       "label": "君主への忠誠",
+       "hint": "代替わりのたびに、結束が試される。"
+      },
+      {
+       "id": "nation.identity.law",
+       "label": "共通の法と制度",
+       "hint": "出自が違っても、同じ手続きに従うことで仲間になる。"
+      },
+      {
+       "id": "nation.identity.faith",
+       "label": "共通の信仰",
+       "hint": "改宗した者、信じない者の居場所が問題になる。"
+      },
+      {
+       "id": "nation.identity.memory",
+       "label": "共通の歴史",
+       "hint": "語られる歴史から外された人々がいる。"
+      },
+      {
+       "id": "nation.identity.threat",
+       "label": "共通の敵",
+       "hint": "脅威が去ったとき、何でまとまるのかを誰も考えていない。"
+      },
+      {
+       "id": "nation.identity.weak",
+       "label": "まとまりは弱い",
+       "hint": "出身地のほうが、国よりずっと大切にされる。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nation.place",
+   "label": "地域・都市（場所ごと）",
+   "fields": [
+    {
+     "id": "nation.place_name",
+     "label": "地域・都市名",
+     "type": "text",
+     "density": 1,
+     "question": "街、村、地方、施設群など。親の国や地域は登録画面で選ぶ。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "place",
+     "naming": "city"
+    },
+    {
+     "id": "nation.place_type",
+     "label": "種類",
+     "type": "single",
+     "density": 1,
+     "question": "場所の主な役割。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "place",
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.place_type.capital",
+       "label": "首都・主都",
+       "hint": "役所と社交が集まり、田舎から出てきた若者が最初に戸惑う。"
+      },
+      {
+       "id": "nation.place_type.port",
+       "label": "港湾都市",
+       "hint": "言葉の混じる市場と、検疫所と、船待ちの宿がある。"
+      },
+      {
+       "id": "nation.place_type.fort",
+       "label": "要塞・国境の街",
+       "hint": "平時は退屈な兵士と商人の街、有事には最前線。"
+      },
+      {
+       "id": "nation.place_type.market",
+       "label": "市場町",
+       "hint": "市の立つ日だけ人口が何倍にもなる。"
+      },
+      {
+       "id": "nation.place_type.industrial",
+       "label": "工業都市",
+       "hint": "煙と騒音と稼ぎがある。労働者街の路地が物語を抱える。"
+      },
+      {
+       "id": "nation.place_type.academic",
+       "label": "学術都市",
+       "hint": "学生と下宿と論争の街。町の住民との軋轢も名物。"
+      },
+      {
+       "id": "nation.place_type.sacred",
+       "label": "聖地・門前町",
+       "hint": "巡礼者の落とす金で成り立ち、俗っぽさと敬虔さが同居する。"
+      },
+      {
+       "id": "nation.place_type.farm",
+       "label": "農村",
+       "hint": "仕事が共同で行われ、欠席の理由まで知られている。"
+      },
+      {
+       "id": "nation.place_type.frontier",
+       "label": "開拓地",
+       "hint": "法より先に人が住み、腕の立つ者が仮の秩序になる。"
+      },
+      {
+       "id": "nation.place_type.nomad",
+       "label": "移動する共同体",
+       "hint": "季節の道筋そのものが領土。地図には載らない。"
+      },
+      {
+       "id": "nation.place_type.mobile",
+       "label": "移動都市",
+       "hint": "街が動くので、住所の意味が違う。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "nation.place_type.orbital",
+       "label": "軌道・宇宙の居住区",
+       "hint": "空気と水の管理者が、市長より力を持つことがある。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      },
+      {
+       "id": "nation.place_type.institution",
+       "label": "学校・病院など大きな施設",
+       "hint": "敷地の中だけで生活が完結する、小さな社会。"
+      }
+     ]
+    },
+    {
+     "id": "nation.place_scale",
+     "label": "人口規模",
+     "type": "single",
+     "density": 2,
+     "question": "正確な人数より、互いの顔が分かるかどうかで決める。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "place",
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.place_scale.hamlet",
+       "label": "集落",
+       "hint": "全員が互いの家族構成を知っている。"
+      },
+      {
+       "id": "nation.place_scale.village",
+       "label": "村",
+       "hint": "店は一つか二つ。よそ者は半日で噂になる。"
+      },
+      {
+       "id": "nation.place_scale.town",
+       "label": "町",
+       "hint": "顔見知りは多いが、知らない人もいる。"
+      },
+      {
+       "id": "nation.place_scale.city",
+       "label": "都市",
+       "hint": "匿名で暮らせる。職業が細かく分かれる。"
+      },
+      {
+       "id": "nation.place_scale.metropolis",
+       "label": "巨大都市",
+       "hint": "区ごとに別の街で、一生行かない区画がある。"
+      }
+     ]
+    },
+    {
+     "id": "nation.place_facility",
+     "label": "備わっている施設",
+     "type": "multi",
+     "density": 2,
+     "question": "村に診療所があるか、街に大学があるか。個別の施設は「住居・建築」に登録できる。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "place",
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.place_facility.market",
+       "label": "市場・商店街",
+       "hint": "買い物の場であり、情報交換の場でもある。"
+      },
+      {
+       "id": "nation.place_facility.clinic",
+       "label": "診療所・治療院",
+       "hint": "なければ、最寄りまで何時間かかるかが命を分ける。"
+      },
+      {
+       "id": "nation.place_facility.school",
+       "label": "学校",
+       "hint": "通えるのが誰かで、町の序列が見える。"
+      },
+      {
+       "id": "nation.place_facility.inn",
+       "label": "宿",
+       "hint": "旅人が来る場所かどうかの目印。"
+      },
+      {
+       "id": "nation.place_facility.worship",
+       "label": "宗教施設",
+       "hint": "冠婚葬祭と集会の場を兼ねることが多い。"
+      },
+      {
+       "id": "nation.place_facility.office",
+       "label": "役所",
+       "hint": "届け出が要る社会かどうかを示す。"
+      },
+      {
+       "id": "nation.place_facility.station",
+       "label": "駅・港・発着場",
+       "hint": "ここから外の世界が始まる。"
+      },
+      {
+       "id": "nation.place_facility.bath",
+       "label": "共同浴場",
+       "hint": "身分の違う人が同じ湯に入るかどうか。"
+      }
+     ]
+    },
+    {
+     "id": "nation.place_feature",
+     "label": "街の見た目と空気",
+     "type": "longtext",
+     "density": 1,
+     "question": "匂い、音、朝と夜の違い。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "place"
+    },
+    {
+     "id": "nation.place_issue",
+     "label": "その土地の悩み",
+     "type": "text",
+     "density": 2,
+     "question": "水不足、若者の流出、隣町との仲など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "place"
+    }
+   ]
+  },
+  {
+   "id": "nation.culture",
+   "label": "文化圏（文化圏ごと）",
+   "fields": [
+    {
+     "id": "nation.cl_name",
+     "label": "文化圏の名",
+     "type": "text",
+     "density": 1,
+     "question": "住民が自覚している名とは限らない。学者や隣人が付けた呼び名でもよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "culture",
+     "naming": "term"
+    },
+    {
+     "id": "nation.cl_shared",
+     "label": "共有しているもの",
+     "type": "multi",
+     "density": 1,
+     "question": "何が同じだと、同じ文化の人だと感じるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "culture",
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.cl_shared.language",
+       "label": "言葉や訛り",
+       "hint": "一言話しただけで、出身を当てられる。"
+      },
+      {
+       "id": "nation.cl_shared.faith",
+       "label": "信仰や行事",
+       "hint": "国境の両側で、同じ夜に灯りがともる。"
+      },
+      {
+       "id": "nation.cl_shared.food",
+       "label": "食べ物と味",
+       "hint": "離れて暮らす者が、最初に恋しがるもの。"
+      },
+      {
+       "id": "nation.cl_shared.custom",
+       "label": "作法や暮らし方",
+       "hint": "靴の脱ぎ方ひとつで、よその人だと分かる。"
+      },
+      {
+       "id": "nation.cl_shared.memory",
+       "label": "過去の出来事",
+       "hint": "同じ歌を、別の国の兵士が口ずさむ。"
+      },
+      {
+       "id": "nation.cl_shared.craft",
+       "label": "衣服や手仕事",
+       "hint": "柄の意味を、持ち主も忘れかけている。"
+      }
+     ]
+    },
+    {
+     "id": "nation.cl_people",
+     "label": "担い手",
+     "type": "text",
+     "density": 1,
+     "question": "どんな種族・身分・職業の人々か。一つの種族に限らなくてよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "culture"
+    },
+    {
+     "id": "nation.cl_area",
+     "label": "広がる範囲",
+     "type": "text",
+     "density": 1,
+     "question": "国境と重ならないことも多い。飛び地や、移り住んだ先も。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "culture"
+    },
+    {
+     "id": "nation.cl_inside",
+     "label": "内側の違い",
+     "type": "text",
+     "density": 2,
+     "question": "地域・世代・身分による差。「本場」を名乗る争いなど。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "culture"
+    },
+    {
+     "id": "nation.cl_state",
+     "label": "今の状態",
+     "type": "single",
+     "density": 2,
+     "question": "伸びているか、薄れているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "culture",
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.cl_state.spread",
+       "label": "周りへ広がっている",
+       "hint": "まねをする人のほうが、作法に厳しい。"
+      },
+      {
+       "id": "nation.cl_state.stable",
+       "label": "保たれている",
+       "hint": "変わらないように見えて、材料は変わっている。"
+      },
+      {
+       "id": "nation.cl_state.mix",
+       "label": "混ざり合っている",
+       "hint": "どちらの料理かと聞かれて、答えに困る。"
+      },
+      {
+       "id": "nation.cl_state.fade",
+       "label": "薄れつつある",
+       "hint": "祖母の言葉を、録っておけばよかった。"
+      },
+      {
+       "id": "nation.cl_state.pressed",
+       "label": "抑えられている",
+       "hint": "家の中だけの、呼び名と歌がある。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nation.border",
+   "label": "国境と外交",
+   "fields": [
+    {
+     "id": "nation.border",
+     "label": "国境の管理",
+     "type": "single",
+     "density": 2,
+     "question": "越えるときに何が起きるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.border.open",
+       "label": "ほぼ自由",
+       "hint": "境界は看板だけで、越えたことに気づかない。"
+      },
+      {
+       "id": "nation.border.toll",
+       "label": "通行料と検査",
+       "hint": "待ち時間に商売が生まれ、賄賂の相場もできる。"
+      },
+      {
+       "id": "nation.border.permit",
+       "label": "許可証が必要",
+       "hint": "書類の有無が、人の扱いを決める。"
+      },
+      {
+       "id": "nation.border.closed",
+       "label": "原則として閉鎖",
+       "hint": "例外の窓口がどこにあるかが、権力の所在を示す。"
+      },
+      {
+       "id": "nation.border.disputed",
+       "label": "線が定まっていない",
+       "hint": "同じ村が、二つの国の地図に載っている。"
+      }
+     ]
+    },
+    {
+     "id": "nation.diplomacy",
+     "label": "国どうしの関係",
+     "type": "table",
+     "density": 1,
+     "question": "同盟・従属・冷戦など。表と裏が違えば分けて書く。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "国A",
+      "国B",
+      "関係",
+      "表向き",
+      "本音"
+     ]
+    },
+    {
+     "id": "nation.treaty",
+     "label": "結ばれている取り決め",
+     "type": "multi",
+     "density": 3,
+     "question": "国どうしを縛る約束。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "nation.treaty.defense",
+       "label": "共同防衛",
+       "hint": "一方の戦争が、自動的に自国の戦争になる。"
+      },
+      {
+       "id": "nation.treaty.trade",
+       "label": "通商協定",
+       "hint": "関税の一行が、産地の町を潰すことがある。"
+      },
+      {
+       "id": "nation.treaty.marriage",
+       "label": "王家どうしの婚姻",
+       "hint": "当人の幸福とは別に、国の約束として扱われる。"
+      },
+      {
+       "id": "nation.treaty.hostage",
+       "label": "人質・留学生の交換",
+       "hint": "人質として来た者が、最も相手国を理解してしまう。"
+      },
+      {
+       "id": "nation.treaty.tribute",
+       "label": "朝貢・貢納",
+       "hint": "対等でないことを、儀礼が毎年確認する。"
+      },
+      {
+       "id": "nation.treaty.arcane",
+       "label": "能力や兵器の制限",
+       "hint": "守られているかを確かめる方法が、問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

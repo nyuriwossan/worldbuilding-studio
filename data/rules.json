@@ -1,0 +1,2720 @@
+{
+ "schema": "wbs-rules",
+ "version": "0.1.0",
+ "levels": {
+  "A": "明示的な設定矛盾",
+  "B": "確認が必要な組み合わせ",
+  "C": "深掘り提案"
+ },
+ "rules": [
+  {
+   "id": "A01",
+   "level": "A",
+   "subject": "world",
+   "title": "同じ項目が二重に確定している",
+   "when": {
+    "op": "fn",
+    "name": "duplicateKey"
+   },
+   "reason": "同じ項目・同じ適用範囲・同じ時代に、異なる確定値が二つ以上ある。画面の操作では起こらず、JSONの読み込みや統合のときに起こりうる。",
+   "questions": [
+    "どちらを残しますか。両方必要なら、適用範囲か時代を分けられます。"
+   ],
+   "fields": [],
+   "from": [
+    "copilot:CR001"
+   ],
+   "note": ""
+  },
+  {
+   "id": "A02",
+   "level": "A",
+   "subject": "scope",
+   "title": "曜日の数が、一週間の日数より多い",
+   "when": {
+    "op": "rows",
+    "field": "calendar.weekday_names",
+    "cmp": ">",
+    "field2": "calendar.week_days"
+   },
+   "reason": "一週間の日数と、登録した曜日の数が両立しない。",
+   "questions": [
+    "一週間の日数を直しますか。曜日の一部は別の暦のものですか。"
+   ],
+   "fields": [
+    "calendar.week_days",
+    "calendar.weekday_names"
+   ],
+   "from": [
+    "copilot:CR001"
+   ],
+   "note": ""
+  },
+  {
+   "id": "A03",
+   "level": "A",
+   "subject": "scope",
+   "title": "「週はない」としながら、曜日が登録されている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "state",
+      "field": "calendar.week_days",
+      "is": "absent"
+     },
+     {
+      "op": "rows",
+      "field": "calendar.weekday_names",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "reason": "週が存在しないという確定と、曜日の一覧が両立しない。",
+   "questions": [
+    "曜日は過去の制度や、別の地域のものですか。"
+   ],
+   "fields": [
+    "calendar.week_days",
+    "calendar.weekday_names"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A04",
+   "level": "A",
+   "subject": "scope",
+   "title": "月の名の数が、一年の月数より多い",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "not",
+      "of": {
+       "op": "has",
+       "field": "calendar.type",
+       "any": [
+        "lunisolar"
+       ]
+      }
+     },
+     {
+      "op": "rows",
+      "field": "calendar.month_names",
+      "cmp": ">",
+      "field2": "calendar.months"
+     }
+    ]
+   },
+   "reason": "一年の月数と、登録した月の名の数が合わない。閏月を置く暦（太陽と月を合わせる暦）は対象外で、暦の種類が未設定のあいだは判定しない。",
+   "questions": [
+    "月以外の季節名が混ざっていますか。"
+   ],
+   "fields": [
+    "calendar.months",
+    "calendar.month_names"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A05",
+   "level": "A",
+   "subject": "scope",
+   "title": "「力は存在しない」としながら、力の体系がある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "state",
+      "field": "magic.exists",
+      "is": "absent"
+     },
+     {
+      "op": "fn",
+      "name": "entityHere",
+      "type": "ability"
+     }
+    ]
+   },
+   "reason": "同じ範囲・同じ時代に、力の不存在と、力の体系の登録がある。体系の適用範囲や時代を別にしていれば対象外。",
+   "questions": [
+    "体系は別の地域や、過去のものですか。人々が信じているだけですか。"
+   ],
+   "fields": [
+    "magic.exists"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A06",
+   "level": "A",
+   "subject": "scope",
+   "title": "「超常は存在しない」としながら、力の広まり方が決まっている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "state",
+      "field": "foundation.supernatural",
+      "is": "absent"
+     },
+     {
+      "op": "state",
+      "field": "magic.exists",
+      "is": "set"
+     }
+    ]
+   },
+   "reason": "世界の前提と、魔法・特殊能力の設定が同じ範囲で食い違う。",
+   "questions": [
+    "信仰や手品としての「魔法」であれば、呼び名の欄に書く方法があります。"
+   ],
+   "fields": [
+    "foundation.supernatural",
+    "magic.exists"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A07",
+   "level": "A",
+   "subject": "scope",
+   "title": "「通貨はない」としながら、通貨が登録されている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "state",
+      "field": "economy.money_state",
+      "is": "absent"
+     },
+     {
+      "op": "fn",
+      "name": "entityHere",
+      "type": "currency"
+     }
+    ]
+   },
+   "reason": "同じ範囲・同じ時代に、通貨の不存在と、通貨の登録がある。",
+   "questions": [
+    "昔の通貨や、外の国の通貨ですか。通貨の適用範囲や時代を指定すると解消します。"
+   ],
+   "fields": [
+    "economy.money_state"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A08",
+   "level": "A",
+   "subject": "world",
+   "title": "固定した交換比率が、一周すると合わない",
+   "when": {
+    "op": "fn",
+    "name": "rateCycle",
+    "fixedOnly": true
+   },
+   "reason": "「固定」とした通貨の比率を順にたどると、出発点の量に戻らない。差が2%以内なら端数とみなす。",
+   "questions": [
+    "どの比率を基準にしますか。意図した歪みなら、両替で儲ける人が出てきます。"
+   ],
+   "fields": [],
+   "from": [
+    "copilot:CR002"
+   ],
+   "note": "元の候補「交換不可なのに比率がある」は、公定と非公定が分かれる場合に成立するため、B09に移した。"
+  },
+  {
+   "id": "A09",
+   "level": "A",
+   "subject": "entity:species",
+   "title": "「死なない」としながら、寿命の数字がある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "species.sp_lifespan",
+      "any": [
+       "immortal"
+      ]
+     },
+     {
+      "op": "state",
+      "field": "species.sp_years",
+      "is": "set"
+     }
+    ]
+   },
+   "reason": "同じ種族に、不死と平均寿命の数字が確定している。",
+   "questions": [
+    "「老いないが死ぬことはある」に近い設定ですか。伝承の中の数字ですか。"
+   ],
+   "fields": [
+    "species.sp_lifespan",
+    "species.sp_years"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A10",
+   "level": "A",
+   "subject": "world",
+   "title": "地域や組織の親子関係が輪になっている",
+   "when": {
+    "op": "fn",
+    "name": "parentCycle"
+   },
+   "reason": "AがBに含まれ、BがAに含まれている。継承の計算ができなくなる。",
+   "questions": [
+    "どちらが大きい単位ですか。"
+   ],
+   "fields": [],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A11",
+   "level": "A",
+   "subject": "scope",
+   "title": "「婚姻はない」としながら、婚礼や相手の決まり方がある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "state",
+      "field": "family.marriage_form",
+      "is": "absent"
+     },
+     {
+      "op": "any",
+      "of": [
+       {
+        "op": "state",
+        "field": "family.wedding",
+        "is": "set"
+       },
+       {
+        "op": "state",
+        "field": "family.marriage_choice",
+        "is": "set"
+       },
+       {
+        "op": "state",
+        "field": "family.divorce",
+        "is": "set"
+       }
+      ]
+     }
+    ]
+   },
+   "reason": "婚姻の不存在と、婚姻に関する設定が同じ範囲にある。",
+   "questions": [
+    "制度としての婚姻はないが、似た儀式はある、という意味ですか。"
+   ],
+   "fields": [
+    "family.marriage_form",
+    "family.wedding",
+    "family.marriage_choice"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "level": "A",
+   "subject": "scope",
+   "title": "「文字はない」としながら、多くの人が読み書きできる",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "state",
+      "field": "language.script",
+      "is": "absent"
+     },
+     {
+      "op": "has",
+      "field": "work.literacy",
+      "any": [
+       "half",
+       "most",
+       "town",
+       "few"
+      ]
+     }
+    ]
+   },
+   "reason": "文字の不存在と、読み書きできる人の割合が同じ範囲にある。",
+   "questions": [
+    "読み書きの対象は、記号や結び目のような別のものですか。それなら文字のしくみの欄で選べます。"
+   ],
+   "fields": [
+    "language.script",
+    "work.literacy"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A13",
+   "level": "A",
+   "subject": "scope",
+   "title": "「酒はない」としながら、普段の飲み物に弱い酒がある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "state",
+      "field": "food.alcohol",
+      "is": "absent"
+     },
+     {
+      "op": "has",
+      "field": "food.water_safe",
+      "any": [
+       "beer"
+      ]
+     }
+    ]
+   },
+   "reason": "酒の不存在と、酒を日常に飲む設定が同じ範囲にある。",
+   "questions": [
+    "酔わない発酵飲料ですか。禁じられているだけなら「禁止」を選べます。"
+   ],
+   "fields": [
+    "food.alcohol",
+    "food.water_safe"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "level": "A",
+   "subject": "world",
+   "title": "参照先が見つからない",
+   "when": {
+    "op": "fn",
+    "name": "danglingRef"
+   },
+   "reason": "削除された、または読み込めなかったデータを指している項目がある。",
+   "questions": [
+    "別のデータに付け替えますか。参照だけを外しますか。"
+   ],
+   "fields": [],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B01",
+   "level": "B",
+   "subject": "scope",
+   "title": "力を禁じる土地に、能力者の学校がある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "magic.law",
+      "any": [
+       "ban"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "work.school",
+      "any": [
+       "arcane"
+      ]
+     }
+    ]
+   },
+   "reason": "成立しうる。例外や特区、隠れた学校など、理由があると場面になる。",
+   "questions": [
+    "学校は公に認められていますか。",
+    "卒業した人は、どこで力を使いますか。"
+   ],
+   "fields": [
+    "magic.law",
+    "work.school"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B02",
+   "level": "B",
+   "subject": "scope",
+   "title": "隠されているはずの力が、日用品や専門職になっている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "foundation.supernatural",
+      "any": [
+       "secret"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "magic.exists",
+      "any": [
+       "daily",
+       "profession"
+      ]
+     }
+    ]
+   },
+   "reason": "知っている範囲と、使われている範囲がずれている可能性がある。",
+   "questions": [
+    "知っているのは、どの範囲の人ですか。",
+    "日用品のほうは、別のものだと説明されていますか。"
+   ],
+   "fields": [
+    "foundation.supernatural",
+    "magic.exists"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B03",
+   "level": "B",
+   "subject": "scope",
+   "title": "月数と日数の掛け算が、一年の日数と合わない",
+   "when": {
+    "op": "calc",
+    "left": [
+     "*",
+     "calendar.months",
+     "calendar.month_days"
+    ],
+    "cmp": "!=",
+    "right": "calendar.year_days"
+   },
+   "reason": "一か月の日数は代表値なので、矛盾とは限らない。余りの日の扱いが決まっていないことが多い。",
+   "questions": [
+    "余った日は、祭りの日ですか。月ごとに日数が違いますか。",
+    "数年に一度の調整はありますか。"
+   ],
+   "fields": [
+    "calendar.months",
+    "calendar.month_days",
+    "calendar.year_days"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B04",
+   "level": "B",
+   "subject": "scope",
+   "title": "曜日の数が、一週間の日数に足りない",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "rows",
+      "field": "calendar.weekday_names",
+      "cmp": ">=",
+      "value": 1
+     },
+     {
+      "op": "rows",
+      "field": "calendar.weekday_names",
+      "cmp": "<",
+      "field2": "calendar.week_days"
+     }
+    ]
+   },
+   "reason": "書きかけか、名前のない日があるかのどちらか。",
+   "questions": [
+    "残りの曜日は、これから決めますか。名前で呼ばない日がありますか。"
+   ],
+   "fields": [
+    "calendar.weekday_names",
+    "calendar.week_days"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B05",
+   "level": "B",
+   "subject": "scope",
+   "title": "「人間だけ」の土地に、別の種族が登録されている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "species.composition",
+      "any": [
+       "human_only"
+      ]
+     },
+     {
+      "op": "fn",
+      "name": "entityHere",
+      "type": "species",
+      "whereNot": {
+       "field": "species.sp_kind",
+       "only": [
+        "organic"
+       ]
+      },
+      "exceptTemplate": "human"
+     }
+    ]
+   },
+   "reason": "絶滅した種族や、存在を知られていない種族なら成立する。",
+   "questions": [
+    "その種族は、今もいますか。住民は知っていますか。"
+   ],
+   "fields": [
+    "species.composition"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B06",
+   "level": "B",
+   "subject": "scope",
+   "title": "通貨は一種類のはずが、複数登録されている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "economy.money_state",
+      "any": [
+       "one"
+      ]
+     },
+     {
+      "op": "fn",
+      "name": "entityHere",
+      "type": "currency",
+      "min": 2
+     }
+    ]
+   },
+   "reason": "旧通貨や、外の国の通貨なら自然に成立する。",
+   "questions": [
+    "古い通貨は、いつまで使えましたか。",
+    "外の通貨は、どこでなら使えますか。"
+   ],
+   "fields": [
+    "economy.money_state"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B07",
+   "level": "B",
+   "subject": "entity:species",
+   "title": "成人年齢が、平均寿命と同じか上回る",
+   "when": {
+    "op": "num",
+    "field": "species.sp_adult",
+    "cmp": ">=",
+    "field2": "species.sp_years"
+   },
+   "reason": "幼いうちに亡くなる者が多いと、平均寿命は低くなる。矛盾とは限らない。",
+   "questions": [
+    "平均寿命は、成人した者の平均ですか、生まれた全員の平均ですか。"
+   ],
+   "fields": [
+    "species.sp_adult",
+    "species.sp_years"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B08",
+   "level": "B",
+   "subject": "entity:ability",
+   "title": "強い力に、代償も制約もないと決めている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "magic.ab_effect",
+      "any": [
+       "heal",
+       "move",
+       "mind",
+       "create"
+      ]
+     },
+     {
+      "op": "state",
+      "field": "magic.ab_cost",
+      "is": "absent"
+     },
+     {
+      "op": "state",
+      "field": "magic.ab_limit",
+      "is": "absent"
+     }
+    ]
+   },
+   "reason": "両方を「存在しない」と明示した場合だけ表示する。無制限の力は、医療・物流・経済のほぼすべてに影響する。",
+   "questions": [
+    "なぜ、まだ困っている人がいるのですか。",
+    "使い手は、頼まれて断れますか。"
+   ],
+   "fields": [
+    "magic.ab_cost",
+    "magic.ab_limit",
+    "magic.ab_impossible"
+   ],
+   "from": [
+    "manus:cr.magic_infrastructure",
+    "manus-note:CR-LS-03"
+   ],
+   "note": ""
+  },
+  {
+   "id": "B09",
+   "level": "B",
+   "subject": "entity:currency",
+   "title": "「交換できない」通貨に、交換比率が書かれている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "economy.cu_rate_type",
+      "any": [
+       "none"
+      ]
+     },
+     {
+      "op": "rows",
+      "field": "economy.cu_rate",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "reason": "公の窓口では交換できず、裏の相場だけがある、という形なら成立する。",
+   "questions": [
+    "その比率は、誰が使っていますか。"
+   ],
+   "fields": [
+    "economy.cu_rate_type",
+    "economy.cu_rate"
+   ],
+   "from": [
+    "copilot:CR002"
+   ],
+   "note": ""
+  },
+  {
+   "id": "B10",
+   "level": "B",
+   "subject": "scope",
+   "title": "国境を閉ざしながら、外国との取引が前提になっている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "nation.border",
+      "any": [
+       "closed"
+      ]
+     },
+     {
+      "op": "any",
+      "of": [
+       {
+        "op": "has",
+        "field": "nation.treaty",
+        "any": [
+         "trade"
+        ]
+       },
+       {
+        "op": "has",
+        "field": "economy.money_state",
+        "any": [
+         "foreign"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "reason": "監視つきの港や特区があれば成立する。",
+   "questions": [
+    "例外の窓口は、どこの誰が管理していますか。",
+    "密かに出入りする人は、いますか。"
+   ],
+   "fields": [
+    "nation.border",
+    "nation.treaty",
+    "economy.money_state"
+   ],
+   "from": [
+    "gemini:RULE-CON-001"
+   ],
+   "note": ""
+  },
+  {
+   "id": "B11",
+   "level": "B",
+   "subject": "scope",
+   "title": "信仰を禁じながら、聖職者が政治や裁きを担っている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "religion.landscape",
+      "any": [
+       "banned"
+      ]
+     },
+     {
+      "op": "any",
+      "of": [
+       {
+        "op": "has",
+        "field": "politics.government",
+        "any": [
+         "clerical"
+        ]
+       },
+       {
+        "op": "has",
+        "field": "politics.law_form",
+        "any": [
+         "religious"
+        ]
+       },
+       {
+        "op": "has",
+        "field": "politics.court",
+        "any": [
+         "priest"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "reason": "禁じられているのが特定の信仰だけなら、自然に成立する。",
+   "questions": [
+    "禁じられているのは、どの信仰ですか。",
+    "聖職者は、何を根拠に裁いていますか。"
+   ],
+   "fields": [
+    "religion.landscape",
+    "politics.government",
+    "politics.law_form"
+   ],
+   "from": [
+    "muse:CR-007",
+    "muse:CR-055"
+   ],
+   "note": ""
+  },
+  {
+   "id": "B12",
+   "level": "B",
+   "subject": "scope",
+   "title": "法の上では平等なのに、自由でない人々がいる",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "politics.class",
+      "any": [
+       "equal"
+      ]
+     },
+     {
+      "op": "any",
+      "of": [
+       {
+        "op": "has",
+        "field": "politics.unfree",
+        "any": [
+         "slave",
+         "serf",
+         "created"
+        ]
+       },
+       {
+        "op": "has",
+        "field": "conflict.gap",
+        "any": [
+         "law"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "reason": "建前と実態の差は、よくある設定の核になる。どちらが法に書かれているかを確かめたい。",
+   "questions": [
+    "「人」に含まれないとされているのは、誰ですか。"
+   ],
+   "fields": [
+    "politics.class",
+    "politics.unfree",
+    "conflict.gap"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B13",
+   "level": "B",
+   "subject": "scope",
+   "title": "意見を言う権利と、統治者への批判の禁止が並んでいる",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "politics.rights",
+      "any": [
+       "speech"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "politics.censorship",
+      "any": [
+       "ruler"
+      ]
+     }
+    ]
+   },
+   "reason": "権利の範囲や、守られている場所が限られている可能性がある。",
+   "questions": [
+    "どこまでなら、言っても無事ですか。その線を、皆どうやって知りますか。"
+   ],
+   "fields": [
+    "politics.rights",
+    "politics.censorship"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B14",
+   "level": "B",
+   "subject": "scope",
+   "title": "ほとんどの人が読めるのに、学べる人が限られている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "work.literacy",
+      "any": [
+       "most"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "work.access",
+      "any": [
+       "status",
+       "talent",
+       "fee"
+      ]
+     }
+    ]
+   },
+   "reason": "学校の外で、読み書きを教えるしくみがあると考えられる。",
+   "questions": [
+    "読み書きは、誰から習いますか。家、寺社、職場、それとも術ですか。"
+   ],
+   "fields": [
+    "work.literacy",
+    "work.access"
+   ],
+   "from": [
+    "manus:cr.literacy_admin"
+   ],
+   "note": ""
+  },
+  {
+   "id": "B15",
+   "level": "B",
+   "subject": "scope",
+   "title": "新聞や掲示が広まっているのに、読める人が少ない",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "work.literacy",
+      "any": [
+       "few"
+      ]
+     },
+     {
+      "op": "fn",
+      "name": "entityHere",
+      "type": "comm",
+      "where": {
+       "op": "has",
+       "field": "transport.co_kind",
+       "any": [
+        "print",
+        "post"
+       ]
+      }
+     }
+    ]
+   },
+   "reason": "読み上げる人や、代わりに書く人がいれば成立する。",
+   "questions": [
+    "誰が読み上げますか。そのとき、何を省きますか。"
+   ],
+   "fields": [
+    "work.literacy",
+    "work.proxy"
+   ],
+   "from": [
+    "manus:cr.literacy_admin"
+   ],
+   "note": ""
+  },
+  {
+   "id": "B16",
+   "level": "B",
+   "subject": "scope",
+   "title": "極寒の土地で、農業が主な産業になっている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "geography.climate",
+      "any": [
+       "polar"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "economy.industry",
+      "any": [
+       "farm"
+      ]
+     }
+    ]
+   },
+   "reason": "温室、地熱、短い夏、術などの理由があると説得力が出る。",
+   "questions": [
+    "何を、どこで育てていますか。"
+   ],
+   "fields": [
+    "geography.climate",
+    "economy.industry",
+    "food.source"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B17",
+   "level": "B",
+   "subject": "entity:place",
+   "title": "巨大都市の水が、井戸や川だけに頼っている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "nation.place_scale",
+      "any": [
+       "metropolis"
+      ]
+     },
+     {
+      "op": "only",
+      "field": "housing.water",
+      "any": [
+       "well",
+       "surface",
+       "seller"
+      ]
+     }
+    ]
+   },
+   "reason": "水の量と、水売りの商売、病気の広がりに関わる。",
+   "questions": [
+    "一日に何人が、何回、水を運びますか。",
+    "水の質は、どこで変わりますか。"
+   ],
+   "fields": [
+    "nation.place_scale",
+    "housing.water"
+   ],
+   "from": [
+    "manus:cr.water_city"
+   ],
+   "note": ""
+  },
+  {
+   "id": "B18",
+   "level": "B",
+   "subject": "scope",
+   "title": "家に水道があるのに、排水のしくみがない",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "housing.water",
+      "any": [
+       "tap"
+      ]
+     },
+     {
+      "op": "state",
+      "field": "housing.sewer",
+      "is": "absent"
+     }
+    ]
+   },
+   "reason": "水が大量に使えるようになると、捨てる側の問題が大きくなる。",
+   "questions": [
+    "使った水は、どこへ行きますか。最初に困ったのは誰ですか。"
+   ],
+   "fields": [
+    "housing.water",
+    "housing.sewer"
+   ],
+   "from": [
+    "copilot:CR019"
+   ],
+   "note": ""
+  },
+  {
+   "id": "B19",
+   "level": "B",
+   "subject": "scope",
+   "title": "君主を置かない国で、権力が血筋で受け継がれている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "politics.succession",
+      "any": [
+       "blood"
+      ]
+     },
+     {
+      "op": "any",
+      "of": [
+       {
+        "op": "has",
+        "field": "politics.government",
+        "any": [
+         "elected"
+        ]
+       },
+       {
+        "op": "fn",
+        "name": "scopeEntityHas",
+        "field": "nation.form",
+        "any": [
+         "republic"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "reason": "名家が選ばれ続ける、一部の役職だけ世襲、などの形がありうる。",
+   "questions": [
+    "血筋で継がれるのは、どの役職ですか。"
+   ],
+   "fields": [
+    "politics.succession",
+    "politics.government"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B20",
+   "level": "B",
+   "subject": "scope",
+   "title": "週がないのに、数日ごとの休みがある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "state",
+      "field": "calendar.week_days",
+      "is": "absent"
+     },
+     {
+      "op": "has",
+      "field": "work.holiday",
+      "any": [
+       "weekly"
+      ]
+     }
+    ]
+   },
+   "reason": "月の満ち欠けや、市の立つ日で休む形なら成立する。",
+   "questions": [
+    "次の休みを、どう数えますか。"
+   ],
+   "fields": [
+    "calendar.week_days",
+    "work.holiday"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B21",
+   "level": "B",
+   "subject": "scope",
+   "title": "死後に何も残らない世界に、死後も活動する種族がいる",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "foundation.afterlife_fact",
+      "any": [
+       "end"
+      ]
+     },
+     {
+      "op": "fn",
+      "name": "entityHere",
+      "type": "species",
+      "where": {
+       "op": "has",
+       "field": "species.sp_kind",
+       "any": [
+        "undead"
+       ]
+      }
+     }
+    ]
+   },
+   "reason": "死んでいない、別の原理で動く、などの説明がありうる。",
+   "questions": [
+    "その種族は、本当に一度死んでいますか。"
+   ],
+   "fields": [
+    "foundation.afterlife_fact"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B22",
+   "level": "B",
+   "subject": "world",
+   "title": "「最も多い」種族が二つ以上ある",
+   "when": {
+    "op": "entities",
+    "type": "species",
+    "min": 2,
+    "where": {
+     "op": "has",
+     "field": "species.sp_population",
+     "any": [
+      "majority"
+     ]
+    }
+   },
+   "reason": "地域ごとに多数派が違うなら成立する。",
+   "questions": [
+    "それぞれ、どの地域で最も多いですか。"
+   ],
+   "fields": [],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B23",
+   "level": "B",
+   "subject": "world",
+   "title": "時代の順番に、同じ番号がある",
+   "when": {
+    "op": "fn",
+    "name": "duplicateNumber",
+    "type": "era",
+    "field": "history.er_order"
+   },
+   "reason": "同じ時期に、別の土地で違う時代名を使う場合もある。",
+   "questions": [
+    "同時に存在した時代ですか。どちらが先ですか。"
+   ],
+   "fields": [],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B24",
+   "level": "B",
+   "subject": "entity:species",
+   "title": "「作られる」種族が、増えやすい・血筋で力を継ぐ設定になっている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "species.sp_birth",
+      "any": [
+       "made"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "species.sp_fertility",
+      "any": [
+       "high"
+      ]
+     }
+    ]
+   },
+   "reason": "製造の速さを「増えやすさ」と書いた場合は自然に成立する。",
+   "questions": [
+    "作る人と材料は、足りていますか。"
+   ],
+   "fields": [
+    "species.sp_birth",
+    "species.sp_fertility"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B25",
+   "level": "B",
+   "subject": "scope",
+   "title": "季節の読めない土地で、季節ごとの雇いが主になっている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "geography.season",
+      "any": [
+       "irregular",
+       "none"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "work.contract",
+      "any": [
+       "season"
+      ]
+     }
+    ]
+   },
+   "reason": "市や祭りなど、天候以外の区切りがあるなら成立する。",
+   "questions": [
+    "仕事の始まりと終わりを、誰が告げますか。"
+   ],
+   "fields": [
+    "geography.season",
+    "work.contract"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B26",
+   "level": "B",
+   "subject": "world",
+   "title": "現実準拠の世界に、超常の設定が入っている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "mode",
+      "only": "realistic"
+     },
+     {
+      "op": "any",
+      "of": [
+       {
+        "op": "state",
+        "field": "magic.exists",
+        "is": "set"
+       },
+       {
+        "op": "entities",
+        "type": "ability",
+        "min": 1
+       },
+       {
+        "op": "entities",
+        "type": "species",
+        "min": 1,
+        "where": {
+         "op": "not",
+         "of": {
+          "op": "has",
+          "field": "species.sp_kind",
+          "any": [
+           "organic"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "reason": "世界の基盤は現実準拠だけが選ばれている。作中作や、信じられている話なら問題ない。",
+   "questions": [
+    "モードを「混合・自由設定」に加えますか。今の設定のままでも出力できます。"
+   ],
+   "fields": [
+    "magic.exists"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B27",
+   "level": "B",
+   "subject": "scope",
+   "title": "貨幣に頼らない暮らしと、賃金表がある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "only",
+      "field": "economy.exchange",
+      "any": [
+       "barter",
+       "gift",
+       "ration",
+       "labor"
+      ]
+     },
+     {
+      "op": "rows",
+      "field": "economy.wages",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "reason": "一部の職業だけ賃金が支払われる、現物で払う、などの形がありうる。",
+   "questions": [
+    "賃金を受け取った人は、それをどこで使いますか。"
+   ],
+   "fields": [
+    "economy.exchange",
+    "economy.wages"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "B28",
+   "level": "B",
+   "subject": "scope",
+   "title": "道らしい道がないのに、車や馬車が主な移動手段になっている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "transport.roads",
+      "any": [
+       "none"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "transport.main",
+      "any": [
+       "cart",
+       "car"
+      ]
+     }
+    ]
+   },
+   "reason": "乾いた平原や凍った川を道の代わりにするなら成立する。",
+   "questions": [
+    "車輪の通れる場所は、どこですか。それは一年中ですか。"
+   ],
+   "fields": [
+    "transport.roads",
+    "transport.main"
+   ],
+   "from": [
+    "manus:cr.transport_supply"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C01",
+   "level": "C",
+   "subject": "scope",
+   "title": "寿命の違う人々が、同じ制度で暮らしている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "fn",
+      "name": "entityHere",
+      "type": "species",
+      "where": {
+       "op": "has",
+       "field": "species.sp_lifespan",
+       "any": [
+        "long",
+        "very_long",
+        "ageless",
+        "immortal"
+       ]
+      }
+     },
+     {
+      "op": "fn",
+      "name": "entityHere",
+      "type": "species",
+      "where": {
+       "op": "has",
+       "field": "species.sp_lifespan",
+       "any": [
+        "human",
+        "short"
+       ]
+      }
+     }
+    ]
+   },
+   "reason": "長命と短命の種族が両方登録されている。",
+   "questions": [
+    "成人年齢と教育の期間は、種族ごとに違いますか。",
+    "長命の者が持つ土地や役職は、いつ空きますか。",
+    "借金や契約の期限は、どちらに合わせてありますか。",
+    "歴史の証人が生きていることを、誰が嫌がりますか。"
+   ],
+   "fields": [
+    "family.adult_age",
+    "family.inherit",
+    "politics.succession",
+    "economy.finance"
+   ],
+   "from": [
+    "gemini:RULE-CHK-004",
+    "grok:CR-001",
+    "manus:cr.long_life_law",
+    "copilot:CR009",
+    "copilot:CR010"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C02",
+   "level": "C",
+   "subject": "entity:ability",
+   "title": "癒やしの力がある",
+   "when": {
+    "op": "has",
+    "field": "magic.ab_effect",
+    "any": [
+     "heal"
+    ]
+   },
+   "reason": "治癒の力は、医療・宗教・軍事の役割を変える。",
+   "questions": [
+    "治せないものは、何ですか。",
+    "医師や薬師の仕事は、どう残っていますか。",
+    "順番を決めるのは、誰ですか。",
+    "治した記録は、残りますか。"
+   ],
+   "fields": [
+    "medicine.limits",
+    "medicine.fee",
+    "magic.ab_impossible"
+   ],
+   "from": [
+    "grok:CR-002",
+    "copilot:CR007",
+    "copilot:CR008"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C03",
+   "level": "C",
+   "subject": "entity:ability",
+   "title": "移動や転移の力がある",
+   "when": {
+    "op": "has",
+    "field": "magic.ab_effect",
+    "any": [
+     "move"
+    ]
+   },
+   "reason": "距離で成り立つ商売と国境の意味が変わる。",
+   "questions": [
+    "関所や税は、どう対応していますか。",
+    "宿場や馬車は、なぜ残っていますか。",
+    "運べない物は、何ですか。"
+   ],
+   "fields": [
+    "nation.border",
+    "transport.freight",
+    "magic.ab_limit"
+   ],
+   "from": [
+    "manus-note:TT-3"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C04",
+   "level": "C",
+   "subject": "entity:ability",
+   "title": "心や記憶に触れる力がある",
+   "when": {
+    "op": "has",
+    "field": "magic.ab_effect",
+    "any": [
+     "mind"
+    ]
+   },
+   "reason": "同意と証拠の問題が生まれる。",
+   "questions": [
+    "裁判で証拠になりますか。",
+    "触れられたことに、気づけますか。",
+    "身を守る方法は、誰が持っていますか。"
+   ],
+   "fields": [
+    "politics.proof",
+    "magic.law"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C05",
+   "level": "C",
+   "subject": "entity:ability",
+   "title": "先を知る力がある",
+   "when": {
+    "op": "has",
+    "field": "magic.ab_effect",
+    "any": [
+     "know"
+    ]
+   },
+   "reason": "市場・政治・恋愛のすべてに影響する。",
+   "questions": [
+    "外れたことは、ありますか。",
+    "知っていて黙っていた人を、社会はどう扱いますか。"
+   ],
+   "fields": [
+    "magic.ab_failure",
+    "economy.market"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C06",
+   "level": "C",
+   "subject": "scope",
+   "title": "資源が一部の土地に集中している",
+   "when": {
+    "op": "has",
+    "field": "geography.distribution",
+    "any": [
+     "few",
+     "depleting",
+     "remote"
+    ]
+   },
+   "reason": "資源の偏りは、交易・同盟・支配の理由になる。",
+   "questions": [
+    "持つ土地の住民は、豊かですか。",
+    "値段を決めているのは、誰ですか。",
+    "代わりの資源を探す人は、いますか。"
+   ],
+   "fields": [
+    "nation.diplomacy",
+    "conflict.tension",
+    "economy.control"
+   ],
+   "from": [
+    "grok:CR-004",
+    "copilot:CR005",
+    "copilot:CR006"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C07",
+   "level": "C",
+   "subject": "scope",
+   "title": "乾いた土地で人が暮らしている",
+   "when": {
+    "op": "any",
+    "of": [
+     {
+      "op": "has",
+      "field": "geography.climate",
+      "any": [
+       "hot_dry"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "geography.terrain",
+      "any": [
+       "desert"
+      ]
+     }
+    ]
+   },
+   "reason": "水の権利が、人間関係と政治の中心になる。",
+   "questions": [
+    "水場の持ち主は、誰ですか。",
+    "旅人に水を分けるのは、義務ですか、商売ですか。",
+    "水を無駄にする行為は、どれほど重い罪ですか。"
+   ],
+   "fields": [
+    "housing.water",
+    "politics.law_form",
+    "transport.hub"
+   ],
+   "from": [
+    "gemini:RULE-PRP-012",
+    "manus-note:RS-1"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C08",
+   "level": "C",
+   "subject": "scope",
+   "title": "季節に左右される暮らしと、農業がある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "geography.season",
+      "any": [
+       "four",
+       "two",
+       "irregular"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "economy.industry",
+      "any": [
+       "farm"
+      ]
+     }
+    ]
+   },
+   "reason": "収穫前の端境期と、農閑期が生まれる。",
+   "questions": [
+    "いちばん空腹な時期は、いつですか。",
+    "農閑期に、人々は何をしていますか。",
+    "祭りは、忙しい時期を避けていますか。"
+   ],
+   "fields": [
+    "food.shortage",
+    "food.preserve",
+    "work.holiday"
+   ],
+   "from": [
+    "manus:cr.agriculture_season",
+    "manus-note:CR-LS-01",
+    "manus:cr.festival_work",
+    "manus-note:CR-LS-06",
+    "copilot:CR003",
+    "copilot:CR004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C09",
+   "level": "C",
+   "subject": "scope",
+   "title": "蒸気や燃料で動く工業がある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "technology.power",
+      "any": [
+       "steam",
+       "engine",
+       "nuclear"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "economy.industry",
+      "any": [
+       "factory"
+      ]
+     }
+    ]
+   },
+   "reason": "立地、煙、時間の管理が、街の形を決める。",
+   "questions": [
+    "燃料は、どこから来ますか。",
+    "工場の風下に、誰が住んでいますか。",
+    "始業の合図は、誰の時計で鳴りますか。"
+   ],
+   "fields": [
+    "technology.power_limit",
+    "housing.home_gap",
+    "work.day"
+   ],
+   "from": [
+    "manus:cr.power_location",
+    "copilot:CR011",
+    "copilot:CR012"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C10",
+   "level": "C",
+   "subject": "scope",
+   "title": "一つの動力に、街全体が頼っている",
+   "when": {
+    "op": "any",
+    "of": [
+     {
+      "op": "has",
+      "field": "housing.energy_supply",
+      "any": [
+       "grid"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "technology.power",
+      "any": [
+       "arcane"
+      ]
+     }
+    ]
+   },
+   "reason": "止まった日のことを決めておくと、暮らしが立体的になる。",
+   "questions": [
+    "止まったとき、最初に困るのは誰ですか。",
+    "止める権限をもつのは、誰ですか。",
+    "昔の道具を、まだ持っている家はありますか。"
+   ],
+   "fields": [
+    "technology.power_limit",
+    "conflict.crisis"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C11",
+   "level": "C",
+   "subject": "scope",
+   "title": "複数の暦が使われている",
+   "when": {
+    "op": "count",
+    "field": "calendar.type",
+    "cmp": ">=",
+    "value": 2
+   },
+   "reason": "税・契約・祭りの日取りで、どの暦を使うかが問題になる。",
+   "questions": [
+    "契約書の日付は、どの暦ですか。",
+    "二つの祝日が重なる日は、ありますか。"
+   ],
+   "fields": [
+    "calendar.year_name",
+    "work.holiday"
+   ],
+   "from": [
+    "manus-note:TT-5"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C12",
+   "level": "C",
+   "subject": "scope",
+   "title": "身分が生まれで決まる",
+   "when": {
+    "op": "has",
+    "field": "politics.class",
+    "any": [
+     "fixed"
+    ]
+   },
+   "reason": "越えようとする人と、守ろうとする人の両方に理由がある。",
+   "questions": [
+    "身分を示す物は、偽造できますか。",
+    "身分の違う二人が会える場所は、どこですか。",
+    "身分を捨てることは、できますか。"
+   ],
+   "fields": [
+    "clothing.show",
+    "family.marriage_who",
+    "politics.proof"
+   ],
+   "from": [
+    "grok:CR-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C13",
+   "level": "C",
+   "subject": "scope",
+   "title": "企業が統治し、身分制度もある",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "politics.government",
+      "any": [
+       "corporate"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "politics.class",
+      "any": [
+       "fixed",
+       "mobile",
+       "functional"
+      ]
+     }
+    ]
+   },
+   "reason": "社内の階級と、社会の身分が二重になる。",
+   "questions": [
+    "退職した人は、どの身分になりますか。",
+    "取引先の下級社員と、自社の幹部では、どちらが上ですか。"
+   ],
+   "fields": [
+    "politics.class",
+    "work.contract"
+   ],
+   "from": [
+    "grok:CR-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C14",
+   "level": "C",
+   "subject": "scope",
+   "title": "信仰の指導者が、法や政治に関わる",
+   "when": {
+    "op": "any",
+    "of": [
+     {
+      "op": "has",
+      "field": "religion.influence",
+      "any": [
+       "rule",
+       "legitimize"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "politics.law_form",
+      "any": [
+       "religious"
+      ]
+     }
+    ]
+   },
+   "reason": "罪と穢れ、赦しと刑罰が重なる。",
+   "questions": [
+    "信じていない人は、どう裁かれますか。",
+    "教えの解釈が変わると、過去の判決はどうなりますか。"
+   ],
+   "fields": [
+    "politics.punishment",
+    "religion.schism"
+   ],
+   "from": [
+    "copilot:CR013",
+    "copilot:CR014"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C15",
+   "level": "C",
+   "subject": "scope",
+   "title": "神や霊が実在する信仰がある",
+   "when": {
+    "op": "fn",
+    "name": "entityHere",
+    "type": "faith",
+    "where": {
+     "op": "has",
+     "field": "religion.presence",
+     "any": [
+      "real"
+     ]
+    }
+   },
+   "reason": "信じるかどうかではなく、従うかどうかの問題になる。",
+   "questions": [
+    "願いがかなわなかった人に、聖職者は何と言いますか。",
+    "別の神を信じる人の奇跡は、どう説明されますか。"
+   ],
+   "fields": [
+    "religion.clergy",
+    "religion.relation"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C16",
+   "level": "C",
+   "subject": "scope",
+   "title": "複数の種族が、同じ街で暮らしている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "has",
+      "field": "species.composition",
+      "any": [
+       "mixed",
+       "human_major",
+       "human_minor",
+       "nonhuman"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "species.living",
+      "any": [
+       "together",
+       "district",
+       "role"
+      ]
+     }
+    ]
+   },
+   "reason": "設備と法律に、折り合いの跡が残る。",
+   "questions": [
+    "椅子、扉、食器は、誰の大きさに合わせてありますか。",
+    "休日と食事の決まりは、どう調整していますか。",
+    "裁判官は、どの種族ですか。"
+   ],
+   "fields": [
+    "species.mixed_status",
+    "housing.public_art",
+    "politics.court"
+   ],
+   "from": [
+    "manus:cr.species_status",
+    "manus-note:CR-LS-04",
+    "manus-note:TT-6"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C17",
+   "level": "C",
+   "subject": "scope",
+   "title": "食費が、収入の大半を占める",
+   "when": {
+    "op": "has",
+    "field": "economy.food_share",
+    "any": [
+     "most",
+     "half"
+    ]
+   },
+   "reason": "天候と相場が、政治の安定に直結する。",
+   "questions": [
+    "食事の回数は、一日何回ですか。",
+    "値上がりしたとき、最初に削るのは何ですか。",
+    "足りない分は、何で補っていますか。"
+   ],
+   "fields": [
+    "economy.prices",
+    "food.shortage",
+    "medicine.support"
+   ],
+   "from": [
+    "manus:cr.wage_cost",
+    "manus-note:TT-2",
+    "copilot:CR015",
+    "copilot:CR016"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C18",
+   "level": "C",
+   "subject": "scope",
+   "title": "物価と賃金の両方が決まっている",
+   "when": {
+    "op": "all",
+    "of": [
+     {
+      "op": "rows",
+      "field": "economy.prices",
+      "cmp": ">=",
+      "value": 1
+     },
+     {
+      "op": "rows",
+      "field": "economy.wages",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "reason": "日給との比率を見ると、暮らしの余裕が数字で分かる。",
+   "questions": [
+    "日雇いの人が一日働くと、何が買えますか。",
+    "家賃と薬代を引いた後に、いくら残りますか。"
+   ],
+   "fields": [
+    "economy.prices",
+    "economy.wages"
+   ],
+   "from": [
+    "copilot:CR015"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C19",
+   "level": "C",
+   "subject": "scope",
+   "title": "市場や交易が、暮らしの中心にある",
+   "when": {
+    "op": "has",
+    "field": "economy.industry",
+    "any": [
+     "trade"
+    ]
+   },
+   "reason": "物の流れと、信用のしくみが要る。",
+   "questions": [
+    "遠くの相手を、どうやって信用しますか。",
+    "取引で騙された人は、どこへ行きますか。",
+    "市場がもうかると、街の何が良くなりますか。"
+   ],
+   "fields": [
+    "transport.freight",
+    "economy.finance",
+    "politics.court"
+   ],
+   "from": [
+    "manus:cr.market_model",
+    "manus-note:CR-LS-02",
+    "manus:cr.market_infra",
+    "manus-note:CR-LS-08"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C20",
+   "level": "C",
+   "subject": "scope",
+   "title": "ほぼ即時に伝わる通信がある",
+   "when": {
+    "op": "fn",
+    "name": "entityHere",
+    "type": "comm",
+    "where": {
+     "op": "has",
+     "field": "transport.co_speed",
+     "any": [
+      "instant"
+     ]
+    }
+   },
+   "reason": "「知らなかった」が通じにくくなる。物語では、届かない理由が大事になる。",
+   "questions": [
+    "届かない場所や、届かない人はいますか。",
+    "使わない自由は、ありますか。",
+    "誰が、内容を見られますか。"
+   ],
+   "fields": [
+    "transport.co_spread",
+    "technology.surveillance"
+   ],
+   "from": [
+    "manus:cr.instant_isolation"
+   ],
+   "note": "元の候補は「即時通信と情報孤立は矛盾」としていたが、普及や料金の差で両立するため、深掘りに変更。"
+  },
+  {
+   "id": "C21",
+   "level": "C",
+   "subject": "scope",
+   "title": "言葉の違う人々が、日常で出会う",
+   "when": {
+    "op": "has",
+    "field": "language.situation",
+    "any": [
+     "many",
+     "common",
+     "barrier",
+     "class"
+    ]
+   },
+   "reason": "誰の言葉に合わせるかに、力関係が出る。",
+   "questions": [
+    "役所の書類は、何語ですか。",
+    "子どもは、学校で何語を話しますか。",
+    "訳されない言葉は、ありますか。"
+   ],
+   "fields": [
+    "language.translator",
+    "work.school",
+    "transport.main"
+   ],
+   "from": [
+    "copilot:CR017",
+    "copilot:CR018"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C22",
+   "level": "C",
+   "subject": "scope",
+   "title": "能力者の学校がある",
+   "when": {
+    "op": "has",
+    "field": "work.school",
+    "any": [
+     "arcane"
+    ]
+   },
+   "reason": "教える側の責任と、囲い込みの問題が生まれる。",
+   "questions": [
+    "入学を断ることは、できますか。",
+    "卒業できなかった人は、どうなりますか。",
+    "事故の記録は、公開されていますか。"
+   ],
+   "fields": [
+    "magic.law",
+    "magic.abuse"
+   ],
+   "from": [
+    "copilot:CR021",
+    "copilot:CR022",
+    "manus-note:RPG-5"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C23",
+   "level": "C",
+   "subject": "scope",
+   "title": "崩壊の後や、再建の途中にある",
+   "when": {
+    "op": "any",
+    "of": [
+     {
+      "op": "has",
+      "field": "foundation.phase",
+      "any": [
+       "collapsed",
+       "rebuilding"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "history.now",
+      "any": [
+       "ruin",
+       "restore"
+      ]
+     }
+    ]
+   },
+   "reason": "残った設備の持ち主が、新しい秩序の核になる。",
+   "questions": [
+    "直せる人は、あと何人いますか。",
+    "旧時代の物の所有権は、誰が決めますか。",
+    "子どもたちは、旧時代をどう聞かされていますか。"
+   ],
+   "fields": [
+    "technology.lost_tech",
+    "politics.real_power",
+    "history.record"
+   ],
+   "from": [
+    "manus:cr.post_disaster",
+    "manus-note:TT-8"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C24",
+   "level": "C",
+   "subject": "scope",
+   "title": "周期的な災厄がある",
+   "when": {
+    "op": "has",
+    "field": "foundation.cycle",
+    "any": [
+     "calamity",
+     "reset"
+    ]
+   },
+   "reason": "次の時期を知る者が、権力をもつ。",
+   "questions": [
+    "前回の記録は、誰が持っていますか。",
+    "「今回は来ない」と言う人は、何を得しますか。",
+    "備えの費用を、誰が払いますか。"
+   ],
+   "fields": [
+    "religion.prophecy",
+    "history.record",
+    "economy.tax_form"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C25",
+   "level": "C",
+   "subject": "entity:organization",
+   "title": "多くの立場が集まった組織がある",
+   "when": {
+    "op": "has",
+    "field": "organization.or_kind",
+    "any": [
+     "alliance",
+     "mercenary",
+     "resistance"
+    ]
+   },
+   "reason": "集まった後の暮らしが、組織を支える。",
+   "questions": [
+    "食事と寝る場所は、誰が用意しますか。",
+    "抜けるときの決まりは、ありますか。",
+    "目的を果たした後、どうするつもりですか。"
+   ],
+   "fields": [
+    "organization.or_money",
+    "organization.or_rule",
+    "organization.or_conflict"
+   ],
+   "from": [
+    "manus:cr.coalition_supply",
+    "manus-note:RPG-7"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C26",
+   "level": "C",
+   "subject": "scope",
+   "title": "巨大な生き物の上で暮らしている",
+   "when": {
+    "op": "has",
+    "field": "geography.terrain",
+    "any": [
+     "body"
+    ]
+   },
+   "reason": "土地そのものに、都合と寿命がある。",
+   "questions": [
+    "採ってよい部分と、いけない部分の境目は、どこですか。",
+    "機嫌や体調を、誰が読みますか。",
+    "動かなくなったとき、どこへ行きますか。"
+   ],
+   "fields": [
+    "geography.resources",
+    "religion.taboo",
+    "geography.disaster"
+   ],
+   "from": [
+    "manus-note:RPG-6"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C27",
+   "level": "C",
+   "subject": "scope",
+   "title": "世界に複数の層がある",
+   "when": {
+    "op": "has",
+    "field": "foundation.layout",
+    "any": [
+     "layered",
+     "parallel",
+     "islands"
+    ]
+   },
+   "reason": "行き来の費用と時間が、層ごとの文化差を生む。",
+   "questions": [
+    "手紙は、何日で届きますか。",
+    "他の層の出身だと、どこで分かりますか。",
+    "重い物は、どうやって運びますか。"
+   ],
+   "fields": [
+    "foundation.passage",
+    "transport.freight",
+    "language.situation"
+   ],
+   "from": [
+    "manus-note:RPG-1"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C28",
+   "level": "C",
+   "subject": "scope",
+   "title": "作られた存在が、社会にいる",
+   "when": {
+    "op": "fn",
+    "name": "entityHere",
+    "type": "species",
+    "where": {
+     "op": "has",
+     "field": "species.sp_kind",
+     "any": [
+      "made"
+     ]
+    }
+   },
+   "reason": "作った人・持ち主・本人の権利が重なる。",
+   "questions": [
+    "給料は、出ますか。",
+    "修理や調整を断る権利は、ありますか。",
+    "作った人が亡くなったら、どうなりますか。"
+   ],
+   "fields": [
+    "politics.unfree",
+    "species.innate_class"
+   ],
+   "from": [
+    "manus-note:RPG-4"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C29",
+   "level": "C",
+   "subject": "scope",
+   "title": "生まれつきの社会区分がある",
+   "when": {
+    "op": "state",
+    "field": "species.innate_class",
+    "is": "set"
+   },
+   "reason": "区分の判定と、区分に合わない人の扱いが問題になる。",
+   "questions": [
+    "判定は、いつ、誰が行いますか。間違いは直せますか。",
+    "学校・職場・婚姻で、区分を尋ねてよいのは誰ですか。",
+    "区分をもたない人や、隠している人は、どう暮らしていますか。"
+   ],
+   "fields": [
+    "politics.class",
+    "politics.rights",
+    "medicine.access"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C30",
+   "level": "C",
+   "subject": "scope",
+   "title": "家が、婚姻や仕事を決めている",
+   "when": {
+    "op": "any",
+    "of": [
+     {
+      "op": "has",
+      "field": "family.marriage_choice",
+      "any": [
+       "family"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "work.job_choice",
+      "any": [
+       "family"
+      ]
+     }
+    ]
+   },
+   "reason": "従う人にも、逆らう人にも、事情がある。",
+   "questions": [
+    "断った前例は、ありますか。その人は、今どうしていますか。",
+    "継ぐ子がいない家は、どうしますか。"
+   ],
+   "fields": [
+    "family.adoption",
+    "family.inherit"
+   ],
+   "from": [
+    "manus-note:CR-LS-05",
+    "manus-note:CR-LS-10"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C31",
+   "level": "C",
+   "subject": "scope",
+   "title": "公の医療や、保険のしくみがある",
+   "when": {
+    "op": "has",
+    "field": "medicine.payment",
+    "any": [
+     "public",
+     "insurance"
+    ]
+   },
+   "reason": "しくみの外にいる人が、必ず生まれる。",
+   "questions": [
+    "登録されていない人は、どうしますか。",
+    "何の治療が、対象から外れていますか。"
+   ],
+   "fields": [
+    "medicine.access",
+    "politics.duties"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C32",
+   "level": "C",
+   "subject": "scope",
+   "title": "下水やごみのしくみが決まっている",
+   "when": {
+    "op": "any",
+    "of": [
+     {
+      "op": "has",
+      "field": "housing.sewer",
+      "any": [
+       "pipe",
+       "ditch",
+       "pit",
+       "open"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "housing.waste",
+      "any": [
+       "collect",
+       "dump",
+       "burn"
+      ]
+     }
+    ]
+   },
+   "reason": "片づける人の仕事と暮らしが、街の裏側になる。",
+   "questions": [
+    "働いている人は、どの街区に住んでいますか。",
+    "掃除が止まった年に、何が起きましたか。"
+   ],
+   "fields": [
+    "housing.cleaner",
+    "medicine.keeper"
+   ],
+   "from": [
+    "copilot:CR019",
+    "copilot:CR020",
+    "manus-note:RS-5"
+   ],
+   "note": ""
+  },
+  {
+   "id": "C33",
+   "level": "C",
+   "subject": "scope",
+   "title": "能力の届け出や登録がある",
+   "when": {
+    "op": "any",
+    "of": [
+     {
+      "op": "has",
+      "field": "magic.law",
+      "any": [
+       "register"
+      ]
+     },
+     {
+      "op": "has",
+      "field": "politics.duties",
+      "any": [
+       "ability"
+      ]
+     }
+    ]
+   },
+   "reason": "便利な名簿は、使い道が変わることがある。",
+   "questions": [
+    "名簿を見られるのは、誰ですか。",
+    "登録しなかった人は、どう見つかりますか。",
+    "登録を消すことは、できますか。"
+   ],
+   "fields": [
+    "magic.abuse",
+    "politics.rights"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C34",
+   "level": "C",
+   "subject": "scope",
+   "title": "戦の後の社会である",
+   "when": {
+    "op": "any",
+    "of": [
+     {
+      "op": "has",
+      "field": "history.now",
+      "any": [
+       "postwar"
+      ]
+     },
+     {
+      "op": "state",
+      "field": "conflict.after_war",
+      "is": "set"
+     }
+    ]
+   },
+   "reason": "戦いを知る人と知らない人が、同じ食卓につく。",
+   "questions": [
+    "帰ってきた兵士は、何の仕事をしていますか。",
+    "敵だった国の人が、街に来たら。",
+    "戦争の名前は、両国で同じですか。"
+   ],
+   "fields": [
+    "conflict.after_war",
+    "history.record"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C35",
+   "level": "C",
+   "subject": "world",
+   "title": "二つ以上の国が登録されている",
+   "when": {
+    "op": "entities",
+    "type": "nation",
+    "min": 2
+   },
+   "reason": "国の違いは、暮らしの細部に出る。",
+   "questions": [
+    "国境の両側で、違う食べ物や挨拶は何ですか。",
+    "互いを、何と呼んでいますか。",
+    "両方の国に、親戚がいる人はいますか。"
+   ],
+   "fields": [
+    "nation.diplomacy",
+    "economy.money_state"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C36",
+   "level": "C",
+   "subject": "scope",
+   "title": "技術や超常で、寿命を延ばせる",
+   "when": {
+    "op": "has",
+    "field": "medicine.long_life",
+    "any": [
+     "elite",
+     "common",
+     "forbidden"
+    ]
+   },
+   "reason": "席の空かない社会になる。",
+   "questions": [
+    "役職に、任期はありますか。",
+    "延ばさないことを選ぶ人は、どう見られますか。"
+   ],
+   "fields": [
+    "politics.succession",
+    "conflict.gap"
+   ],
+   "from": [],
+   "note": ""
+  },
+  {
+   "id": "C37",
+   "level": "C",
+   "subject": "scope",
+   "title": "作ったものの行き先が、いくつも競合している",
+   "when": {
+    "op": "count",
+    "field": "economy.circulation",
+    "cmp": ">=",
+    "value": 3
+   },
+   "reason": "食べる・売る・納める・贈る・蓄えるの配分で、一家の事情が見える。",
+   "questions": [
+    "足りない年に、最初に減らすのはどれですか。",
+    "納める分を量るのは、誰の升ですか。"
+   ],
+   "fields": [
+    "economy.circulation",
+    "food.shortage"
+   ],
+   "from": [
+    "manus-note:CR-LS-09"
+   ],
+   "note": ""
+  }
+ ]
+}

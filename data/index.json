@@ -1,0 +1,681 @@
+{
+ "schema": "wbs-index",
+ "version": "0.1.0",
+ "categories": [
+  {
+   "id": "foundation",
+   "no": "01",
+   "label": "世界の基礎",
+   "file": "dictionary/01_foundation.json",
+   "subcategories": [
+    {
+     "id": "foundation.identity",
+     "label": "世界の呼び名と輪郭",
+     "fields": 4
+    },
+    {
+     "id": "foundation.structure",
+     "label": "世界の構造",
+     "fields": 4
+    },
+    {
+     "id": "foundation.laws",
+     "label": "基本法則",
+     "fields": 4
+    },
+    {
+     "id": "foundation.civilization",
+     "label": "文明の状態",
+     "fields": 3
+    }
+   ],
+   "fields": 15,
+   "options": 65
+  },
+  {
+   "id": "geography",
+   "no": "02",
+   "label": "地理・自然",
+   "file": "dictionary/02_geography.json",
+   "subcategories": [
+    {
+     "id": "geography.land",
+     "label": "地形と広がり",
+     "fields": 2
+    },
+    {
+     "id": "geography.climate",
+     "label": "気候と季節",
+     "fields": 3
+    },
+    {
+     "id": "geography.ecology",
+     "label": "生態系",
+     "fields": 2
+    },
+    {
+     "id": "geography.resource",
+     "label": "資源",
+     "fields": 2
+    },
+    {
+     "id": "geography.hazard",
+     "label": "災害と危険",
+     "fields": 2
+    }
+   ],
+   "fields": 11,
+   "options": 60
+  },
+  {
+   "id": "nation",
+   "no": "03",
+   "label": "国家・地域・都市",
+   "file": "dictionary/03_nation.json",
+   "subcategories": [
+    {
+     "id": "nation.state",
+     "label": "国の形（国家ごと）",
+     "fields": 10
+    },
+    {
+     "id": "nation.place",
+     "label": "地域・都市（場所ごと）",
+     "fields": 6
+    },
+    {
+     "id": "nation.culture",
+     "label": "文化圏（文化圏ごと）",
+     "fields": 6
+    },
+    {
+     "id": "nation.border",
+     "label": "国境と外交",
+     "fields": 3
+    }
+   ],
+   "fields": 25,
+   "options": 74
+  },
+  {
+   "id": "politics",
+   "no": "04",
+   "label": "政治・法律",
+   "file": "dictionary/04_politics.json",
+   "subcategories": [
+    {
+     "id": "politics.rule",
+     "label": "統治のしくみ",
+     "fields": 4
+    },
+    {
+     "id": "politics.status",
+     "label": "身分と権利",
+     "fields": 5
+    },
+    {
+     "id": "politics.law",
+     "label": "法律と裁き",
+     "fields": 6
+    },
+    {
+     "id": "politics.duty",
+     "label": "義務",
+     "fields": 1
+    }
+   ],
+   "fields": 16,
+   "options": 96
+  },
+  {
+   "id": "religion",
+   "no": "05",
+   "label": "宗教・神話",
+   "file": "dictionary/05_religion.json",
+   "subcategories": [
+    {
+     "id": "religion.belief",
+     "label": "信仰のあり方",
+     "fields": 4
+    },
+    {
+     "id": "religion.faith",
+     "label": "信仰・宗教（宗教ごと）",
+     "fields": 11
+    },
+    {
+     "id": "religion.myth",
+     "label": "神話と世界観",
+     "fields": 3
+    }
+   ],
+   "fields": 18,
+   "options": 71
+  },
+  {
+   "id": "species",
+   "no": "06",
+   "label": "種族・人口",
+   "file": "dictionary/06_species.json",
+   "subcategories": [
+    {
+     "id": "species.composition",
+     "label": "種族の構成",
+     "fields": 5
+    },
+    {
+     "id": "species.profile",
+     "label": "種族の基本（種族ごと）",
+     "fields": 6
+    },
+    {
+     "id": "species.life",
+     "label": "寿命と生まれ方（種族ごと）",
+     "fields": 7
+    },
+    {
+     "id": "species.environment",
+     "label": "住む場所と体の条件（種族ごと）",
+     "fields": 3
+    },
+    {
+     "id": "species.ability",
+     "label": "能力と弱点（種族ごと）",
+     "fields": 4
+    },
+    {
+     "id": "species.society",
+     "label": "文化と社会（種族ごと）",
+     "fields": 7
+    }
+   ],
+   "fields": 32,
+   "options": 143
+  },
+  {
+   "id": "magic",
+   "no": "07",
+   "label": "魔法・特殊能力",
+   "file": "dictionary/07_magic.json",
+   "subcategories": [
+    {
+     "id": "magic.overview",
+     "label": "力の位置づけ",
+     "fields": 3
+    },
+    {
+     "id": "magic.system",
+     "label": "力の体系（系統ごと）",
+     "fields": 6
+    },
+    {
+     "id": "magic.limits",
+     "label": "制約と代償（系統ごと）",
+     "fields": 4
+    },
+    {
+     "id": "magic.people",
+     "label": "担い手と制度",
+     "fields": 5
+    }
+   ],
+   "fields": 18,
+   "options": 82
+  },
+  {
+   "id": "technology",
+   "no": "08",
+   "label": "科学・技術",
+   "file": "dictionary/08_technology.json",
+   "subcategories": [
+    {
+     "id": "technology.level",
+     "label": "技術の土台",
+     "fields": 4
+    },
+    {
+     "id": "technology.industry",
+     "label": "ものづくり",
+     "fields": 3
+    },
+    {
+     "id": "technology.information",
+     "label": "計算と情報",
+     "fields": 2
+    },
+    {
+     "id": "technology.frontier",
+     "label": "先端と失われた技術",
+     "fields": 4
+    }
+   ],
+   "fields": 13,
+   "options": 68
+  },
+  {
+   "id": "economy",
+   "no": "09",
+   "label": "経済・通貨",
+   "file": "dictionary/09_economy.json",
+   "subcategories": [
+    {
+     "id": "economy.money",
+     "label": "通貨の全体像",
+     "fields": 2
+    },
+    {
+     "id": "economy.currency",
+     "label": "通貨（通貨ごと）",
+     "fields": 9
+    },
+    {
+     "id": "economy.living",
+     "label": "物価と賃金",
+     "fields": 5
+    },
+    {
+     "id": "economy.industry",
+     "label": "産業と市場",
+     "fields": 4
+    },
+    {
+     "id": "economy.tax",
+     "label": "税と信用",
+     "fields": 4
+    }
+   ],
+   "fields": 24,
+   "options": 90
+  },
+  {
+   "id": "transport",
+   "no": "10",
+   "label": "交通・物流",
+   "file": "dictionary/10_transport.json",
+   "subcategories": [
+    {
+     "id": "transport.move",
+     "label": "移動の全体像",
+     "fields": 3
+    },
+    {
+     "id": "transport.vehicle",
+     "label": "移動手段（手段ごと）",
+     "fields": 11
+    },
+    {
+     "id": "transport.route",
+     "label": "道と拠点",
+     "fields": 4
+    },
+    {
+     "id": "transport.comm",
+     "label": "通信手段（手段ごと）",
+     "fields": 7
+    }
+   ],
+   "fields": 25,
+   "options": 91
+  },
+  {
+   "id": "housing",
+   "no": "11",
+   "label": "住居・建築",
+   "file": "dictionary/11_housing.json",
+   "subcategories": [
+    {
+     "id": "housing.architecture",
+     "label": "建物と街並み",
+     "fields": 7
+    },
+    {
+     "id": "housing.water",
+     "label": "水まわり",
+     "fields": 5
+    },
+    {
+     "id": "housing.energy",
+     "label": "灯り・火・空調",
+     "fields": 6
+    },
+    {
+     "id": "housing.waste",
+     "label": "清掃と廃棄",
+     "fields": 2
+    },
+    {
+     "id": "housing.facility",
+     "label": "施設（施設ごと）",
+     "fields": 8
+    }
+   ],
+   "fields": 28,
+   "options": 124
+  },
+  {
+   "id": "food",
+   "no": "12",
+   "label": "食文化",
+   "file": "dictionary/12_food.json",
+   "subcategories": [
+    {
+     "id": "food.staple",
+     "label": "毎日の食事",
+     "fields": 5
+    },
+    {
+     "id": "food.production",
+     "label": "食べ物の手に入れ方",
+     "fields": 3
+    },
+    {
+     "id": "food.preserve",
+     "label": "保存と台所",
+     "fields": 3
+    },
+    {
+     "id": "food.drink",
+     "label": "飲み物と嗜好品",
+     "fields": 3
+    },
+    {
+     "id": "food.eating_out",
+     "label": "外で食べる",
+     "fields": 3
+    }
+   ],
+   "fields": 17,
+   "options": 85
+  },
+  {
+   "id": "clothing",
+   "no": "13",
+   "label": "衣服・装飾",
+   "file": "dictionary/13_clothing.json",
+   "subcategories": [
+    {
+     "id": "clothing.daily",
+     "label": "日常の服",
+     "fields": 5
+    },
+    {
+     "id": "clothing.formal",
+     "label": "正装と場面の服",
+     "fields": 2
+    },
+    {
+     "id": "clothing.status",
+     "label": "服が語ること",
+     "fields": 2
+    },
+    {
+     "id": "clothing.body",
+     "label": "身体の装い",
+     "fields": 3
+    }
+   ],
+   "fields": 12,
+   "options": 60
+  },
+  {
+   "id": "family",
+   "no": "14",
+   "label": "家族・人間関係",
+   "file": "dictionary/14_family.json",
+   "subcategories": [
+    {
+     "id": "family.household",
+     "label": "家族の形",
+     "fields": 4
+    },
+    {
+     "id": "family.marriage",
+     "label": "婚姻",
+     "fields": 6
+    },
+    {
+     "id": "family.children",
+     "label": "子どもと養育",
+     "fields": 6
+    },
+    {
+     "id": "family.inheritance",
+     "label": "老いと相続",
+     "fields": 3
+    },
+    {
+     "id": "family.funeral",
+     "label": "葬送",
+     "fields": 3
+    }
+   ],
+   "fields": 22,
+   "options": 96
+  },
+  {
+   "id": "work",
+   "no": "15",
+   "label": "教育・職業",
+   "file": "dictionary/15_work.json",
+   "subcategories": [
+    {
+     "id": "work.learning",
+     "label": "学びの場",
+     "fields": 4
+    },
+    {
+     "id": "work.literacy",
+     "label": "読み書き",
+     "fields": 3
+    },
+    {
+     "id": "work.occupation",
+     "label": "職業",
+     "fields": 3
+    },
+    {
+     "id": "work.labor",
+     "label": "働き方",
+     "fields": 4
+    }
+   ],
+   "fields": 14,
+   "options": 71
+  },
+  {
+   "id": "medicine",
+   "no": "16",
+   "label": "医療・衛生・福祉",
+   "file": "dictionary/16_medicine.json",
+   "subcategories": [
+    {
+     "id": "medicine.treatment",
+     "label": "治療",
+     "fields": 4
+    },
+    {
+     "id": "medicine.access",
+     "label": "医療の受けやすさ",
+     "fields": 3
+    },
+    {
+     "id": "medicine.hygiene",
+     "label": "衛生",
+     "fields": 3
+    },
+    {
+     "id": "medicine.welfare",
+     "label": "支え合い",
+     "fields": 5
+    }
+   ],
+   "fields": 15,
+   "options": 71
+  },
+  {
+   "id": "arts",
+   "no": "17",
+   "label": "芸術・娯楽",
+   "file": "dictionary/17_arts.json",
+   "subcategories": [
+    {
+     "id": "arts.art",
+     "label": "芸術",
+     "fields": 4
+    },
+    {
+     "id": "arts.play",
+     "label": "遊びと楽しみ",
+     "fields": 3
+    },
+    {
+     "id": "arts.festival",
+     "label": "祭りと行事（行事ごと）",
+     "fields": 7
+    }
+   ],
+   "fields": 14,
+   "options": 48
+  },
+  {
+   "id": "language",
+   "no": "18",
+   "label": "言語・命名",
+   "file": "dictionary/18_language.json",
+   "subcategories": [
+    {
+     "id": "language.spoken",
+     "label": "話し言葉",
+     "fields": 6
+    },
+    {
+     "id": "language.writing",
+     "label": "文字と記録",
+     "fields": 2
+    },
+    {
+     "id": "language.naming",
+     "label": "名付けの決まり",
+     "fields": 7
+    }
+   ],
+   "fields": 15,
+   "options": 50
+  },
+  {
+   "id": "calendar",
+   "no": "19",
+   "label": "暦・時間・単位",
+   "file": "dictionary/19_calendar.json",
+   "subcategories": [
+    {
+     "id": "calendar.year",
+     "label": "一年の決まり",
+     "fields": 6
+    },
+    {
+     "id": "calendar.week",
+     "label": "週と一日",
+     "fields": 5
+    },
+    {
+     "id": "calendar.age",
+     "label": "年齢と記念日",
+     "fields": 2
+    },
+    {
+     "id": "calendar.unit",
+     "label": "単位",
+     "fields": 3
+    }
+   ],
+   "fields": 16,
+   "options": 27
+  },
+  {
+   "id": "history",
+   "no": "20",
+   "label": "歴史・伝承",
+   "file": "dictionary/20_history.json",
+   "subcategories": [
+    {
+     "id": "history.eras",
+     "label": "時代区分（時代ごと）",
+     "fields": 4
+    },
+    {
+     "id": "history.shape",
+     "label": "歴史の流れ",
+     "fields": 2
+    },
+    {
+     "id": "history.event",
+     "label": "出来事（出来事ごと）",
+     "fields": 7
+    },
+    {
+     "id": "history.memory",
+     "label": "記憶と記録",
+     "fields": 4
+    }
+   ],
+   "fields": 17,
+   "options": 30
+  },
+  {
+   "id": "organization",
+   "no": "21",
+   "label": "組織・勢力",
+   "file": "dictionary/21_organization.json",
+   "subcategories": [
+    {
+     "id": "organization.profile",
+     "label": "組織の基本（組織ごと）",
+     "fields": 6
+    },
+    {
+     "id": "organization.inside",
+     "label": "組織の内側（組織ごと）",
+     "fields": 7
+    },
+    {
+     "id": "organization.relations",
+     "label": "勢力の関係",
+     "fields": 3
+    }
+   ],
+   "fields": 16,
+   "options": 40
+  },
+  {
+   "id": "conflict",
+   "no": "22",
+   "label": "社会的葛藤",
+   "file": "dictionary/22_conflict.json",
+   "subcategories": [
+    {
+     "id": "conflict.gap",
+     "label": "格差と排除",
+     "fields": 2
+    },
+    {
+     "id": "conflict.tension",
+     "label": "対立",
+     "fields": 2
+    },
+    {
+     "id": "conflict.crisis",
+     "label": "迫っている問題",
+     "fields": 2
+    },
+    {
+     "id": "conflict.change",
+     "label": "変えようとする動き",
+     "fields": 3
+    }
+   ],
+   "fields": 9,
+   "options": 53
+  }
+ ]
+}

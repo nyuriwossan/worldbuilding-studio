@@ -1,0 +1,675 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "medicine",
+ "no": "16",
+ "label": "医療・衛生・福祉",
+ "subcategories": [
+  {
+   "id": "medicine.treatment",
+   "label": "治療",
+   "fields": [
+    {
+     "id": "medicine.medicine",
+     "label": "主な治し方",
+     "type": "multi",
+     "density": 1,
+     "question": "具合が悪いとき、何が行われるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "medicine.medicine.folk",
+       "label": "家庭の知恵",
+       "hint": "効いた話だけが、残っている。"
+      },
+      {
+       "id": "medicine.medicine.herb",
+       "label": "薬草",
+       "hint": "名前のよく似た草で、事故が起きる。"
+      },
+      {
+       "id": "medicine.medicine.faith",
+       "label": "祈りや儀式",
+       "hint": "治らないとき、誰のせいにもしない言い方がある。"
+      },
+      {
+       "id": "medicine.medicine.surgery",
+       "label": "外科の手術",
+       "hint": "痛みを抑える手段の有無で、場面がまるで違う。"
+      },
+      {
+       "id": "medicine.medicine.modern",
+       "label": "検査と薬による医療",
+       "hint": "数字で示される病状に、実感が追いつかない。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "medicine.medicine.magic",
+       "label": "術による治癒",
+       "hint": "傷は塞がる。怖さは残る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "medicine.medicine.implant",
+       "label": "義肢や人工臓器",
+       "hint": "調整に通う日が、一生続く。"
+      },
+      {
+       "id": "medicine.medicine.regen",
+       "label": "再生医療・遺伝子治療",
+       "hint": "治すことと、変えることの境目。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "medicine.medicine.remote",
+       "label": "遠隔・自動診療",
+       "hint": "誰にも触れられずに、診察が終わる。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "medicine.limits",
+     "label": "治せないもの",
+     "type": "text",
+     "density": 1,
+     "question": "この世界で、今も人が恐れている病気やけが。治癒の術があるなら、特に決めておきたい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "medicine.healer",
+     "label": "治す人",
+     "type": "multi",
+     "density": 2,
+     "question": "誰に診てもらうか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.healer.family",
+       "label": "家族や近所の詳しい人",
+       "hint": "礼は、野菜で。"
+      },
+      {
+       "id": "medicine.healer.midwife",
+       "label": "産婆・助産師",
+       "hint": "町の大人のほとんどを、取り上げた人。"
+      },
+      {
+       "id": "medicine.healer.pharmacist",
+       "label": "薬師・薬屋",
+       "hint": "棚の奥の瓶には、名札がない。"
+      },
+      {
+       "id": "medicine.healer.doctor",
+       "label": "医師",
+       "hint": "往診の靴の音を、子どもが覚えている。"
+      },
+      {
+       "id": "medicine.healer.priest",
+       "label": "聖職者",
+       "hint": "治療の前に、告白を勧められる。"
+      },
+      {
+       "id": "medicine.healer.mage",
+       "label": "癒やし手",
+       "hint": "一日に診られる人数を、決めている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "medicine.healer.specialist",
+       "label": "専門医・技師",
+       "hint": "紹介状と、待ち日数。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "medicine.mental",
+     "label": "心の不調の受け止め方",
+     "type": "single",
+     "density": 3,
+     "question": "社会が、どう理解しているか。描くときは、当事者を怖がらせる道具にしないよう注意したい。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.mental.illness",
+       "label": "治療できるものとして",
+       "hint": "通っていることを、言えるかどうか。"
+      },
+      {
+       "id": "medicine.mental.spirit",
+       "label": "霊や呪いのしわざとして",
+       "hint": "治療の代わりに、儀式が行われる。"
+      },
+      {
+       "id": "medicine.mental.weak",
+       "label": "気の持ちようとして",
+       "hint": "相談した後のほうが、孤独になる。"
+      },
+      {
+       "id": "medicine.mental.gift",
+       "label": "特別な感受性として",
+       "hint": "大切にされるが、助けてはもらえない。"
+      },
+      {
+       "id": "medicine.mental.silent",
+       "label": "話題にされない",
+       "hint": "いなくなった理由を、誰も言わない。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicine.access",
+   "label": "医療の受けやすさ",
+   "fields": [
+    {
+     "id": "medicine.access",
+     "label": "医療の届き方",
+     "type": "single",
+     "density": 1,
+     "question": "必要なときに、診てもらえるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.access.all",
+       "label": "ほぼ誰でも",
+       "hint": "待合室に、街の縮図がある。"
+      },
+      {
+       "id": "medicine.access.city",
+       "label": "都市に偏る",
+       "hint": "山を越える間に、間に合わなくなる。"
+      },
+      {
+       "id": "medicine.access.rich",
+       "label": "払える人だけ",
+       "hint": "薬の値段を聞いて、黙って帰る人。"
+      },
+      {
+       "id": "medicine.access.status",
+       "label": "身分や所属による",
+       "hint": "名簿にない人は、裏口で診る。"
+      },
+      {
+       "id": "medicine.access.charity",
+       "label": "慈善に頼る",
+       "hint": "施しを受けることへの、ためらい。"
+      }
+     ]
+    },
+    {
+     "id": "medicine.payment",
+     "label": "費用の払い方",
+     "type": "multi",
+     "density": 1,
+     "question": "診てもらったら、何を払うか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.payment.cash",
+       "label": "その場で払う",
+       "hint": "支払いが終わるまで、荷物を預ける。"
+      },
+      {
+       "id": "medicine.payment.goods",
+       "label": "品物や労働で",
+       "hint": "冬の薪が、診療所に積まれる。"
+      },
+      {
+       "id": "medicine.payment.insurance",
+       "label": "保険",
+       "hint": "どこまで含まれるかを、病気になって知る。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "medicine.payment.public",
+       "label": "公費",
+       "hint": "予算の時期に、順番が変わる。"
+      },
+      {
+       "id": "medicine.payment.employer",
+       "label": "雇い主や組合",
+       "hint": "辞めれば、治療も止まる。"
+      },
+      {
+       "id": "medicine.payment.free",
+       "label": "無償",
+       "hint": "善意が、いつまで続くか。"
+      }
+     ]
+    },
+    {
+     "id": "medicine.fee",
+     "label": "医療費の目安",
+     "type": "table",
+     "density": 2,
+     "question": "診察、薬、出産、手術、術による治癒など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "内容",
+      "費用",
+      "日給の何日分",
+      "払えない場合"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicine.hygiene",
+   "label": "衛生",
+   "fields": [
+    {
+     "id": "medicine.habit",
+     "label": "清潔の習慣",
+     "type": "multi",
+     "density": 2,
+     "question": "何を、汚いと感じるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.habit.wash",
+       "label": "手洗いと入浴",
+       "hint": "習慣の違う人に、言い出せない。"
+      },
+      {
+       "id": "medicine.habit.boil",
+       "label": "水や器具を煮る",
+       "hint": "理由は知らないが、昔からそうしている。"
+      },
+      {
+       "id": "medicine.habit.clean",
+       "label": "掃除を重んじる",
+       "hint": "年に一度、街中が敷物を干す。"
+      },
+      {
+       "id": "medicine.habit.isolate",
+       "label": "病人を分ける",
+       "hint": "扉越しの会話。"
+      },
+      {
+       "id": "medicine.habit.purity",
+       "label": "清め・穢れの考え",
+       "hint": "衛生と信仰が、混ざっている。"
+      },
+      {
+       "id": "medicine.habit.unknown",
+       "label": "原因が知られていない",
+       "hint": "正しいことを言った人が、笑われた。"
+      }
+     ]
+    },
+    {
+     "id": "medicine.keeper",
+     "label": "衛生を担う主体",
+     "type": "single",
+     "density": 3,
+     "question": "街や村の清潔に、誰が責任をもつか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.keeper.family",
+       "label": "各家庭",
+       "hint": "隣の家の中までは、口を出せない。"
+      },
+      {
+       "id": "medicine.keeper.neighbor",
+       "label": "近隣の組",
+       "hint": "当番表が、壁に貼ってある。"
+      },
+      {
+       "id": "medicine.keeper.temple",
+       "label": "宗教施設",
+       "hint": "井戸も墓地も、寺社が見ている。"
+      },
+      {
+       "id": "medicine.keeper.city",
+       "label": "都市の役人",
+       "hint": "消防や治安と、兼ねていることもある。"
+      },
+      {
+       "id": "medicine.keeper.agency",
+       "label": "専門の機関",
+       "hint": "抜き打ちの検査がある。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "medicine.epidemic",
+     "label": "流行病への対応",
+     "type": "multi",
+     "density": 2,
+     "question": "実際に起きたとき、何をするか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.epidemic.quarantine",
+       "label": "検疫・封鎖",
+       "hint": "門の外で、四十の夜を数える。"
+      },
+      {
+       "id": "medicine.epidemic.flee",
+       "label": "逃げる",
+       "hint": "持っていく物と、置いていく人。"
+      },
+      {
+       "id": "medicine.epidemic.rite",
+       "label": "祈願と行列",
+       "hint": "集まることで、広がってしまう。"
+      },
+      {
+       "id": "medicine.epidemic.vaccine",
+       "label": "予防接種",
+       "hint": "順番を、誰が決めるか。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "medicine.epidemic.blame",
+       "label": "誰かのせいにする",
+       "hint": "治った後も、壊れた関係は戻らない。"
+      },
+      {
+       "id": "medicine.epidemic.magic",
+       "label": "術で防ぐ",
+       "hint": "術者から先に、倒れていく。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicine.welfare",
+   "label": "支え合い",
+   "fields": [
+    {
+     "id": "medicine.support",
+     "label": "困ったときの支え",
+     "type": "multi",
+     "density": 1,
+     "question": "働けない、住む所がない、というときに。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.support.family",
+       "label": "家族",
+       "hint": "家族のいない人が、想定されていない。"
+      },
+      {
+       "id": "medicine.support.community",
+       "label": "地域の助け合い",
+       "hint": "助けられた側の、肩身の狭さ。"
+      },
+      {
+       "id": "medicine.support.temple",
+       "label": "宗教施設の施し",
+       "hint": "鍋の前の列で、旧友に会う。"
+      },
+      {
+       "id": "medicine.support.guild",
+       "label": "組合",
+       "hint": "脱退した後のことは、決まっていない。"
+      },
+      {
+       "id": "medicine.support.state",
+       "label": "公の制度",
+       "hint": "窓口で、同じ話を何度もする。"
+      },
+      {
+       "id": "medicine.support.company",
+       "label": "企業",
+       "hint": "社員でいる限り、手厚い。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "medicine.support.patron",
+       "label": "有力者",
+       "hint": "感謝の言葉の回数を、数えている。"
+      }
+     ]
+    },
+    {
+     "id": "medicine.disability",
+     "label": "障害のある人の暮らし",
+     "type": "multi",
+     "density": 2,
+     "question": "社会の側の仕組みを決める欄。本人の能力や人柄を決めるものではない。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.disability.tool",
+       "label": "道具や義肢が使える",
+       "hint": "手入れのできる店が、待ち合わせ場所になる。"
+      },
+      {
+       "id": "medicine.disability.adapt",
+       "label": "街や仕組みが合わせてある",
+       "hint": "誰も特別だと思っていない。"
+      },
+      {
+       "id": "medicine.disability.role",
+       "label": "役割が決められている",
+       "hint": "敬われているが、選べない。"
+      },
+      {
+       "id": "medicine.disability.family",
+       "label": "家族が担う",
+       "hint": "家族がいなくなった後を、皆が心配している。"
+      },
+      {
+       "id": "medicine.disability.exclude",
+       "label": "制度の外に置かれる",
+       "hint": "名簿の欄に、別の印がある。"
+      },
+      {
+       "id": "medicine.disability.magic",
+       "label": "術や技術で補える",
+       "hint": "治したいかを、本人に尋ねない人がいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "medicine.care_old",
+     "label": "介護",
+     "type": "multi",
+     "density": 2,
+     "question": "手助けが必要になった人を、誰が支えるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.care_old.family",
+       "label": "家族",
+       "hint": "話し合わないまま、誰かに決まる。"
+      },
+      {
+       "id": "medicine.care_old.hired",
+       "label": "雇われた人",
+       "hint": "家族より、本人のことを知っている。"
+      },
+      {
+       "id": "medicine.care_old.facility",
+       "label": "施設",
+       "hint": "壁に、昔の写真が貼ってある。"
+      },
+      {
+       "id": "medicine.care_old.community",
+       "label": "近所の持ち回り",
+       "hint": "鍋が、毎晩違う家から届く。"
+      },
+      {
+       "id": "medicine.care_old.machine",
+       "label": "機械や使い魔",
+       "hint": "同じ話を、何度でも聞いてくれる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "medicine.end",
+     "label": "最期の迎え方",
+     "type": "text",
+     "density": 3,
+     "question": "どこで、誰と。延命の選択は誰がするか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "medicine.long_life",
+     "label": "寿命を延ばす医療",
+     "type": "single",
+     "density": 3,
+     "question": "使える人と、使えない人の差。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "medicine.long_life.myth",
+       "label": "噂だけがある",
+       "hint": "偽物を売る者が、後を絶たない。"
+      },
+      {
+       "id": "medicine.long_life.elite",
+       "label": "一部の人だけ",
+       "hint": "同じ顔の権力者が、長く居座る。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "medicine.long_life.common",
+       "label": "広く使える",
+       "hint": "人生の計画が、立てにくくなった。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      },
+      {
+       "id": "medicine.long_life.forbidden",
+       "label": "禁じられている",
+       "hint": "守っているはずの人が、若すぎる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

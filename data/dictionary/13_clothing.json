@@ -1,0 +1,530 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "clothing",
+ "no": "13",
+ "label": "衣服・装飾",
+ "subcategories": [
+  {
+   "id": "clothing.daily",
+   "label": "日常の服",
+   "fields": [
+    {
+     "id": "clothing.silhouette",
+     "label": "服の全体像",
+     "type": "longtext",
+     "density": 1,
+     "question": "丈、重ね方、履き物、色の傾向。遠目に見て、どこの人か分かる特徴。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "clothing.daily",
+     "label": "普段着の性格",
+     "type": "multi",
+     "density": 1,
+     "question": "多くの人が、朝に袖を通すもの。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.daily.simple",
+       "label": "丈夫で実用的",
+       "hint": "繕った跡が、暮らしの履歴になる。"
+      },
+      {
+       "id": "clothing.daily.layer",
+       "label": "重ね着",
+       "hint": "脱ぐ順番に、作法がある。"
+      },
+      {
+       "id": "clothing.daily.light",
+       "label": "薄く風通しがよい",
+       "hint": "日よけの布が、いちばんのおしゃれ。"
+      },
+      {
+       "id": "clothing.daily.uniform",
+       "label": "制服や決まった服",
+       "hint": "着崩し方で、所属の中の立場が分かる。"
+      },
+      {
+       "id": "clothing.daily.fashion",
+       "label": "流行を追う",
+       "hint": "去年の服を着ることに、理由が要る。"
+      },
+      {
+       "id": "clothing.daily.armor",
+       "label": "防具を兼ねる",
+       "hint": "脱いだ姿を見せるのは、信頼の証。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "clothing.daily.work",
+       "label": "作業着のまま",
+       "hint": "洗っても落ちない汚れが、仕事を語る。"
+      },
+      {
+       "id": "clothing.daily.tech",
+       "label": "機能をもつ服",
+       "hint": "温度も、身分証も、襟の中。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "clothing.material",
+     "label": "素材",
+     "type": "multi",
+     "density": 2,
+     "question": "手ざわりと、季節と、値段。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.material.plant",
+       "label": "綿・麻などの植物",
+       "hint": "洗うほど柔らかくなる。"
+      },
+      {
+       "id": "clothing.material.wool",
+       "label": "毛織物",
+       "hint": "虫食いとの、終わらない戦い。"
+      },
+      {
+       "id": "clothing.material.silk",
+       "label": "絹",
+       "hint": "音がする布。盗まれやすい。"
+      },
+      {
+       "id": "clothing.material.leather",
+       "label": "革・毛皮",
+       "hint": "作る人々の住む区画が、離されていることがある。"
+      },
+      {
+       "id": "clothing.material.synthetic",
+       "label": "化学繊維",
+       "hint": "安くて乾きやすく、燃えやすい。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "clothing.material.paper",
+       "label": "紙・樹皮・草",
+       "hint": "雨の日には着られない。"
+      },
+      {
+       "id": "clothing.material.scale",
+       "label": "魔物や竜の素材",
+       "hint": "元の持ち主の話が、必ず付いてくる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "clothing.material.arcane",
+       "label": "術を織り込んだ布",
+       "hint": "洗濯の注意書きが、長い。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "clothing.get",
+     "label": "服の手に入れ方",
+     "type": "multi",
+     "density": 2,
+     "question": "一着の重みが変わる。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.get.self",
+       "label": "家で織り縫う",
+       "hint": "冬の夜の、針の音。"
+      },
+      {
+       "id": "clothing.get.order",
+       "label": "仕立てる",
+       "hint": "体の寸法を、仕立屋だけが知っている。"
+      },
+      {
+       "id": "clothing.get.ready",
+       "label": "既製服を買う",
+       "hint": "隣の人と、同じ服になる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "clothing.get.used",
+       "label": "古着",
+       "hint": "内側に、知らない名前が縫い付けてある。"
+      },
+      {
+       "id": "clothing.get.given",
+       "label": "支給・お下がり",
+       "hint": "返す決まりの服もある。"
+      }
+     ]
+    },
+    {
+     "id": "clothing.count",
+     "label": "持っている服の数",
+     "type": "single",
+     "density": 3,
+     "question": "洗濯の日に、何を着るか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.count.one",
+       "label": "ほぼ一着",
+       "hint": "洗う日は、外に出られない。"
+      },
+      {
+       "id": "clothing.count.few",
+       "label": "普段着と晴れ着",
+       "hint": "晴れ着は、質屋と箪笥を行き来する。"
+      },
+      {
+       "id": "clothing.count.season",
+       "label": "季節ごとにそろう",
+       "hint": "衣替えの日が、年中行事になる。"
+      },
+      {
+       "id": "clothing.count.many",
+       "label": "数えきれない",
+       "hint": "着ていない服のことで、悩んでいる。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clothing.formal",
+   "label": "正装と場面の服",
+   "fields": [
+    {
+     "id": "clothing.formal",
+     "label": "改まった服",
+     "type": "multi",
+     "density": 2,
+     "question": "着る場面が決まっている服。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.formal.ceremony",
+       "label": "式典の礼服",
+       "hint": "家に一着、共用で持つこともある。"
+      },
+      {
+       "id": "clothing.formal.wedding",
+       "label": "婚礼の衣装",
+       "hint": "色の意味が、隣の国では喪を表す。"
+      },
+      {
+       "id": "clothing.formal.mourning",
+       "label": "喪の服",
+       "hint": "いつまで着るかに、周囲の目がある。"
+      },
+      {
+       "id": "clothing.formal.religious",
+       "label": "宗教の衣装",
+       "hint": "着た瞬間に、話し方まで変わる人。"
+      },
+      {
+       "id": "clothing.formal.military",
+       "label": "軍服・騎士の装い",
+       "hint": "勲章の数より、傷の場所が語られる。"
+      },
+      {
+       "id": "clothing.formal.court",
+       "label": "宮廷の装い",
+       "hint": "一人では着られない。"
+      },
+      {
+       "id": "clothing.formal.ethnic",
+       "label": "民族や地域の衣装",
+       "hint": "祭りの日と、観光客の前でだけ着る人もいる。"
+      }
+     ]
+    },
+    {
+     "id": "clothing.formal_note",
+     "label": "正装の具体例",
+     "type": "text",
+     "density": 2,
+     "question": "誰が、いつ、何を身につけるか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "clothing.status",
+   "label": "服が語ること",
+   "fields": [
+    {
+     "id": "clothing.code",
+     "label": "服装の決まり",
+     "type": "single",
+     "density": 1,
+     "question": "服に関する法や暗黙の掟。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.code.law",
+       "label": "法で定められている",
+       "hint": "身分に合わない色を着た罪がある。"
+      },
+      {
+       "id": "clothing.code.custom",
+       "label": "暗黙の決まり",
+       "hint": "誰も教えてくれず、間違えると皆が黙る。"
+      },
+      {
+       "id": "clothing.code.school",
+       "label": "組織ごとの規則",
+       "hint": "学校や職場の門を出た途端に、襟を緩める。"
+      },
+      {
+       "id": "clothing.code.free",
+       "label": "自由",
+       "hint": "自由だからこそ、選んだ理由を読まれる。"
+      }
+     ]
+    },
+    {
+     "id": "clothing.show",
+     "label": "身分や所属の示し方",
+     "type": "multi",
+     "density": 2,
+     "question": "服のどこを見れば、相手が分かるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.show.color",
+       "label": "色",
+       "hint": "使える色の数が、身分の高さ。"
+      },
+      {
+       "id": "clothing.show.crest",
+       "label": "紋章・記章",
+       "hint": "外すことが、離反の宣言になる。"
+      },
+      {
+       "id": "clothing.show.ornament",
+       "label": "飾りの数や素材",
+       "hint": "借り物の指輪をしている者がいる。"
+      },
+      {
+       "id": "clothing.show.quality",
+       "label": "布の質",
+       "hint": "袖口の擦り切れ方を、見られている。"
+      },
+      {
+       "id": "clothing.show.head",
+       "label": "帽子や冠",
+       "hint": "脱ぐ相手と、脱がない相手がいる。"
+      },
+      {
+       "id": "clothing.show.shoes",
+       "label": "履き物",
+       "hint": "裸足であることが、意味をもつ。"
+      },
+      {
+       "id": "clothing.show.badge",
+       "label": "名札・識別証",
+       "hint": "裏返しにしている理由を、尋ねられる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clothing.body",
+   "label": "身体の装い",
+   "fields": [
+    {
+     "id": "clothing.hair",
+     "label": "髪の扱い",
+     "type": "multi",
+     "density": 2,
+     "question": "髪型が示すもの。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.hair.age",
+       "label": "年齢や結婚で変える",
+       "hint": "結い直した日の、周りの反応。"
+      },
+      {
+       "id": "clothing.hair.cut",
+       "label": "切ることに意味がある",
+       "hint": "失恋、出家、決意、刑罰。"
+      },
+      {
+       "id": "clothing.hair.cover",
+       "label": "覆い隠す",
+       "hint": "見せる相手が、決まっている。"
+      },
+      {
+       "id": "clothing.hair.long",
+       "label": "伸ばすことが誇り",
+       "hint": "戦場では、不利を承知で伸ばす。"
+      },
+      {
+       "id": "clothing.hair.shave",
+       "label": "剃る",
+       "hint": "信仰、軍隊、衛生など、理由はさまざま。"
+      },
+      {
+       "id": "clothing.hair.free",
+       "label": "自由",
+       "hint": "親の世代が、眉をひそめる。"
+      }
+     ]
+    },
+    {
+     "id": "clothing.bodyart",
+     "label": "体への装飾",
+     "type": "multi",
+     "density": 3,
+     "question": "一生残るものと、洗えば落ちるもの。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.bodyart.tattoo",
+       "label": "入れ墨",
+       "hint": "所属、護符、罪、記念。土地で意味が逆になる。"
+      },
+      {
+       "id": "clothing.bodyart.pierce",
+       "label": "耳や鼻の飾り",
+       "hint": "外した穴の跡が、過去を語る。"
+      },
+      {
+       "id": "clothing.bodyart.paint",
+       "label": "顔や体の彩色",
+       "hint": "祭りの翌日まで、うっすら残る。"
+      },
+      {
+       "id": "clothing.bodyart.scar",
+       "label": "傷や刻み",
+       "hint": "痛みに耐えたことの、証明になる。"
+      },
+      {
+       "id": "clothing.bodyart.scent",
+       "label": "香り",
+       "hint": "本人が去った後にも残る。"
+      },
+      {
+       "id": "clothing.bodyart.cosmetic",
+       "label": "化粧",
+       "hint": "男女のどちらがするかも、時代で変わる。"
+      },
+      {
+       "id": "clothing.bodyart.mod",
+       "label": "人工の部品",
+       "hint": "実用と装飾の区別が、消えかけている。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "clothing.gender",
+     "label": "性別と服",
+     "type": "single",
+     "density": 3,
+     "question": "男女などで、服がどれくらい違うか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "clothing.gender.strict",
+       "label": "はっきり分かれる",
+       "hint": "違う服を着ることが、事件になる。"
+      },
+      {
+       "id": "clothing.gender.loose",
+       "label": "形は似て色や飾りが違う",
+       "hint": "子どもの頃は、同じ服で過ごす。"
+      },
+      {
+       "id": "clothing.gender.none",
+       "label": "区別がない",
+       "hint": "よその国の服の区別に、戸惑う。"
+      },
+      {
+       "id": "clothing.gender.other",
+       "label": "性別以外で分かれる",
+       "hint": "年齢、職業、属性のほうが大事。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

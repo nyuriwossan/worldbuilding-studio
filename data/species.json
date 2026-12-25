@@ -1,0 +1,1960 @@
+{
+ "schema": "wbs-species",
+ "version": "0.1.0",
+ "note": "suggestionsは編集できる候補。選んだだけでは確定しない。文化・信仰・価値観・道徳性・職業は提示しない。",
+ "species": [
+  {
+   "id": "human",
+   "label": "人間",
+   "desc": "多くの作品で基準として扱われる人型の生き物。身体の条件だけを示し、民族・国籍・文化は別に扱う。",
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.human"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.human"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.any"
+     ]
+    },
+    {
+     "field": "species.sp_food",
+     "options": [
+      "species.sp_food.omnivore"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.average"
+     ]
+    }
+   ],
+   "ask": "他種族がいる世界なら、人間は何が得意で何が苦手だと言われているか。"
+  },
+  {
+   "id": "elf",
+   "label": "エルフ",
+   "desc": "耳の形が違う、寿命の長い人型として描かれることが多い。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.long"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike",
+      "species.sp_look.ears"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.long"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.slow",
+      "species.sp_growth.stop"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_fertility",
+     "options": [
+      "species.sp_fertility.low"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.forest"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.sense"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.affinity"
+     ]
+    }
+   ],
+   "ask": "森に住むのは選んだからか、追われたからか。人間の友人を何人見送ったか。"
+  },
+  {
+   "id": "darkelf",
+   "label": "地底や夜のエルフ",
+   "desc": "エルフに近い体をもち、地下や夜の環境で暮らす系統として描かれる。肌の色と善悪を結びつけない設計にする。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.long"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike",
+      "species.sp_look.ears"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.long"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.under"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.night",
+      "species.sp_body.sense"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.sun"
+     ]
+    }
+   ],
+   "ask": "地上のエルフと分かれた理由を、それぞれがどう語っているか。"
+  },
+  {
+   "id": "dwarf",
+   "label": "ドワーフ",
+   "desc": "背が低く頑丈な体で、山や地下の環境になじむ人型として描かれることが多い。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic",
+      "species.sp_kind.long"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.small"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.long"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.mountain",
+      "species.sp_habitat.under"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.endurance",
+      "species.sp_body.strength",
+      "species.sp_body.craft"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "text": "豊かな毛や髭"
+    }
+   ],
+   "ask": "工芸を選ばなかった者は、どう生きているか。"
+  },
+  {
+   "id": "beastfolk",
+   "label": "獣人",
+   "desc": "獣の特徴をもつ人型。耳と尾だけの場合から、全身が獣に近い場合まで幅がある。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.ears",
+      "species.sp_look.tail",
+      "species.sp_look.fur"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.human"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.sense",
+      "species.sp_body.speed"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.noise"
+     ]
+    },
+    {
+     "field": "species.sp_language",
+     "options": [
+      "species.sp_language.common",
+      "species.sp_language.gesture"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "text": "元になる動物の種類と、獣の割合"
+    }
+   ],
+   "ask": "獣の割合が違う者どうしに、差や呼び名はあるか。"
+  },
+  {
+   "id": "sapient_beast",
+   "label": "獣型の知性種族",
+   "desc": "体は獣そのもので、人と同じかそれ以上に考える存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.nonhuman",
+      "species.sp_look.fur"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.forest",
+      "species.sp_habitat.mountain"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.speed",
+      "species.sp_body.sense"
+     ]
+    },
+    {
+     "field": "species.sp_language",
+     "options": [
+      "species.sp_language.own",
+      "species.sp_language.gesture"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "道具や扉が使えない場合の工夫"
+    }
+   ],
+   "ask": "言葉をもつ獣と、もたない獣の境目を、誰がどう決めているか。"
+  },
+  {
+   "id": "dragon",
+   "label": "竜",
+   "desc": "巨大な体と長い寿命をもつ存在として描かれることが多い。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.long"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.scales",
+      "species.sp_look.wings",
+      "species.sp_look.nonhuman"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.giant"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.very_long"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.egg"
+     ]
+    },
+    {
+     "field": "species.sp_fertility",
+     "options": [
+      "species.sp_fertility.low"
+     ]
+    },
+    {
+     "field": "species.sp_population",
+     "options": [
+      "species.sp_population.rare"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.strength",
+      "species.sp_body.flight"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.element",
+      "species.sp_power.shape"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "広い縄張りと、大量の食べ物"
+    }
+   ],
+   "ask": "人の社会に関わる竜は、変わり者か、役目を負った者か。"
+  },
+  {
+   "id": "dragonkin",
+   "label": "竜人",
+   "desc": "竜の特徴を部分的にもつ人型。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.horns",
+      "species.sp_look.scales",
+      "species.sp_look.tail"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.large"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.long"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.egg",
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.strength",
+      "species.sp_body.endurance"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.cold"
+     ]
+    }
+   ],
+   "ask": "竜とは血縁か、誓いか、それとも名前が似ているだけか。"
+  },
+  {
+   "id": "demonkin",
+   "label": "魔族",
+   "desc": "「魔」と呼ばれる人々。誰がそう名付けたかが設定の要になる。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic",
+      "species.sp_kind.long"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.horns",
+      "species.sp_look.tail",
+      "species.sp_look.wings"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.long"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.other"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.affinity",
+      "species.sp_power.shape"
+     ]
+    },
+    {
+     "field": "species.sp_alias",
+     "text": "自分たちの呼び名と、敵対者が付けた呼び名"
+    }
+   ],
+   "ask": "「魔」と呼ばれる前は、何と名乗っていたか。"
+  },
+  {
+   "id": "deity",
+   "label": "神族",
+   "desc": "信仰の対象になる、または神と呼ばれる存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.divine"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike",
+      "species.sp_look.translucent"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.ageless",
+      "species.sp_lifespan.immortal"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.nature"
+     ]
+    },
+    {
+     "field": "species.sp_population",
+     "options": [
+      "species.sp_population.few"
+     ]
+    },
+    {
+     "field": "species.sp_food",
+     "options": [
+      "species.sp_food.none"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.element",
+      "species.sp_power.foresee"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "信仰、祭り、土地とのつながり"
+    }
+   ],
+   "ask": "忘れられた神は、どうなるのか。"
+  },
+  {
+   "id": "angelic",
+   "label": "天使",
+   "desc": "高位の存在に仕える、翼や光を伴う存在として描かれることが多い。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.spirit",
+      "species.sp_kind.divine"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.wings",
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.immortal"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.born_adult"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.made",
+      "species.sp_birth.nature"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.sky"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.flight",
+      "species.sp_body.heal"
+     ]
+    }
+   ],
+   "ask": "命令に従わないことを選んだとき、何を失うか。"
+  },
+  {
+   "id": "fairy",
+   "label": "妖精",
+   "desc": "小さな体や、気まぐれな決まりごとで描かれることが多い自然の隣人。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.spirit"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.wings",
+      "species.sp_look.ears"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.tiny"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.long"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.nature"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.forest",
+      "species.sp_habitat.other"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.flight"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.charm"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.iron",
+      "species.sp_weak.name"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "約束や贈り物に縛られる条件"
+    }
+   ],
+   "ask": "人間から見て気まぐれな行動に、どんな筋が通っているか。"
+  },
+  {
+   "id": "spirit",
+   "label": "精霊",
+   "desc": "火・水・風・土地などに宿る、力そのものに近い存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.spirit"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.translucent",
+      "species.sp_look.nonhuman"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.maintained",
+      "species.sp_lifespan.ageless"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.nature"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.other"
+     ]
+    },
+    {
+     "field": "species.sp_food",
+     "options": [
+      "species.sp_food.energy"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.element"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.dependence",
+      "species.sp_weak.name"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "宿る土地や物が保たれていること"
+    }
+   ],
+   "ask": "宿る場所が開発されるとき、精霊には発言権があるか。"
+  },
+  {
+   "id": "merfolk",
+   "label": "人魚",
+   "desc": "上半身が人、下半身が魚などの姿で描かれることが多い水の民。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.fins",
+      "species.sp_look.scales",
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.water"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.aquatic"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.charm"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.dry"
+     ]
+    },
+    {
+     "field": "species.sp_language",
+     "options": [
+      "species.sp_language.own",
+      "species.sp_language.song"
+     ]
+    }
+   ],
+   "ask": "陸の人と会う場所は、どこに、どちらの都合で作られたか。"
+  },
+  {
+   "id": "aquatic",
+   "label": "水棲人",
+   "desc": "水中と陸の両方、または水中だけで暮らす人型。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.fins",
+      "species.sp_look.scales"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.egg",
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.water"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.aquatic"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.dry",
+      "species.sp_weak.heat"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "水から離れられる時間"
+    }
+   ],
+   "ask": "海や川の所有権を、陸の国とどう分け合っているか。"
+  },
+  {
+   "id": "undead",
+   "label": "不死者",
+   "desc": "死んだ後も動き、考える存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.undead"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike",
+      "species.sp_look.translucent"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.maintained",
+      "species.sp_lifespan.immortal"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.stop"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.converted"
+     ]
+    },
+    {
+     "field": "species.sp_food",
+     "options": [
+      "species.sp_food.none",
+      "species.sp_food.energy"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.sun",
+      "species.sp_weak.holy"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "維持する術、遺体の手入れ"
+    }
+   ],
+   "ask": "生前の家族、財産、婚姻の約束は続いているか。"
+  },
+  {
+   "id": "vampire",
+   "label": "吸血鬼",
+   "desc": "血や生気を糧にし、長い時を生きる存在として描かれることが多い。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.undead",
+      "species.sp_kind.long"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.ageless"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.stop"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.converted"
+     ]
+    },
+    {
+     "field": "species.sp_population",
+     "options": [
+      "species.sp_population.rare"
+     ]
+    },
+    {
+     "field": "species.sp_food",
+     "options": [
+      "species.sp_food.blood"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.strength",
+      "species.sp_body.night",
+      "species.sp_body.heal"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.charm",
+      "species.sp_power.shape"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.sun",
+      "species.sp_weak.holy"
+     ]
+    }
+   ],
+   "ask": "血を得る方法は、奪うのか、買うのか、分けてもらうのか。"
+  },
+  {
+   "id": "artificial_life",
+   "label": "人工生命体",
+   "desc": "培養・錬成・召喚などで作られた、生き物に近い存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.made"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.born_adult",
+      "species.sp_growth.fast"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.made"
+     ]
+    },
+    {
+     "field": "species.sp_fertility",
+     "options": [
+      "species.sp_fertility.none"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.dependence"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "調整、薬、作り手の許し"
+    }
+   ],
+   "ask": "作った人が亡くなった後、誰のものになるか。"
+  },
+  {
+   "id": "machine",
+   "label": "機械生命体",
+   "desc": "金属や部品の体をもち、自分で考える存在。",
+   "modes": [
+    "sf",
+    "fantasy"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.made"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.metal",
+      "species.sp_look.nonhuman"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.maintained"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.born_adult"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.made"
+     ]
+    },
+    {
+     "field": "species.sp_food",
+     "options": [
+      "species.sp_food.energy"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.endurance",
+      "species.sp_body.craft"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.dependence"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "部品と修理の権利"
+    }
+   ],
+   "ask": "部品をすべて取り替えた後も、同じ人だと認められるか。"
+  },
+  {
+   "id": "alien",
+   "label": "異星人",
+   "desc": "別の星で生まれた知的生命。",
+   "modes": [
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.nonhuman"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.unknown"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.other"
+     ]
+    },
+    {
+     "field": "species.sp_language",
+     "options": [
+      "species.sp_language.own"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "大気、重力、食べ物の違い"
+    }
+   ],
+   "ask": "最初に会ったとき、互いの何を誤解したか。"
+  },
+  {
+   "id": "collective",
+   "label": "集合意識体",
+   "desc": "多くの個体が、一つの意識を分け合う存在。",
+   "modes": [
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.collective"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.nonhuman"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.split"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.link"
+     ]
+    },
+    {
+     "field": "species.sp_language",
+     "options": [
+      "species.sp_language.mind"
+     ]
+    },
+    {
+     "field": "species.sp_individual",
+     "text": "つながりから外れた個体のこと"
+    }
+   ],
+   "ask": "一人の犯した罪を、誰が償うのか。"
+  },
+  {
+   "id": "hybrid",
+   "label": "混血・二重の出自",
+   "desc": "複数の種族を親や祖先にもつ人。独立した種族とみなすか、どちらかの一員とみなすかも設定の一つ。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.human"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_hybrid",
+     "options": [
+      "species.sp_hybrid.possible"
+     ]
+    },
+    {
+     "field": "species.sp_individual",
+     "text": "同じ両親でも、特徴の出方が違う"
+    }
+   ],
+   "ask": "本人は、自分のことを何と名乗りたいか。"
+  },
+  {
+   "id": "smallfolk",
+   "label": "小人族",
+   "desc": "人間の子どもほどの背丈の人型。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.small"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.human"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.any"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.speed",
+      "species.sp_body.craft"
+     ]
+    }
+   ],
+   "ask": "人間の街で暮らすとき、扉や段差や値段は、どうなっているか。"
+  },
+  {
+   "id": "giantfolk",
+   "label": "巨人族",
+   "desc": "人間よりはるかに大きい人型。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.giant"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.long"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_fertility",
+     "options": [
+      "species.sp_fertility.low"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.mountain",
+      "species.sp_habitat.cold"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.strength",
+      "species.sp_body.endurance"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "大量の食べ物と、頑丈な床"
+    }
+   ],
+   "ask": "小さい者を傷つけないために、何を我慢しているか。"
+  },
+  {
+   "id": "winged",
+   "label": "有翼人",
+   "desc": "翼をもつ人型。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.wings",
+      "species.sp_look.humanlike"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.egg",
+      "species.sp_birth.live"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.sky",
+      "species.sp_habitat.mountain"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.flight",
+      "species.sp_body.sense"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "羽の手入れと、助走や風の条件"
+    }
+   ],
+   "ask": "飛べない者は、同族の中でどう暮らしているか。"
+  },
+  {
+   "id": "plantfolk",
+   "label": "植物人",
+   "desc": "植物の性質をもつ、または植物から生まれた存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.plant"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.very_long"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.stage"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.nature",
+      "species.sp_birth.split"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.forest"
+     ]
+    },
+    {
+     "field": "species.sp_food",
+     "options": [
+      "species.sp_food.light"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.dry",
+      "species.sp_weak.cold"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "土、水、日光"
+    }
+   ],
+   "ask": "冬の間、どこで、どう過ごすか。"
+  },
+  {
+   "id": "ghost",
+   "label": "霊体",
+   "desc": "肉体をもたない、または失った存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.spirit",
+      "species.sp_kind.undead"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.translucent"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.same"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.maintained"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.converted"
+     ]
+    },
+    {
+     "field": "species.sp_food",
+     "options": [
+      "species.sp_food.none"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.mind"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.holy",
+      "species.sp_weak.name"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "未練、場所、覚えている人"
+    }
+   ],
+   "ask": "触れられないことを、どう補って暮らしているか。"
+  },
+  {
+   "id": "shapeshifter",
+   "label": "姿を変える者",
+   "desc": "複数の姿を行き来する存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.shifting"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike",
+      "species.sp_look.nonhuman"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.shape"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "変われない条件、変わるときの服や持ち物"
+    }
+   ],
+   "ask": "姿が変わっても同じ人だと、周囲はどうやって確かめるか。"
+  },
+  {
+   "id": "insectoid",
+   "label": "虫の特徴をもつ種族",
+   "desc": "外骨格や複数の腕、羽化などの特徴をもつ存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.nonhuman",
+      "species.sp_look.wings"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.short"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.stage",
+      "species.sp_growth.fast"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.egg"
+     ]
+    },
+    {
+     "field": "species.sp_fertility",
+     "options": [
+      "species.sp_fertility.high"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.endurance",
+      "species.sp_body.strength"
+     ]
+    }
+   ],
+   "ask": "羽化の前後で、名前や権利は引き継がれるか。"
+  },
+  {
+   "id": "mineral",
+   "label": "鉱石の種族",
+   "desc": "石や結晶の体をもつ存在。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.organic",
+      "species.sp_kind.spirit"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.nonhuman",
+      "species.sp_look.translucent"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_lifespan",
+     "options": [
+      "species.sp_lifespan.very_long"
+     ]
+    },
+    {
+     "field": "species.sp_growth",
+     "options": [
+      "species.sp_growth.slow"
+     ]
+    },
+    {
+     "field": "species.sp_birth",
+     "options": [
+      "species.sp_birth.nature"
+     ]
+    },
+    {
+     "field": "species.sp_habitat",
+     "options": [
+      "species.sp_habitat.under",
+      "species.sp_habitat.mountain"
+     ]
+    },
+    {
+     "field": "species.sp_food",
+     "options": [
+      "species.sp_food.mineral"
+     ]
+    },
+    {
+     "field": "species.sp_body",
+     "options": [
+      "species.sp_body.endurance"
+     ]
+    }
+   ],
+   "ask": "体の一部が高く売れることを、どう受け止めているか。"
+  },
+  {
+   "id": "familiar",
+   "label": "契約して力を与える存在",
+   "desc": "誰かと結ばれることで力を発揮する存在。種族とは別に、契約の制度も決めておきたい。",
+   "modes": [
+    "fantasy",
+    "sf"
+   ],
+   "suggestions": [
+    {
+     "field": "species.sp_kind",
+     "options": [
+      "species.sp_kind.spirit",
+      "species.sp_kind.made"
+     ]
+    },
+    {
+     "field": "species.sp_look",
+     "options": [
+      "species.sp_look.humanlike",
+      "species.sp_look.nonhuman"
+     ]
+    },
+    {
+     "field": "species.sp_size",
+     "options": [
+      "species.sp_size.varied"
+     ]
+    },
+    {
+     "field": "species.sp_power",
+     "options": [
+      "species.sp_power.link",
+      "species.sp_power.affinity"
+     ]
+    },
+    {
+     "field": "species.sp_weak",
+     "options": [
+      "species.sp_weak.name",
+      "species.sp_weak.dependence"
+     ]
+    },
+    {
+     "field": "species.sp_need",
+     "text": "契約相手との関係"
+    }
+   ],
+   "ask": "契約を結ばないまま生きることは、許されているか。"
+  },
+  {
+   "id": "original",
+   "label": "オリジナル種族",
+   "desc": "何も提示しない白紙。既存の名前に寄せずに作りたいときに。",
+   "suggestions": [
+    {
+     "field": "species.sp_individual",
+     "text": "この種族を、ほかと分ける一番の特徴"
+    }
+   ],
+   "ask": "この種族がいなければ、世界の何が変わっていたか。"
+  }
+ ]
+}

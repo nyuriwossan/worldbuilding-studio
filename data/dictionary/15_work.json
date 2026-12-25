@@ -1,0 +1,611 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "work",
+ "no": "15",
+ "label": "教育・職業",
+ "subcategories": [
+  {
+   "id": "work.learning",
+   "label": "学びの場",
+   "fields": [
+    {
+     "id": "work.school",
+     "label": "学ぶ場所",
+     "type": "multi",
+     "density": 1,
+     "question": "子どもや若者が、何をどこで身につけるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.school.home",
+       "label": "家で教わる",
+       "hint": "親の知らないことは、教われない。"
+      },
+      {
+       "id": "work.school.private",
+       "label": "塾・個人教授",
+       "hint": "先生の機嫌と、月謝の話。"
+      },
+      {
+       "id": "work.school.temple",
+       "label": "宗教施設",
+       "hint": "最初の教科書が、聖典。"
+      },
+      {
+       "id": "work.school.public",
+       "label": "公の学校",
+       "hint": "隣の席に、自分と違う家の子がいる。"
+      },
+      {
+       "id": "work.school.craft",
+       "label": "親方のもと",
+       "hint": "最初の一年は、掃除しかさせてもらえない。"
+      },
+      {
+       "id": "work.school.vocational",
+       "label": "職業学校",
+       "hint": "卒業制作が、そのまま看板になる。"
+      },
+      {
+       "id": "work.school.academy",
+       "label": "大学・学院",
+       "hint": "下宿の窓から、灯りが漏れる。"
+      },
+      {
+       "id": "work.school.military",
+       "label": "軍や騎士の学校",
+       "hint": "同期という関係が、一生続く。"
+      },
+      {
+       "id": "work.school.arcane",
+       "label": "能力者の学校",
+       "hint": "自分だけが特別ではないと、知る場所。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "work.school.remote",
+       "label": "遠隔・自動の教育",
+       "hint": "同級生の、本当の顔を知らない。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "work.access",
+     "label": "学べる人",
+     "type": "single",
+     "density": 1,
+     "question": "学びの機会が、誰に開かれているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.access.all",
+       "label": "すべての子ども",
+       "hint": "来られない子の理由を、調べに行く人がいる。"
+      },
+      {
+       "id": "work.access.fee",
+       "label": "学費を払える家",
+       "hint": "本を貸してくれる友人が、頼り。"
+      },
+      {
+       "id": "work.access.gender",
+       "label": "性別で分かれる",
+       "hint": "教わる科目が違う。"
+      },
+      {
+       "id": "work.access.status",
+       "label": "身分で決まる",
+       "hint": "身分を隠して通う者がいる。"
+      },
+      {
+       "id": "work.access.talent",
+       "label": "選抜された者",
+       "hint": "落ちた者の人数は、発表されない。"
+      }
+     ]
+    },
+    {
+     "id": "work.years",
+     "label": "学ぶ期間",
+     "type": "text",
+     "density": 2,
+     "question": "何歳から何年くらい。季節で休みになるか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "work.subjects",
+     "label": "教えられること",
+     "type": "multi",
+     "density": 3,
+     "question": "その社会が、大人に必要だと思っていること。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.subjects.letters",
+       "label": "読み書き",
+       "hint": "自分の名を書けた日の、記憶。"
+      },
+      {
+       "id": "work.subjects.count",
+       "label": "計算",
+       "hint": "帳簿をごまかされないため。"
+      },
+      {
+       "id": "work.subjects.faith",
+       "label": "教義や道徳",
+       "hint": "質問してはいけない箇所がある。"
+      },
+      {
+       "id": "work.subjects.history",
+       "label": "自国の歴史",
+       "hint": "教科書が変わった年に、先生も変わった。"
+      },
+      {
+       "id": "work.subjects.body",
+       "label": "武術や体育",
+       "hint": "けがを見れば、流派が分かる。"
+      },
+      {
+       "id": "work.subjects.nature",
+       "label": "自然や薬草",
+       "hint": "野外の授業の日を、皆が待っている。"
+      },
+      {
+       "id": "work.subjects.manners",
+       "label": "作法・社交",
+       "hint": "歩き方から、直される。"
+      },
+      {
+       "id": "work.subjects.science",
+       "label": "科学・技術",
+       "hint": "古い機械で習い、現場で驚く。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "work.subjects.power",
+       "label": "力の扱い方",
+       "hint": "安全講習の、怖い話。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "work.literacy",
+   "label": "読み書き",
+   "fields": [
+    {
+     "id": "work.literacy",
+     "label": "読み書きのできる人",
+     "type": "single",
+     "density": 1,
+     "question": "文字が、誰のものか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.literacy.few",
+       "label": "ごく一部",
+       "hint": "手紙を読んでもらうために、秘密を渡すことになる。"
+      },
+      {
+       "id": "work.literacy.town",
+       "label": "都市や商人には多い",
+       "hint": "看板に、文字と絵の両方がある。"
+      },
+      {
+       "id": "work.literacy.half",
+       "label": "半分くらい",
+       "hint": "読めないと言い出せない人がいる。"
+      },
+      {
+       "id": "work.literacy.most",
+       "label": "ほとんどの人",
+       "hint": "読めることを前提に、書類が作られる。"
+      }
+     ]
+    },
+    {
+     "id": "work.literacy_step",
+     "label": "読み書きの段階",
+     "type": "multi",
+     "density": 3,
+     "question": "「できる・できない」の間を分ける。社会にいる層を選ぶ。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.literacy_step.mark",
+       "label": "印や署名だけ",
+       "hint": "名前の形を、絵として覚えている。"
+      },
+      {
+       "id": "work.literacy_step.read",
+       "label": "読めるが書けない",
+       "hint": "返事は、誰かに頼む。"
+      },
+      {
+       "id": "work.literacy_step.daily",
+       "label": "日常の文書",
+       "hint": "定型文の外に出ると、手が止まる。"
+      },
+      {
+       "id": "work.literacy_step.official",
+       "label": "役所や契約の文書",
+       "hint": "言い回しを知っていることが、力になる。"
+      },
+      {
+       "id": "work.literacy_step.scholar",
+       "label": "古い文字や専門の文字",
+       "hint": "読める者が、国に数人。"
+      }
+     ]
+    },
+    {
+     "id": "work.proxy",
+     "label": "代わりに読み書きする人",
+     "type": "text",
+     "density": 3,
+     "question": "代書屋、書記、聖職者、宿の主人など。料金と、口の堅さ。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "work.occupation",
+   "label": "職業",
+   "fields": [
+    {
+     "id": "work.jobs",
+     "label": "身近な職業",
+     "type": "multi",
+     "density": 1,
+     "question": "物語に出てきそうな仕事。何人いて、どう見られているかも考えたい。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.jobs.farmer",
+       "label": "農民・漁師",
+       "hint": "空を見る癖がある。"
+      },
+      {
+       "id": "work.jobs.artisan",
+       "label": "職人",
+       "hint": "弟子の失敗を、作品の裏に隠している。"
+      },
+      {
+       "id": "work.jobs.merchant",
+       "label": "商人",
+       "hint": "計算が早く、約束の言い方が慎重。"
+      },
+      {
+       "id": "work.jobs.official",
+       "label": "役人・書記",
+       "hint": "決まりの理由を、本人も知らない。"
+      },
+      {
+       "id": "work.jobs.soldier",
+       "label": "兵士・騎士",
+       "hint": "戦いより、待つ時間のほうが長い。"
+      },
+      {
+       "id": "work.jobs.healer",
+       "label": "医者・薬師・産婆",
+       "hint": "夜中に戸を叩かれる。"
+      },
+      {
+       "id": "work.jobs.clergy",
+       "label": "聖職者",
+       "hint": "悩みを聞く側に、悩みを話す相手がいない。"
+      },
+      {
+       "id": "work.jobs.teacher",
+       "label": "教師・学者",
+       "hint": "教え子の数だけ、名前を覚えている。"
+      },
+      {
+       "id": "work.jobs.entertainer",
+       "label": "芸人・役者・楽師",
+       "hint": "人気と身分が、比例しない。"
+      },
+      {
+       "id": "work.jobs.servant",
+       "label": "使用人",
+       "hint": "家の秘密を、いちばん知っている。"
+      },
+      {
+       "id": "work.jobs.driver",
+       "label": "運転手・船乗り・御者",
+       "hint": "行き先で、客の事情を察する。"
+      },
+      {
+       "id": "work.jobs.office",
+       "label": "会社員・事務員",
+       "hint": "会議の後の廊下で、本当の話が決まる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "work.jobs.hunter",
+       "label": "冒険者・狩人・探索者",
+       "hint": "引退の時期を、誰も教えてくれない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "work.jobs.mage",
+       "label": "術者・能力者",
+       "hint": "できると思われていることの半分は、できない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "work.jobs.engineer",
+       "label": "技師・整備士",
+       "hint": "動いているうちは、誰にも感謝されない。"
+      },
+      {
+       "id": "work.jobs.cleaner",
+       "label": "清掃・葬儀・処理",
+       "hint": "必要なのに、話題にされない仕事。"
+      }
+     ]
+    },
+    {
+     "id": "work.job_choice",
+     "label": "仕事の決まり方",
+     "type": "single",
+     "density": 1,
+     "question": "人は、どうやって職に就くか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.job_choice.family",
+       "label": "家業を継ぐ",
+       "hint": "向いていないことに、本人が気づいている。"
+      },
+      {
+       "id": "work.job_choice.free",
+       "label": "自分で選ぶ",
+       "hint": "選べなかった場合の、言い訳がない。"
+      },
+      {
+       "id": "work.job_choice.exam",
+       "label": "試験や資格",
+       "hint": "合格した年が、一生の話題になる。"
+      },
+      {
+       "id": "work.job_choice.assign",
+       "label": "割り当てられる",
+       "hint": "適性の説明が、短すぎる。"
+      },
+      {
+       "id": "work.job_choice.connection",
+       "label": "縁故や紹介",
+       "hint": "辞めると、紹介者の顔をつぶす。"
+      },
+      {
+       "id": "work.job_choice.guild",
+       "label": "組合の許しを得る",
+       "hint": "親方の人数が、決まっている。"
+      }
+     ]
+    },
+    {
+     "id": "work.job_status",
+     "label": "仕事の序列",
+     "type": "table",
+     "density": 3,
+     "question": "尊敬と収入は、ずれることが多い。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "職業",
+      "社会での見られ方",
+      "実際の収入",
+      "本人たちの誇り"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "work.labor",
+   "label": "働き方",
+   "fields": [
+    {
+     "id": "work.day",
+     "label": "一日の働き方",
+     "type": "text",
+     "density": 2,
+     "question": "始業と終業、昼休み、夜の仕事。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "work.contract",
+     "label": "雇われ方",
+     "type": "multi",
+     "density": 2,
+     "question": "働く側と、雇う側の約束。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.contract.day",
+       "label": "日ごと",
+       "hint": "明日の仕事は、明日の朝に決まる。"
+      },
+      {
+       "id": "work.contract.season",
+       "label": "季節ごと",
+       "hint": "仕事の終わりに、皆で飲む。"
+      },
+      {
+       "id": "work.contract.year",
+       "label": "年季・年契約",
+       "hint": "残りの日数を、壁に刻む。"
+      },
+      {
+       "id": "work.contract.life",
+       "label": "長期・終身",
+       "hint": "会社の歌を、歌える。"
+      },
+      {
+       "id": "work.contract.live",
+       "label": "住み込み",
+       "hint": "休みの日も、主人の足音がする。"
+      },
+      {
+       "id": "work.contract.self",
+       "label": "独立・請負",
+       "hint": "休むと、収入が止まる。"
+      }
+     ]
+    },
+    {
+     "id": "work.protect",
+     "label": "働く人を守るしくみ",
+     "type": "multi",
+     "density": 2,
+     "question": "けがや、不当な扱いへの備え。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.protect.union",
+       "label": "労働組合",
+       "hint": "集まる場所を、よく変える。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "work.protect.guild",
+       "label": "同業組合の互助",
+       "hint": "会費の分だけ、葬式が立派になる。"
+      },
+      {
+       "id": "work.protect.law",
+       "label": "法による保護",
+       "hint": "知らない人には、教えてくれない。"
+      },
+      {
+       "id": "work.protect.patron",
+       "label": "雇い主の温情",
+       "hint": "機嫌に、左右される。"
+      },
+      {
+       "id": "work.protect.none",
+       "label": "特にない",
+       "hint": "倒れた者の席が、翌日には埋まる。"
+      }
+     ]
+    },
+    {
+     "id": "work.holiday",
+     "label": "休みの取り方",
+     "type": "single",
+     "density": 2,
+     "question": "休日の周期。週の長さは「暦・時間・単位」で。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "work.holiday.weekly",
+       "label": "数日ごとに休む",
+       "hint": "休日の前の夜が、いちばん楽しい。"
+      },
+      {
+       "id": "work.holiday.festival",
+       "label": "祭りの日だけ",
+       "hint": "祭りの多さが、休みの多さ。"
+      },
+      {
+       "id": "work.holiday.season",
+       "label": "農閑期にまとめて",
+       "hint": "冬の間に、恋と手仕事が進む。"
+      },
+      {
+       "id": "work.holiday.shift",
+       "label": "交代で",
+       "hint": "家族の休みが、そろわない。"
+      },
+      {
+       "id": "work.holiday.rare",
+       "label": "ほとんどない",
+       "hint": "休む理由に、病気以外を挙げにくい。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

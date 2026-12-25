@@ -1,0 +1,963 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "transport",
+ "no": "10",
+ "label": "交通・物流",
+ "subcategories": [
+  {
+   "id": "transport.move",
+   "label": "移動の全体像",
+   "fields": [
+    {
+     "id": "transport.main",
+     "label": "よく使われる移動手段",
+     "type": "multi",
+     "density": 1,
+     "question": "普通の人が、普段使うもの。個別の設定は下の「移動手段ごと」で。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "transport.main.walk",
+       "label": "徒歩",
+       "hint": "一日で行ける範囲が、その人の世界になる。"
+      },
+      {
+       "id": "transport.main.ride",
+       "label": "馬や獣に乗る",
+       "hint": "乗れることが、身分や職業のしるしになる。"
+      },
+      {
+       "id": "transport.main.cart",
+       "label": "馬車・荷車",
+       "hint": "車輪の幅が、道の幅を決めている。"
+      },
+      {
+       "id": "transport.main.sail",
+       "label": "帆船",
+       "hint": "出発は、予定ではなく風しだい。"
+      },
+      {
+       "id": "transport.main.steamship",
+       "label": "蒸気船・動力船",
+       "hint": "海の向こうが、日付で約束できる場所になる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "transport.main.canal",
+       "label": "運河の船",
+       "hint": "遅いが、重い物を安く運べる。"
+      },
+      {
+       "id": "transport.main.rail",
+       "label": "鉄道",
+       "hint": "時刻表が、村の時計を合わせる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "transport.main.bicycle",
+       "label": "自転車",
+       "hint": "許しを得ずに、一人で遠くへ行ける。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "transport.main.car",
+       "label": "自動車・バス",
+       "hint": "道を歩く人のほうが、よける側になる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "transport.main.plane",
+       "label": "航空機",
+       "hint": "地上の景色を知らないまま、外国に着く。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "transport.main.airship",
+       "label": "飛行船・飛空艇",
+       "hint": "揺れと、天候待ちと、展望室。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "transport.main.beast",
+       "label": "空や海の獣",
+       "hint": "便名ではなく、獣の名で呼ばれる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "transport.main.space",
+       "label": "宇宙船",
+       "hint": "航行中に、出発地の時代が進む。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "transport.main.gate",
+       "label": "転移門",
+       "hint": "距離ではなく、門からの近さが地価を決める。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "transport.travel_feel",
+     "label": "旅の実感",
+     "type": "single",
+     "density": 2,
+     "question": "人々にとって、遠出はどんなものか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.travel_feel.danger",
+       "label": "命がけ",
+       "hint": "出かける前に、遺言を書く。"
+      },
+      {
+       "id": "transport.travel_feel.hard",
+       "label": "つらいが必要",
+       "hint": "同行者選びが、いちばん大事。"
+      },
+      {
+       "id": "transport.travel_feel.event",
+       "label": "一大行事",
+       "hint": "村中が見送りに出る。"
+      },
+      {
+       "id": "transport.travel_feel.routine",
+       "label": "日々の移動",
+       "hint": "車窓の景色を、誰も見ていない。"
+      },
+      {
+       "id": "transport.travel_feel.leisure",
+       "label": "楽しみ",
+       "hint": "案内書と、がっかりする名所がある。"
+      }
+     ]
+    },
+    {
+     "id": "transport.who_travels",
+     "label": "旅をする人々",
+     "type": "multi",
+     "density": 3,
+     "question": "街道や駅で、すれ違う顔ぶれ。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.who_travels.merchant",
+       "label": "商人",
+       "hint": "荷より、相場の情報を守っている。"
+      },
+      {
+       "id": "transport.who_travels.pilgrim",
+       "label": "巡礼者",
+       "hint": "目的地より、道中の仲間が記憶に残る。"
+      },
+      {
+       "id": "transport.who_travels.worker",
+       "label": "出稼ぎ・職人",
+       "hint": "道具一式を背負っている。"
+      },
+      {
+       "id": "transport.who_travels.soldier",
+       "label": "兵士・使者",
+       "hint": "道を空けさせる権利がある。"
+      },
+      {
+       "id": "transport.who_travels.refugee",
+       "label": "逃れてきた人",
+       "hint": "どこへ行くかより、どこから来たかを聞かれる。"
+      },
+      {
+       "id": "transport.who_travels.tourist",
+       "label": "観光客",
+       "hint": "住民が使わない言葉で、街を呼ぶ。"
+      },
+      {
+       "id": "transport.who_travels.entertainer",
+       "label": "芸人・楽師",
+       "hint": "冬をどこで越すかが、毎年の悩み。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transport.vehicle",
+   "label": "移動手段（手段ごと）",
+   "fields": [
+    {
+     "id": "transport.tr_name",
+     "label": "名称",
+     "type": "text",
+     "density": 1,
+     "question": "路線名、船の型、獣の種類など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "transport",
+     "naming": "term"
+    },
+    {
+     "id": "transport.tr_kind",
+     "label": "種類",
+     "type": "single",
+     "density": 1,
+     "question": "どこを通るか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "transport",
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.tr_kind.road",
+       "label": "陸の道",
+       "hint": "道の良し悪しが、すべてに影響する。"
+      },
+      {
+       "id": "transport.tr_kind.rail",
+       "label": "軌道",
+       "hint": "止まる場所に、町ができる。"
+      },
+      {
+       "id": "transport.tr_kind.river",
+       "label": "川・運河",
+       "hint": "上りと下りで、日数も値段も違う。"
+      },
+      {
+       "id": "transport.tr_kind.sea",
+       "label": "海",
+       "hint": "港に着くまで、誰も下りられない。"
+      },
+      {
+       "id": "transport.tr_kind.air",
+       "label": "空",
+       "hint": "荷物の重さに、厳しい。"
+      },
+      {
+       "id": "transport.tr_kind.space",
+       "label": "宇宙",
+       "hint": "水と空気が、運賃に含まれる。",
+       "modes": [
+        "sf"
+       ]
+      },
+      {
+       "id": "transport.tr_kind.gate",
+       "label": "門や術",
+       "hint": "移動というより、扉を開ける感覚。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "transport.tr_power",
+     "label": "動力源",
+     "type": "text",
+     "density": 1,
+     "question": "人力・馬・蒸気・電気・魔力など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "transport"
+    },
+    {
+     "id": "transport.tr_speed",
+     "label": "速度",
+     "type": "unitnumber",
+     "density": 1,
+     "question": "「首都まで三日」のように書いてもよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "units": [
+      "km/時",
+      "km/日",
+      "日で到着",
+      "自由記入"
+     ],
+     "entity": "transport"
+    },
+    {
+     "id": "transport.tr_fare",
+     "label": "運賃",
+     "type": "table",
+     "density": 1,
+     "question": "等級で、窓も床も食事も違う。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "区間・等級",
+      "金額",
+      "通貨",
+      "割引・無料の条件"
+     ],
+     "entity": "transport"
+    },
+    {
+     "id": "transport.tr_freq",
+     "label": "運行の頻度",
+     "type": "single",
+     "density": 2,
+     "question": "どのくらい待つか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "transport",
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.tr_freq.always",
+       "label": "いつでも",
+       "hint": "乗り遅れても、次がある。"
+      },
+      {
+       "id": "transport.tr_freq.daily",
+       "label": "日に数本",
+       "hint": "朝の便に合わせて、町が起きる。"
+      },
+      {
+       "id": "transport.tr_freq.weekly",
+       "label": "週や月に数回",
+       "hint": "便の来る日が、祭りのようになる。"
+      },
+      {
+       "id": "transport.tr_freq.season",
+       "label": "季節だけ",
+       "hint": "最終便を逃すと、春まで帰れない。"
+      },
+      {
+       "id": "transport.tr_freq.ondemand",
+       "label": "頼めば出る",
+       "hint": "人数がそろうまで、待たされる。"
+      },
+      {
+       "id": "transport.tr_freq.irregular",
+       "label": "不定",
+       "hint": "来るか来ないかを、賭けにする人がいる。"
+      }
+     ]
+    },
+    {
+     "id": "transport.tr_access",
+     "label": "利用できる人と地域",
+     "type": "multi",
+     "density": 2,
+     "question": "乗れない人がいるなら、その理由も。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "transport",
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.tr_access.all",
+       "label": "誰でも",
+       "hint": "同じ箱に、違う身分が乗り合わせる。"
+      },
+      {
+       "id": "transport.tr_access.rich",
+       "label": "払える人だけ",
+       "hint": "見送る側の気持ちが、場面になる。"
+      },
+      {
+       "id": "transport.tr_access.status",
+       "label": "身分や許可のある人",
+       "hint": "証明書を、忘れた者の一日。"
+      },
+      {
+       "id": "transport.tr_access.ability",
+       "label": "能力や適性のある人",
+       "hint": "酔う体質が、職業を狭める。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "transport.tr_access.goods",
+       "label": "貨物だけ",
+       "hint": "紛れ込む者がいる。"
+      }
+     ]
+    },
+    {
+     "id": "transport.tr_capacity",
+     "label": "運べる量",
+     "type": "text",
+     "density": 2,
+     "question": "人数、荷物の重さ。持ち込み禁止の物も。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "transport"
+    },
+    {
+     "id": "transport.tr_supply",
+     "label": "燃料・補給・整備",
+     "type": "text",
+     "density": 2,
+     "question": "水、餌、石炭、充電、修理。補給地が町になる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "transport"
+    },
+    {
+     "id": "transport.tr_weather",
+     "label": "季節・天候の影響",
+     "type": "text",
+     "density": 2,
+     "question": "止まる条件と、止まったときの過ごし方。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "transport"
+    },
+    {
+     "id": "transport.tr_risk",
+     "label": "起こりやすい困りごと",
+     "type": "multi",
+     "density": 3,
+     "question": "旅の場面をつくる種。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "entity": "transport",
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.tr_risk.delay",
+       "label": "遅れ",
+       "hint": "待合室で、普段は話さない人どうしが話す。"
+      },
+      {
+       "id": "transport.tr_risk.breakdown",
+       "label": "故障",
+       "hint": "直せる客が、たまたま乗っている。"
+      },
+      {
+       "id": "transport.tr_risk.robbery",
+       "label": "強盗・海賊",
+       "hint": "積荷を知っているのは、誰か。"
+      },
+      {
+       "id": "transport.tr_risk.sickness",
+       "label": "病気や乗り物酔い",
+       "hint": "隣の客の人柄が出る。"
+      },
+      {
+       "id": "transport.tr_risk.accident",
+       "label": "事故",
+       "hint": "名簿にない乗客が、一人いる。"
+      },
+      {
+       "id": "transport.tr_risk.inspection",
+       "label": "検問",
+       "hint": "探されているのは、自分ではないはずなのに。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transport.route",
+   "label": "道と拠点",
+   "fields": [
+    {
+     "id": "transport.roads",
+     "label": "道の状態",
+     "type": "single",
+     "density": 2,
+     "question": "日常の移動を、どこまで支えているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.roads.paved",
+       "label": "整備された道",
+       "hint": "直す費用を、誰が出しているか。"
+      },
+      {
+       "id": "transport.roads.track",
+       "label": "踏み固めた道",
+       "hint": "雨の後は、地元の者しか通れない。"
+      },
+      {
+       "id": "transport.roads.rail",
+       "label": "鉄路が中心",
+       "hint": "駅のない村が、取り残される。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "transport.roads.water",
+       "label": "水の道が中心",
+       "hint": "橋は低く、舟の時間に合わせて開く。"
+      },
+      {
+       "id": "transport.roads.none",
+       "label": "道らしい道がない",
+       "hint": "目印の木や石が、案内になる。"
+      }
+     ]
+    },
+    {
+     "id": "transport.hub",
+     "label": "旅の拠点",
+     "type": "multi",
+     "density": 2,
+     "question": "途中で立ち寄る場所。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.hub.inn",
+       "label": "宿場・宿駅",
+       "hint": "馬と、手紙と、噂が乗り換える。"
+      },
+      {
+       "id": "transport.hub.port",
+       "label": "港",
+       "hint": "出る船の数より、入る船の少なさを気にしている。"
+      },
+      {
+       "id": "transport.hub.station",
+       "label": "駅",
+       "hint": "別れの言葉が、発車の音に消される。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "transport.hub.airport",
+       "label": "空港・発着場",
+       "hint": "どこの国でもない、時間の流れない場所。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ],
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "transport.hub.caravan",
+       "label": "隊商の休み場",
+       "hint": "水場の使い方に、掟がある。"
+      },
+      {
+       "id": "transport.hub.checkpoint",
+       "label": "関所・検問所",
+       "hint": "通れなかった者たちの、仮の町ができている。"
+      }
+     ]
+    },
+    {
+     "id": "transport.freight",
+     "label": "物の運ばれ方",
+     "type": "multi",
+     "density": 2,
+     "question": "荷物は、どうやって届くか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.freight.back",
+       "label": "人が背負う",
+       "hint": "道の細さが、荷の大きさを決める。"
+      },
+      {
+       "id": "transport.freight.caravan",
+       "label": "隊を組む",
+       "hint": "盗賊より、仲間割れのほうが多い。"
+      },
+      {
+       "id": "transport.freight.ship",
+       "label": "船でまとめて",
+       "hint": "一隻の遅れが、市場の値段を動かす。"
+      },
+      {
+       "id": "transport.freight.railfreight",
+       "label": "鉄道や大型車",
+       "hint": "倉庫の町が、眠らなくなる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "transport.freight.escort",
+       "label": "護衛を付ける",
+       "hint": "護衛のほうが、荷の中身を知りたがる。"
+      },
+      {
+       "id": "transport.freight.parcel",
+       "label": "小口で家まで",
+       "hint": "配る人は、町のすべての玄関を知っている。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "transport.route_danger",
+     "label": "道中の危険",
+     "type": "multi",
+     "density": 3,
+     "question": "旅の費用に、上乗せされているもの。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.route_danger.bandit",
+       "label": "盗賊",
+       "hint": "顔見知りの村の若者だったりする。"
+      },
+      {
+       "id": "transport.route_danger.monster",
+       "label": "魔物や獣",
+       "hint": "出やすい時刻が、宿に貼ってある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "transport.route_danger.nature",
+       "label": "崖や雪や嵐",
+       "hint": "案内人の忠告を、聞かない客がいる。"
+      },
+      {
+       "id": "transport.route_danger.politics",
+       "label": "戦や封鎖",
+       "hint": "昨日まで通れた橋に、兵が立っている。"
+      },
+      {
+       "id": "transport.route_danger.lost",
+       "label": "道に迷う",
+       "hint": "見覚えのある木を、また通り過ぎる。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transport.comm",
+   "label": "通信手段（手段ごと）",
+   "fields": [
+    {
+     "id": "transport.co_name",
+     "label": "名称",
+     "type": "text",
+     "density": 1,
+     "question": "制度名、機器名、術の名など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "comm",
+     "naming": "term"
+    },
+    {
+     "id": "transport.co_kind",
+     "label": "種類",
+     "type": "single",
+     "density": 1,
+     "question": "離れた相手に、どう伝えるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "comm",
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.co_kind.messenger",
+       "label": "伝令・使者",
+       "hint": "届ける者の口から、余計なことも伝わる。"
+      },
+      {
+       "id": "transport.co_kind.signal",
+       "label": "狼煙・旗・鐘",
+       "hint": "決めておいた意味しか、伝えられない。"
+      },
+      {
+       "id": "transport.co_kind.bird",
+       "label": "鳥や使い魔",
+       "hint": "届いたかどうかは、戻ってくるまで分からない。"
+      },
+      {
+       "id": "transport.co_kind.post",
+       "label": "郵便",
+       "hint": "封を開けられた跡を、確かめる習慣。"
+      },
+      {
+       "id": "transport.co_kind.print",
+       "label": "新聞・掲示",
+       "hint": "全員が同じ話題をもつようになる。",
+       "levels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "transport.co_kind.telegraph",
+       "label": "電信",
+       "hint": "短いほど安いので、言葉が削られる。",
+       "levels": [
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "id": "transport.co_kind.phone",
+       "label": "電話",
+       "hint": "交換手が、町の秘密を全部知っている。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "transport.co_kind.radio",
+       "label": "無線・放送",
+       "hint": "声だけの人に、恋をする者がいる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "transport.co_kind.network",
+       "label": "情報網",
+       "hint": "返事がないことが、意味をもちはじめる。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "transport.co_kind.magic",
+       "label": "術による通信",
+       "hint": "盗み聞きの方法も、同時に発達した。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "transport.co_speed",
+     "label": "届く速さ",
+     "type": "single",
+     "density": 1,
+     "question": "都から地方まで、知らせが届く時間。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "comm",
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.co_speed.instant",
+       "label": "ほぼ即時",
+       "hint": "言い直す間がない。"
+      },
+      {
+       "id": "transport.co_speed.hours",
+       "label": "数時間",
+       "hint": "朝の事件が、夕食の話題になる。"
+      },
+      {
+       "id": "transport.co_speed.days",
+       "label": "数日",
+       "hint": "知らせが着いたとき、もう状況は変わっている。"
+      },
+      {
+       "id": "transport.co_speed.weeks",
+       "label": "数週間以上",
+       "hint": "無事を知らせる手紙が、本人より遅い。"
+      }
+     ]
+    },
+    {
+     "id": "transport.co_cost",
+     "label": "費用",
+     "type": "text",
+     "density": 1,
+     "question": "一通、一語、一分あたりなど。誰が払うか（差出人か受取人か）も。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "comm"
+    },
+    {
+     "id": "transport.co_range",
+     "label": "届く範囲",
+     "type": "text",
+     "density": 2,
+     "question": "都市の間だけ、国内だけ、結界の内側だけ、など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "comm"
+    },
+    {
+     "id": "transport.co_spread",
+     "label": "使える人",
+     "type": "single",
+     "density": 1,
+     "question": "仕組みがあることと、使えることを分けて考える。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "comm",
+     "axis": "era",
+     "options": [
+      {
+       "id": "transport.co_spread.all",
+       "label": "ほとんどの人",
+       "hint": "使わない人が、変わり者と言われる。"
+      },
+      {
+       "id": "transport.co_spread.shared",
+       "label": "共用なら使える",
+       "hint": "郵便局や集会所の、順番待ちの列。"
+      },
+      {
+       "id": "transport.co_spread.office",
+       "label": "役所や大きな商店だけ",
+       "hint": "頼むときに、用件を知られてしまう。"
+      },
+      {
+       "id": "transport.co_spread.elite",
+       "label": "限られた身分だけ",
+       "hint": "速さそのものが、権力になる。"
+      },
+      {
+       "id": "transport.co_spread.skill",
+       "label": "技能のある人だけ",
+       "hint": "読める人、打てる人、術者が間に立つ。"
+      }
+     ]
+    },
+    {
+     "id": "transport.co_secrecy",
+     "label": "秘密の守られ方",
+     "type": "text",
+     "density": 3,
+     "question": "検閲、盗聴、暗号、封蝋など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "comm"
+    }
+   ]
+  }
+ ]
+}

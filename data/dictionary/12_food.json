@@ -1,0 +1,753 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "food",
+ "no": "12",
+ "label": "食文化",
+ "subcategories": [
+  {
+   "id": "food.staple",
+   "label": "毎日の食事",
+   "fields": [
+    {
+     "id": "food.staple",
+     "label": "主食",
+     "type": "multi",
+     "density": 1,
+     "question": "毎日食べても、飽きないもの。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.staple.grain",
+       "label": "麦・米などの穀物",
+       "hint": "炊く・焼く・煮るの違いが、文化の違いになる。"
+      },
+      {
+       "id": "food.staple.root",
+       "label": "芋・根菜",
+       "hint": "地中にあるので、戦や嵐のあとも残っている。"
+      },
+      {
+       "id": "food.staple.fish",
+       "label": "魚介",
+       "hint": "朝の浜の値段で、夕食が決まる。"
+      },
+      {
+       "id": "food.staple.meat",
+       "label": "肉と乳",
+       "hint": "群れの健康が、一家の財産になる。"
+      },
+      {
+       "id": "food.staple.bean",
+       "label": "豆・木の実",
+       "hint": "貧しさの味であり、故郷の味でもある。"
+      },
+      {
+       "id": "food.staple.insect",
+       "label": "虫・小さな生き物",
+       "hint": "子どもの小遣い稼ぎにもなる。"
+      },
+      {
+       "id": "food.staple.synth",
+       "label": "合成・加工食品",
+       "hint": "味の名前だけが、昔の食べ物を伝えている。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "food.staple.fungus",
+       "label": "きのこ・藻",
+       "hint": "日の当たらない土地の、頼みの綱。"
+      },
+      {
+       "id": "food.staple.arcane",
+       "label": "超常の食材",
+       "hint": "食べた者に、少しだけ影響が残る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "food.dishes",
+     "label": "名物料理",
+     "type": "table",
+     "density": 1,
+     "question": "祝いの料理と、貧しい日の料理を一つずつ決めると、場面に使いやすい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "料理名",
+      "材料",
+      "誰がいつ食べる",
+      "思い出や由来"
+     ]
+    },
+    {
+     "id": "food.taste",
+     "label": "味つけの傾向",
+     "type": "multi",
+     "density": 2,
+     "question": "台所の棚にあるもの。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.taste.salt",
+       "label": "塩",
+       "hint": "多いほどもてなし、という土地がある。"
+      },
+      {
+       "id": "food.taste.ferment",
+       "label": "発酵調味料",
+       "hint": "家ごとに味が違い、嫁いだ先で戸惑う。"
+      },
+      {
+       "id": "food.taste.spice",
+       "label": "香辛料",
+       "hint": "遠くから来た香りが、富を示す。"
+      },
+      {
+       "id": "food.taste.sweet",
+       "label": "甘み",
+       "hint": "祝いの日だけの味か、毎日の味か。"
+      },
+      {
+       "id": "food.taste.sour",
+       "label": "酢・果汁",
+       "hint": "暑い土地の、傷みよけの知恵。"
+      },
+      {
+       "id": "food.taste.fat",
+       "label": "油・バター",
+       "hint": "冬を越すための、重い料理。"
+      },
+      {
+       "id": "food.taste.plain",
+       "label": "薄味",
+       "hint": "素材の話を、長々とする人がいる。"
+      }
+     ]
+    },
+    {
+     "id": "food.meals",
+     "label": "一日の食事",
+     "type": "text",
+     "density": 2,
+     "question": "回数、時刻、いちばん豪華なのはいつか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "food.table",
+     "label": "食卓の作法",
+     "type": "multi",
+     "density": 2,
+     "question": "知らないと、恥をかくこと。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.table.order",
+       "label": "食べる順番や席",
+       "hint": "最初の一口を、誰が取るか。"
+      },
+      {
+       "id": "food.table.hand",
+       "label": "手で食べる",
+       "hint": "右手と左手の役目が違う。"
+      },
+      {
+       "id": "food.table.chopstick",
+       "label": "箸や匙",
+       "hint": "使い方の癖で、育ちを当てられる。"
+      },
+      {
+       "id": "food.table.share",
+       "label": "大皿を分け合う",
+       "hint": "最後の一つを、誰も取らない。"
+      },
+      {
+       "id": "food.table.silent",
+       "label": "黙って食べる",
+       "hint": "音の大きさが、感想の代わり。"
+      },
+      {
+       "id": "food.table.pray",
+       "label": "祈りや挨拶",
+       "hint": "覚えていない客に、皆が待ってあげる。"
+      },
+      {
+       "id": "food.table.separate",
+       "label": "男女や身分で別々",
+       "hint": "台所でだけ、本当の話ができる。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "food.production",
+   "label": "食べ物の手に入れ方",
+   "fields": [
+    {
+     "id": "food.source",
+     "label": "入手のしかた",
+     "type": "multi",
+     "density": 2,
+     "question": "食べ物が、口に入るまで。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.source.farm",
+       "label": "畑や家畜を育てる",
+       "hint": "収穫の少し前が、いちばん空腹になる。"
+      },
+      {
+       "id": "food.source.gather",
+       "label": "狩りや採集",
+       "hint": "場所を教えるのは、信頼の証。"
+      },
+      {
+       "id": "food.source.market",
+       "label": "買う",
+       "hint": "傷みかけが安くなる時刻を、知っている。"
+      },
+      {
+       "id": "food.source.ration",
+       "label": "配給",
+       "hint": "献立が、どの家も同じになる。"
+      },
+      {
+       "id": "food.source.garden",
+       "label": "家庭菜園・屋上の畑",
+       "hint": "採れすぎた野菜が、近所を回る。"
+      },
+      {
+       "id": "food.source.factory",
+       "label": "工場で作る",
+       "hint": "作っている人も、中身を知らない。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "food.source.share",
+       "label": "分けてもらう",
+       "hint": "礼の言い方に、気を使う。"
+      }
+     ]
+    },
+    {
+     "id": "food.season_food",
+     "label": "季節の食べ物",
+     "type": "table",
+     "density": 3,
+     "question": "初物、保存食を開ける日、飢えやすい時期など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "時期",
+      "食べ物",
+      "行事や気分"
+     ]
+    },
+    {
+     "id": "food.shortage",
+     "label": "食料不足への備え",
+     "type": "multi",
+     "density": 2,
+     "question": "足りなくなる年に、どうするか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.shortage.store",
+       "label": "蓄えの倉",
+       "hint": "開ける判断が遅れた年の話が、残っている。"
+      },
+      {
+       "id": "food.shortage.trade",
+       "label": "よそから買う",
+       "hint": "足元を見られる。"
+      },
+      {
+       "id": "food.shortage.wild",
+       "label": "普段は食べない草や実",
+       "hint": "毒の抜き方を、祖母だけが知っている。"
+      },
+      {
+       "id": "food.shortage.leave",
+       "label": "移住・口減らし",
+       "hint": "語られないことが、家にはある。"
+      },
+      {
+       "id": "food.shortage.aid",
+       "label": "救援",
+       "hint": "受け取る列に並ぶことを、ためらう人。"
+      },
+      {
+       "id": "food.shortage.ration",
+       "label": "食べる量を決める",
+       "hint": "計る人が、いちばん疑われる。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "food.preserve",
+   "label": "保存と台所",
+   "fields": [
+    {
+     "id": "food.preserve",
+     "label": "保存のしかた",
+     "type": "multi",
+     "density": 1,
+     "question": "冬や旅の食卓を決める。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "food.preserve.dry",
+       "label": "干す",
+       "hint": "軒先の景色が、季節を告げる。"
+      },
+      {
+       "id": "food.preserve.salt",
+       "label": "塩漬け",
+       "hint": "塩の道が、そのまま肉と魚の道になる。"
+      },
+      {
+       "id": "food.preserve.smoke",
+       "label": "燻す",
+       "hint": "煙の木の種類に、こだわりがある。"
+      },
+      {
+       "id": "food.preserve.ferment",
+       "label": "発酵させる",
+       "hint": "成功と失敗の境目は、匂いで分かる。"
+      },
+      {
+       "id": "food.preserve.sugar",
+       "label": "砂糖や蜜で漬ける",
+       "hint": "薬としても棚に並ぶ。"
+      },
+      {
+       "id": "food.preserve.cellar",
+       "label": "地下や雪の中に置く",
+       "hint": "春に掘り出すときの、小さな賭け。"
+      },
+      {
+       "id": "food.preserve.can",
+       "label": "瓶詰・缶詰",
+       "hint": "遠征と長い航海が、変わった。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "food.preserve.cold",
+       "label": "冷蔵・冷凍",
+       "hint": "季節の感覚が、薄くなる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "food.preserve.magic",
+       "label": "時を止める・清める",
+       "hint": "百年前の料理が、出てくることがある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "food.preserve_access",
+     "label": "保存できる人",
+     "type": "single",
+     "density": 3,
+     "question": "技術があることと、家庭で使えることは別。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "food.preserve_access.home",
+       "label": "どの家庭でも",
+       "hint": "作り方の自慢が始まる。"
+      },
+      {
+       "id": "food.preserve_access.shared",
+       "label": "村や街の共同設備",
+       "hint": "使う順番を、帳面で決める。"
+      },
+      {
+       "id": "food.preserve_access.shop",
+       "label": "店や専門業者",
+       "hint": "氷屋、燻製屋などの職業がある。"
+      },
+      {
+       "id": "food.preserve_access.rich",
+       "label": "裕福な家だけ",
+       "hint": "夏に冷たい物を出すことが、もてなし。"
+      },
+      {
+       "id": "food.preserve_access.army",
+       "label": "軍や船だけ",
+       "hint": "払い下げ品が、庶民の憧れになる。"
+      }
+     ]
+    },
+    {
+     "id": "food.kitchen",
+     "label": "煮炊きの場所",
+     "type": "single",
+     "density": 2,
+     "question": "火を、誰がどこで使うか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "food.kitchen.hearth",
+       "label": "家の炉やかまど",
+       "hint": "火種を絶やさない係がいる。"
+      },
+      {
+       "id": "food.kitchen.common",
+       "label": "共同の炊事場",
+       "hint": "鍋の中身を、互いに知っている。"
+      },
+      {
+       "id": "food.kitchen.stove",
+       "label": "こんろ・調理機器",
+       "hint": "一人でも、すぐに食べられる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "food.kitchen.none",
+       "label": "家に台所がない",
+       "hint": "朝も夜も、外で食べる。"
+      },
+      {
+       "id": "food.kitchen.servant",
+       "label": "料理人に任せる",
+       "hint": "主人は、台所に入ったことがない。"
+      },
+      {
+       "id": "food.kitchen.magic",
+       "label": "術や器具で",
+       "hint": "焦がす失敗が、別の失敗に変わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "food.drink",
+   "label": "飲み物と嗜好品",
+   "fields": [
+    {
+     "id": "food.water_safe",
+     "label": "普段の飲み物",
+     "type": "multi",
+     "density": 1,
+     "question": "水が、そのまま飲めるかどうか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.water_safe.water",
+       "label": "水",
+       "hint": "「うちの水は旨い」と、どの村も言う。"
+      },
+      {
+       "id": "food.water_safe.tea",
+       "label": "茶や薬草の湯",
+       "hint": "出される温度と量に、意味がある。"
+      },
+      {
+       "id": "food.water_safe.beer",
+       "label": "弱い酒",
+       "hint": "子どもも飲む、食事の一部。"
+      },
+      {
+       "id": "food.water_safe.milk",
+       "label": "乳や発酵乳",
+       "hint": "苦手な旅人が、断りにくい。"
+      },
+      {
+       "id": "food.water_safe.juice",
+       "label": "果汁・樹液",
+       "hint": "季節の短い楽しみ。"
+      },
+      {
+       "id": "food.water_safe.soda",
+       "label": "瓶入りの飲料",
+       "hint": "空き瓶に、値段が付く。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "food.water_safe.coffee",
+       "label": "苦い豆の飲み物",
+       "hint": "飲む店が、議論の場になる。"
+      }
+     ]
+    },
+    {
+     "id": "food.alcohol",
+     "label": "酒との付き合い",
+     "type": "single",
+     "density": 2,
+     "question": "飲むことの意味。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.alcohol.daily",
+       "label": "日常の一部",
+       "hint": "酔うためではなく、食べるために飲む。"
+      },
+      {
+       "id": "food.alcohol.social",
+       "label": "付き合いの道具",
+       "hint": "断る理由を、上手に言えるかどうか。"
+      },
+      {
+       "id": "food.alcohol.ritual",
+       "label": "儀式だけ",
+       "hint": "飲んだ後の言葉は、約束として扱われる。"
+      },
+      {
+       "id": "food.alcohol.restricted",
+       "label": "年齢や身分で制限",
+       "hint": "初めての一杯が、通過点になる。"
+      },
+      {
+       "id": "food.alcohol.banned",
+       "label": "禁止",
+       "hint": "薬瓶や花瓶に入って出てくる。"
+      }
+     ]
+    },
+    {
+     "id": "food.luxury",
+     "label": "特別な嗜好品",
+     "type": "multi",
+     "density": 3,
+     "question": "なくても困らないが、やめられないもの。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.luxury.sweets",
+       "label": "菓子",
+       "hint": "子どもへの口止めにも使われる。"
+      },
+      {
+       "id": "food.luxury.smoke",
+       "label": "煙を吸うもの",
+       "hint": "火を借りることが、話しかけるきっかけ。"
+      },
+      {
+       "id": "food.luxury.spice",
+       "label": "香や香料",
+       "hint": "部屋の匂いで、来客が分かる。"
+      },
+      {
+       "id": "food.luxury.chew",
+       "label": "噛むもの",
+       "hint": "道に、色の付いた跡が残る。"
+      },
+      {
+       "id": "food.luxury.dream",
+       "label": "夢を見る品",
+       "hint": "買いに行く客の、目を見ないのが礼儀。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "food.eating_out",
+   "label": "外で食べる",
+   "fields": [
+    {
+     "id": "food.eatout",
+     "label": "外食の場",
+     "type": "multi",
+     "density": 1,
+     "question": "家の外で、食べられる場所。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.eatout.stall",
+       "label": "屋台・市場",
+       "hint": "立ったまま、火傷しながら食べる。"
+      },
+      {
+       "id": "food.eatout.inn",
+       "label": "宿や酒場の食堂",
+       "hint": "選べる料理は、だいたい一つ。"
+      },
+      {
+       "id": "food.eatout.restaurant",
+       "label": "料理店",
+       "hint": "献立を読めないと、注文できない。"
+      },
+      {
+       "id": "food.eatout.canteen",
+       "label": "職場や学校の食堂",
+       "hint": "座る場所に、人間関係が出る。"
+      },
+      {
+       "id": "food.eatout.delivery",
+       "label": "出前・配達",
+       "hint": "配達人が、家の中の様子を知っている。"
+      },
+      {
+       "id": "food.eatout.club",
+       "label": "会員制の店",
+       "hint": "出入りの記録が、値打ちをもつ。"
+      },
+      {
+       "id": "food.eatout.machine",
+       "label": "自動販売・自動調理",
+       "hint": "誰とも話さずに、一週間が過ぎる。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "food.eatout.none",
+       "label": "外で食べる習慣がない",
+       "hint": "旅人は、どこかの家に招かれるしかない。"
+      }
+     ]
+    },
+    {
+     "id": "food.eatout_meaning",
+     "label": "外食の意味",
+     "type": "single",
+     "density": 3,
+     "question": "普通の人にとって、どんなときか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "food.eatout_meaning.need",
+       "label": "家で作れないから",
+       "hint": "味より、量と早さ。"
+      },
+      {
+       "id": "food.eatout_meaning.treat",
+       "label": "ごちそう",
+       "hint": "着ていく服から、考え始める。"
+      },
+      {
+       "id": "food.eatout_meaning.business",
+       "label": "仕事の話の場",
+       "hint": "支払う側が、最初から決まっている。"
+      },
+      {
+       "id": "food.eatout_meaning.shame",
+       "label": "体裁が悪い",
+       "hint": "家の者は何をしている、と言われる。"
+      }
+     ]
+    },
+    {
+     "id": "food.hospitality",
+     "label": "客のもてなし",
+     "type": "text",
+     "density": 2,
+     "question": "突然の客に、何を出すか。断ることはできるか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  }
+ ]
+}

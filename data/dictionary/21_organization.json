@@ -1,0 +1,440 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "organization",
+ "no": "21",
+ "label": "組織・勢力",
+ "subcategories": [
+  {
+   "id": "organization.profile",
+   "label": "組織の基本（組織ごと）",
+   "fields": [
+    {
+     "id": "organization.or_name",
+     "label": "組織名",
+     "type": "text",
+     "density": 1,
+     "question": "正式名、略称、敵からの呼び名。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization",
+     "naming": "organization"
+    },
+    {
+     "id": "organization.or_kind",
+     "label": "種類",
+     "type": "single",
+     "density": 1,
+     "question": "何をする集まりか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization",
+     "axis": "era",
+     "options": [
+      {
+       "id": "organization.or_kind.court",
+       "label": "王家・政府",
+       "hint": "家族の問題が、国の問題になる。"
+      },
+      {
+       "id": "organization.or_kind.army",
+       "label": "軍隊",
+       "hint": "補給の係が、いちばん発言力をもつことがある。"
+      },
+      {
+       "id": "organization.or_kind.knights",
+       "label": "騎士団・警備隊",
+       "hint": "誓いの言葉を、今も全員が言える。"
+      },
+      {
+       "id": "organization.or_kind.church",
+       "label": "教団",
+       "hint": "信じていない幹部がいる。"
+      },
+      {
+       "id": "organization.or_kind.guild",
+       "label": "同業組合",
+       "hint": "値段と、弟子の人数を決めている。"
+      },
+      {
+       "id": "organization.or_kind.company",
+       "label": "商会・企業",
+       "hint": "創業者の肖像の前で、方針が変わる。"
+      },
+      {
+       "id": "organization.or_kind.adventurer",
+       "label": "冒険者・請負の仲介所",
+       "hint": "依頼書の書き方に、受付の性格が出る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "organization.or_kind.academic",
+       "label": "学術機関",
+       "hint": "予算と、名誉と、弟子の取り合い。"
+      },
+      {
+       "id": "organization.or_kind.secret",
+       "label": "秘密結社",
+       "hint": "入会の理由を、互いに知らない。"
+      },
+      {
+       "id": "organization.or_kind.crime",
+       "label": "盗賊・犯罪組織",
+       "hint": "掟は、表の法より厳しい。"
+      },
+      {
+       "id": "organization.or_kind.charity",
+       "label": "支援・非営利の団体",
+       "hint": "善意の配分をめぐって、もめる。"
+      },
+      {
+       "id": "organization.or_kind.local",
+       "label": "自治会・町の組",
+       "hint": "役の順番が、回ってくる。"
+      },
+      {
+       "id": "organization.or_kind.council",
+       "label": "種族や地域の評議会",
+       "hint": "全会一致に、こだわる理由がある。"
+      },
+      {
+       "id": "organization.or_kind.mercenary",
+       "label": "傭兵団",
+       "hint": "昨日の敵と、今日は同じ鍋を囲む。"
+      },
+      {
+       "id": "organization.or_kind.intel",
+       "label": "情報機関",
+       "hint": "本部の場所を、職員も知らない。"
+      },
+      {
+       "id": "organization.or_kind.school",
+       "label": "学校",
+       "hint": "卒業した後も、上下関係が続く。"
+      },
+      {
+       "id": "organization.or_kind.resistance",
+       "label": "抵抗組織",
+       "hint": "勝った後の計画が、ない。"
+      },
+      {
+       "id": "organization.or_kind.alliance",
+       "label": "寄り合いの連合",
+       "hint": "目的は一つ、理由は人数分。"
+      }
+     ]
+    },
+    {
+     "id": "organization.or_purpose",
+     "label": "目的",
+     "type": "text",
+     "density": 1,
+     "question": "表向きの目的と、本当の目的が違えば両方。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization"
+    },
+    {
+     "id": "organization.or_scale",
+     "label": "規模",
+     "type": "single",
+     "density": 1,
+     "question": "人数と、手の届く範囲。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization",
+     "axis": "era",
+     "options": [
+      {
+       "id": "organization.or_scale.tiny",
+       "label": "数人",
+       "hint": "一人抜けると、立ち行かない。"
+      },
+      {
+       "id": "organization.or_scale.small",
+       "label": "数十人",
+       "hint": "全員の誕生日を、知っている人がいる。"
+      },
+      {
+       "id": "organization.or_scale.middle",
+       "label": "数百人",
+       "hint": "部署どうしの仲が、悪い。"
+      },
+      {
+       "id": "organization.or_scale.large",
+       "label": "数千人以上",
+       "hint": "頂点の顔を、見たことがない。"
+      },
+      {
+       "id": "organization.or_scale.unknown",
+       "label": "実態がつかめない",
+       "hint": "思ったより多いか、思ったより少ない。"
+      }
+     ]
+    },
+    {
+     "id": "organization.or_head",
+     "label": "率いる者",
+     "type": "text",
+     "density": 1,
+     "question": "肩書き、選ばれ方、評判。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization"
+    },
+    {
+     "id": "organization.or_rank",
+     "label": "階級と役職",
+     "type": "table",
+     "density": 2,
+     "question": "呼び名を決めておくと、会話で関係が伝わる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "階級・役職",
+      "人数",
+      "役目",
+      "目印"
+     ],
+     "entity": "organization"
+    }
+   ]
+  },
+  {
+   "id": "organization.inside",
+   "label": "組織の内側（組織ごと）",
+   "fields": [
+    {
+     "id": "organization.or_join",
+     "label": "入り方",
+     "type": "multi",
+     "density": 2,
+     "question": "どうすれば一員になれるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization",
+     "axis": "era",
+     "options": [
+      {
+       "id": "organization.or_join.apply",
+       "label": "志願・試験",
+       "hint": "落ちた者の顔を、覚えている試験官。"
+      },
+      {
+       "id": "organization.or_join.invite",
+       "label": "推薦・勧誘",
+       "hint": "断った人が、いるのかいないのか。"
+      },
+      {
+       "id": "organization.or_join.birth",
+       "label": "生まれで決まる",
+       "hint": "辞める方法が、書かれていない。"
+      },
+      {
+       "id": "organization.or_join.buy",
+       "label": "金や寄付",
+       "hint": "領収書の名目が、変わっている。"
+      },
+      {
+       "id": "organization.or_join.force",
+       "label": "強制",
+       "hint": "慣れていくことを、恐れている。"
+      },
+      {
+       "id": "organization.or_join.rite",
+       "label": "儀式や誓い",
+       "hint": "破ったときの罰が、誓いに含まれる。"
+      }
+     ]
+    },
+    {
+     "id": "organization.or_rule",
+     "label": "掟",
+     "type": "table",
+     "density": 2,
+     "question": "一つだけ、変わった決まりがあると覚えやすい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "掟",
+      "破ったときの罰",
+      "理由"
+     ],
+     "entity": "organization"
+    },
+    {
+     "id": "organization.or_money",
+     "label": "資金源",
+     "type": "text",
+     "density": 2,
+     "question": "会費、税、寄付、商売、口外できないもの。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization"
+    },
+    {
+     "id": "organization.or_member",
+     "label": "所属すると変わること",
+     "type": "multi",
+     "density": 2,
+     "question": "待遇の差が、入りたい理由と、抜けられない理由になる。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization",
+     "axis": "era",
+     "options": [
+      {
+       "id": "organization.or_member.safety",
+       "label": "身の安全",
+       "hint": "印を見せれば、手を出されない。"
+      },
+      {
+       "id": "organization.or_member.travel",
+       "label": "通行の自由",
+       "hint": "関所で、名前を聞かれない。"
+      },
+      {
+       "id": "organization.or_member.pay",
+       "label": "収入",
+       "hint": "休んでも、減らされない。"
+      },
+      {
+       "id": "organization.or_member.learn",
+       "label": "知識や訓練",
+       "hint": "外に漏らすと、罰がある。"
+      },
+      {
+       "id": "organization.or_member.care",
+       "label": "治療や家族の世話",
+       "hint": "死んだ後の約束まで、含まれる。"
+      },
+      {
+       "id": "organization.or_member.duty",
+       "label": "重い義務",
+       "hint": "休暇の理由を、書かされる。"
+      }
+     ]
+    },
+    {
+     "id": "organization.or_conflict",
+     "label": "内部の対立",
+     "type": "text",
+     "density": 1,
+     "question": "古参と新人、本部と支部、理念と資金など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization"
+    },
+    {
+     "id": "organization.or_place",
+     "label": "本拠地",
+     "type": "text",
+     "density": 2,
+     "question": "場所と、入り方。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization",
+     "naming": "facility"
+    },
+    {
+     "id": "organization.or_look",
+     "label": "印・服装・合言葉",
+     "type": "text",
+     "density": 2,
+     "question": "外から見分けられるか、隠しているか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "organization"
+    }
+   ]
+  },
+  {
+   "id": "organization.relations",
+   "label": "勢力の関係",
+   "fields": [
+    {
+     "id": "organization.relation",
+     "label": "組織どうしの関係",
+     "type": "table",
+     "density": 1,
+     "question": "協力、競合、支配、内通など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "組織A",
+      "組織B",
+      "関係",
+      "理由",
+      "知っている人"
+     ]
+    },
+    {
+     "id": "organization.balance",
+     "label": "勢力の均衡",
+     "type": "single",
+     "density": 2,
+     "question": "全体の力関係。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "organization.balance.one",
+       "label": "一つが抜きん出る",
+       "hint": "他は、怒らせない方法に詳しい。"
+      },
+      {
+       "id": "organization.balance.two",
+       "label": "二大勢力",
+       "hint": "中立でいるための費用が、高い。"
+      },
+      {
+       "id": "organization.balance.many",
+       "label": "多数がせめぎ合う",
+       "hint": "昨日の約束の有効期限を、確かめる。"
+      },
+      {
+       "id": "organization.balance.hollow",
+       "label": "中心が空いている",
+       "hint": "最初に座った者が、最初に狙われる。"
+      },
+      {
+       "id": "organization.balance.hidden",
+       "label": "裏で一つにつながる",
+       "hint": "争っているのは、下の者だけ。"
+      }
+     ]
+    },
+    {
+     "id": "organization.public_view",
+     "label": "一般の人から見た勢力",
+     "type": "text",
+     "density": 3,
+     "question": "噂、誤解、関わりたくない理由。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  }
+ ]
+}

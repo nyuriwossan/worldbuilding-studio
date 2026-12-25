@@ -1,0 +1,414 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "conflict",
+ "no": "22",
+ "label": "社会的葛藤",
+ "subcategories": [
+  {
+   "id": "conflict.gap",
+   "label": "格差と排除",
+   "fields": [
+    {
+     "id": "conflict.gap",
+     "label": "目立つ格差",
+     "type": "multi",
+     "density": 1,
+     "question": "同じ社会にいて、手に入るものが違う理由。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "conflict.gap.status",
+       "label": "身分",
+       "hint": "才能のある者ほど、天井に早く気づく。"
+      },
+      {
+       "id": "conflict.gap.wealth",
+       "label": "貧富",
+       "hint": "同じ病気で、助かる人と助からない人。"
+      },
+      {
+       "id": "conflict.gap.region",
+       "label": "都市と地方",
+       "hint": "出ていった者が、送金で村を支える。"
+      },
+      {
+       "id": "conflict.gap.species",
+       "label": "種族",
+       "hint": "善意の言葉の中に、線が引かれている。"
+      },
+      {
+       "id": "conflict.gap.ability",
+       "label": "能力の有無",
+       "hint": "無いことを、努力不足と言われる。"
+      },
+      {
+       "id": "conflict.gap.tech",
+       "label": "技術や情報の利用",
+       "hint": "知らなかったことの責任を、問われる。"
+      },
+      {
+       "id": "conflict.gap.gender",
+       "label": "性別",
+       "hint": "許可のいる場所が、違う。"
+      },
+      {
+       "id": "conflict.gap.origin",
+       "label": "出身・言葉",
+       "hint": "名前を聞いた後の、わずかな間。"
+      },
+      {
+       "id": "conflict.gap.resource",
+       "label": "水・土地・燃料",
+       "hint": "川上と川下で、昔話が違う。"
+      },
+      {
+       "id": "conflict.gap.law",
+       "label": "法の保護",
+       "hint": "被害を届け出ると、自分が捕まる。"
+      }
+     ]
+    },
+    {
+     "id": "conflict.coping",
+     "label": "差への向き合い方",
+     "type": "multi",
+     "density": 3,
+     "question": "人々は、どう折り合いをつけているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "conflict.coping.accept",
+       "label": "当たり前と思っている",
+       "hint": "疑問を口にした子が、たしなめられる。"
+      },
+      {
+       "id": "conflict.coping.bypass",
+       "label": "抜け道を使う",
+       "hint": "見逃す役人にも、家族がいる。"
+      },
+      {
+       "id": "conflict.coping.help",
+       "label": "助け合う",
+       "hint": "助ける側も、余裕はない。"
+      },
+      {
+       "id": "conflict.coping.protest",
+       "label": "声を上げる",
+       "hint": "最初の一人の名は、残らない。"
+      },
+      {
+       "id": "conflict.coping.leave",
+       "label": "出ていく",
+       "hint": "残る人への手紙が、短い。"
+      },
+      {
+       "id": "conflict.coping.hide",
+       "label": "隠して生きる",
+       "hint": "親友にも、言っていない。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conflict.tension",
+   "label": "対立",
+   "fields": [
+    {
+     "id": "conflict.tension",
+     "label": "社会の対立",
+     "type": "multi",
+     "density": 1,
+     "question": "人々を、二つに分けているもの。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "conflict.tension.faith",
+       "label": "信仰の違い",
+       "hint": "葬儀のときに、隠せなくなる。"
+      },
+      {
+       "id": "conflict.tension.tradition",
+       "label": "伝統と変化",
+       "hint": "どちらの側にも、守りたい人がいる。"
+      },
+      {
+       "id": "conflict.tension.generation",
+       "label": "世代",
+       "hint": "同じ出来事の、別の思い出。"
+      },
+      {
+       "id": "conflict.tension.control",
+       "label": "自由と安全",
+       "hint": "監視を求めたのは、住民だった。"
+      },
+      {
+       "id": "conflict.tension.resource",
+       "label": "資源の奪い合い",
+       "hint": "奪う側も、明日の分がない。"
+      },
+      {
+       "id": "conflict.tension.regulation",
+       "label": "力や技術の規制",
+       "hint": "禁じる理由になった事件を、皆が覚えている。"
+      },
+      {
+       "id": "conflict.tension.corporate",
+       "label": "大きな組織と個人",
+       "hint": "訴える相手の顔が、見えない。"
+      },
+      {
+       "id": "conflict.tension.extraction",
+       "label": "外からの支配",
+       "hint": "収奪する側の子どもが、この土地で育っている。"
+      },
+      {
+       "id": "conflict.tension.newcomer",
+       "label": "元の住民と新しい住民",
+       "hint": "三代住んでも、新しい人。"
+      }
+     ]
+    },
+    {
+     "id": "conflict.after_war",
+     "label": "争いの後に残るもの",
+     "type": "multi",
+     "density": 2,
+     "question": "戦いが終わっても、終わらないこと。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "conflict.after_war.injury",
+       "label": "体と心の傷",
+       "hint": "音に反応する癖を、家族だけが知っている。"
+      },
+      {
+       "id": "conflict.after_war.missing",
+       "label": "帰らない人",
+       "hint": "食卓の席が、そのまま。"
+      },
+      {
+       "id": "conflict.after_war.hate",
+       "label": "恨み",
+       "hint": "会ったことのない相手を、憎んでいる。"
+      },
+      {
+       "id": "conflict.after_war.weapon",
+       "label": "余った武器と兵",
+       "hint": "他にできる仕事を、教わっていない。"
+      },
+      {
+       "id": "conflict.after_war.border",
+       "label": "引き直された線",
+       "hint": "実家が、外国になった。"
+      },
+      {
+       "id": "conflict.after_war.reward",
+       "label": "報われなかった働き",
+       "hint": "勲章の代わりに、口止めをされた。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conflict.crisis",
+   "label": "迫っている問題",
+   "fields": [
+    {
+     "id": "conflict.crisis",
+     "label": "社会が抱える課題",
+     "type": "multi",
+     "density": 1,
+     "question": "放っておくと、十年後に取り返しがつかないもの。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "conflict.crisis.environment",
+       "label": "環境の悪化",
+       "hint": "原因になった工場で、街の半分が働いている。"
+      },
+      {
+       "id": "conflict.crisis.climate",
+       "label": "気候の変化",
+       "hint": "暦の歌と、季節が合わない。"
+      },
+      {
+       "id": "conflict.crisis.disease",
+       "label": "病の流行",
+       "hint": "薬の製法を、誰が持っているか。"
+      },
+      {
+       "id": "conflict.crisis.population",
+       "label": "人口の偏り",
+       "hint": "祭りの担ぎ手が、足りない。"
+      },
+      {
+       "id": "conflict.crisis.debt",
+       "label": "国や街の財政",
+       "hint": "橋の修理が、三年延びている。"
+      },
+      {
+       "id": "conflict.crisis.infrastructure",
+       "label": "老いた設備",
+       "hint": "設計図が、見つからない。"
+      },
+      {
+       "id": "conflict.crisis.succession",
+       "label": "後継者がいない",
+       "hint": "王家にも、小さな店にも。"
+      },
+      {
+       "id": "conflict.crisis.energy",
+       "label": "力の源の枯渇",
+       "hint": "知っている者が、発表を止めている。"
+      },
+      {
+       "id": "conflict.crisis.war",
+       "label": "戦争が近い",
+       "hint": "靴の注文が、増えている。"
+      }
+     ]
+    },
+    {
+     "id": "conflict.dilemma",
+     "label": "答えの出ない問い",
+     "type": "longtext",
+     "density": 1,
+     "question": "どちらを選んでも、誰かが困る問題。物語の芯になる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "conflict.change",
+   "label": "変えようとする動き",
+   "fields": [
+    {
+     "id": "conflict.movement",
+     "label": "変化の動き",
+     "type": "multi",
+     "density": 2,
+     "question": "誰が、どうやって変えようとしているか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "conflict.movement.law",
+       "label": "法や制度の改革",
+       "hint": "妥協した案に、両側が怒っている。"
+      },
+      {
+       "id": "conflict.movement.street",
+       "label": "民衆の運動",
+       "hint": "集会の帰り道で、恋が生まれる。"
+      },
+      {
+       "id": "conflict.movement.learn",
+       "label": "教育や出版",
+       "hint": "発禁になって、よく読まれた。"
+      },
+      {
+       "id": "conflict.movement.violent",
+       "label": "武力",
+       "hint": "正しさを、証明できない死者が出た。"
+      },
+      {
+       "id": "conflict.movement.reform_inside",
+       "label": "内側からの改革",
+       "hint": "仲間には、裏切り者と呼ばれている。"
+      },
+      {
+       "id": "conflict.movement.tech",
+       "label": "技術で解決",
+       "hint": "別の問題が、二つ生まれた。"
+      },
+      {
+       "id": "conflict.movement.return",
+       "label": "昔に戻す",
+       "hint": "その昔を、誰も見ていない。"
+      }
+     ]
+    },
+    {
+     "id": "conflict.resistance",
+     "label": "変化を止めるもの",
+     "type": "multi",
+     "density": 3,
+     "question": "悪意とは限らない。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "conflict.resistance.interest",
+       "label": "損をする人々",
+       "hint": "自分の代だけは、と考えている。"
+      },
+      {
+       "id": "conflict.resistance.fear",
+       "label": "混乱への恐れ",
+       "hint": "前の改革の、死者の数を覚えている。"
+      },
+      {
+       "id": "conflict.resistance.habit",
+       "label": "慣れ",
+       "hint": "不便に、名前と歌が付いている。"
+      },
+      {
+       "id": "conflict.resistance.ignorance",
+       "label": "知られていない",
+       "hint": "知らせた人の言い方が、難しすぎた。"
+      },
+      {
+       "id": "conflict.resistance.law",
+       "label": "決まりの硬さ",
+       "hint": "変えるための条文が、変えられない。"
+      },
+      {
+       "id": "conflict.resistance.prophecy",
+       "label": "予言や誓約",
+       "hint": "破ったらどうなるか、誰も試せない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "conflict.hope",
+     "label": "それでも続いているもの",
+     "type": "text",
+     "density": 2,
+     "question": "対立のある世界で、変わらずに人を支えている習慣や場所。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  }
+ ]
+}

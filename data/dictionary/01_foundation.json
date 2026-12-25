@@ -1,0 +1,709 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "foundation",
+ "no": "01",
+ "label": "世界の基礎",
+ "subcategories": [
+  {
+   "id": "foundation.identity",
+   "label": "世界の呼び名と輪郭",
+   "fields": [
+    {
+     "id": "foundation.name",
+     "label": "世界名",
+     "type": "text",
+     "density": 1,
+     "question": "物語の舞台全体の呼び名。住民自身は世界に名前を付けていないことも多い。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "naming": "world"
+    },
+    {
+     "id": "foundation.alias",
+     "label": "別名・呼び分け",
+     "type": "table",
+     "density": 3,
+     "question": "立場や時代で世界の呼び方が違うときに書く。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "呼び名",
+      "誰が使うか",
+      "由来"
+     ]
+    },
+    {
+     "id": "foundation.concept",
+     "label": "世界をひとことで",
+     "type": "longtext",
+     "density": 1,
+     "question": "読者に最初に伝えたい核を1〜3文で。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "foundation.tone",
+     "label": "世界の空気",
+     "type": "multi",
+     "density": 1,
+     "question": "暮らしている人が感じる、時代の気分。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.tone.hopeful",
+       "label": "伸びていく時代",
+       "hint": "明日は今日より良くなると多くの人が信じている。"
+      },
+      {
+       "id": "foundation.tone.quiet",
+       "label": "静かな日常",
+       "hint": "大きな事件は遠く、暮らしの細部が物語になる。"
+      },
+      {
+       "id": "foundation.tone.wonder",
+       "label": "未知と冒険",
+       "hint": "地図の外が残り、出かけること自体に価値がある。"
+      },
+      {
+       "id": "foundation.tone.harsh",
+       "label": "生き延びるのがやっと",
+       "hint": "水や食料、安全が当たり前ではない。"
+      },
+      {
+       "id": "foundation.tone.twilight",
+       "label": "黄昏の時代",
+       "hint": "かつての栄えが目に見える形で残り、少しずつ失われていく。"
+      },
+      {
+       "id": "foundation.tone.controlled",
+       "label": "管理された安定",
+       "hint": "争いは少ないが、選べることも少ない。"
+      },
+      {
+       "id": "foundation.tone.uneasy",
+       "label": "張りつめた平和",
+       "hint": "戦いは止まっているが、終わったとは誰も思っていない。"
+      },
+      {
+       "id": "foundation.tone.uncanny",
+       "label": "薄気味悪さが日常にある",
+       "hint": "説明のつかないことを、皆が見ないふりをしている。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foundation.structure",
+   "label": "世界の構造",
+   "fields": [
+    {
+     "id": "foundation.layout",
+     "label": "世界の形",
+     "type": "multi",
+     "density": 1,
+     "question": "世界がどんな空間でできているか。複数選べる。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.layout.single",
+       "label": "一つの世界で完結",
+       "hint": "一つの大地や惑星の中で物語が収まる。"
+      },
+      {
+       "id": "foundation.layout.layered",
+       "label": "層が重なる世界",
+       "hint": "地上・地下・空中・異界などが上下に接続し、層ごとに環境と身分が変わる。"
+      },
+      {
+       "id": "foundation.layout.parallel",
+       "label": "並び合う別世界",
+       "hint": "似て非なる世界が隣にあり、行き来や混線が起こりうる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.layout.closed",
+       "label": "外の見えない閉じた世界",
+       "hint": "壁・霧・海などで外部と切れ、住民は外を知らないか信じていない。"
+      },
+      {
+       "id": "foundation.layout.dream",
+       "label": "夢や精神の領域が重なる",
+       "hint": "眠りや記憶の側にもう一つの場所があり、現実へ影響を返す。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.layout.islands",
+       "label": "島状に分かれた世界",
+       "hint": "海や空や虚空に土地が散らばり、移動手段が世界の広さを決める。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.layout.worlds",
+       "label": "複数の星・宙域",
+       "hint": "惑星や軌道居住地が連なり、距離がそのまま時差と文化差になる。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      },
+      {
+       "id": "foundation.layout.inside",
+       "label": "巨大なものの内側",
+       "hint": "巨大構造物や巨大な生き物の内側・体表が、世界のすべてになっている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "foundation.passage",
+     "label": "世界や層の行き来",
+     "type": "single",
+     "density": 2,
+     "question": "別の世界・層がある場合に、誰がどう越えられるか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.passage.free",
+       "label": "誰でも行き来できる",
+       "hint": "越境が日常で、税や検疫など制度の問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.passage.gate",
+       "label": "決まった場所だけ",
+       "hint": "門や昇降路を押さえた者が利益と権力を得る。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.passage.licensed",
+       "label": "資格が要る",
+       "hint": "許可・血筋・職能など、越えられる人が限られる。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.passage.accident",
+       "label": "偶然に落ちる",
+       "hint": "意図しては渡れず、来た人は迷い人として扱われる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.passage.oneway",
+       "label": "片道だけ",
+       "hint": "行けるが戻れない。移住・追放・供犠の意味を帯びやすい。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "foundation.known",
+     "label": "知られている範囲",
+     "type": "single",
+     "density": 2,
+     "question": "住民の地図がどこまで正しいか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.known.all",
+       "label": "ほぼ全域が知られている",
+       "hint": "未知は土地ではなく、過去や人の側に残る。"
+      },
+      {
+       "id": "foundation.known.core",
+       "label": "中心部だけ正確",
+       "hint": "辺境の地図は噂と想像で埋められている。"
+      },
+      {
+       "id": "foundation.known.local",
+       "label": "身の回りだけ",
+       "hint": "隣の谷の先は、旅人の話でしか知らない。"
+      },
+      {
+       "id": "foundation.known.wrong",
+       "label": "誤った地図が信じられている",
+       "hint": "公式の世界像が事実と違い、知る者は口を閉ざす。"
+      }
+     ]
+    },
+    {
+     "id": "foundation.reality",
+     "label": "現実世界との関係",
+     "type": "single",
+     "density": 2,
+     "question": "読者のいる世界とのつながり。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.reality.same",
+       "label": "現実と同じ世界",
+       "hint": "実在の歴史・地理・制度を土台にし、架空なのは人物や施設だけ。",
+       "modes": [
+        "realistic",
+        "alt_real"
+       ]
+      },
+      {
+       "id": "foundation.reality.branch",
+       "label": "現実から分岐した歴史",
+       "hint": "ある出来事の結果が違い、その後が変わっている。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.reality.hidden",
+       "label": "現実の裏側",
+       "hint": "表は現実と同じで、一部の人だけが別の層を知っている。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.reality.linked",
+       "label": "現実と行き来できる異世界",
+       "hint": "転移・召喚・転生など、現実の人物が関わる余地がある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.reality.unrelated",
+       "label": "現実とは無関係",
+       "hint": "暦も国名も現実とつながらない、独立した世界。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foundation.laws",
+   "label": "基本法則",
+   "fields": [
+    {
+     "id": "foundation.physics",
+     "label": "自然法則",
+     "type": "single",
+     "density": 2,
+     "question": "重力・時間・生死など、世界の土台のふるまい。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.physics.realistic",
+       "label": "現実と同じ",
+       "hint": "例外を置かず、説明は現実の常識に任せる。"
+      },
+      {
+       "id": "foundation.physics.additive",
+       "label": "現実に一つだけ足す",
+       "hint": "現実の法則に、超常の決まりが一つだけ加わる。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.physics.regional",
+       "label": "場所によって違う",
+       "hint": "特定の土地では重力や時間の流れが変わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.physics.different",
+       "label": "独自の法則",
+       "hint": "住民の常識そのものが現実と違うため、日常描写での説明が要る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.physics.unstable",
+       "label": "法則が揺らぐ",
+       "hint": "昨日まで正しかったことが今日は通じない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "foundation.supernatural",
+     "label": "超常の存在と認知",
+     "type": "single",
+     "density": 1,
+     "question": "魔法・怪異・異能などが、社会にどう知られているか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.supernatural.open",
+       "label": "公然の事実",
+       "hint": "学校で習い、法律に書かれ、商売にもなっている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.supernatural.rumor",
+       "label": "噂の段階",
+       "hint": "信じる人と笑う人がいて、証拠は決め手に欠ける。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.supernatural.secret",
+       "label": "隠されている",
+       "hint": "当事者と一部の機関だけが知り、漏洩には対処がある。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.supernatural.elite",
+       "label": "特権層の知識",
+       "hint": "存在は知られるが、実際に触れられるのは限られた身分だけ。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.supernatural.lost",
+       "label": "失われたもの",
+       "hint": "かつては存在したと語られ、今は遺物や血筋に痕跡が残る。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "foundation.afterlife_fact",
+     "label": "死んだらどうなるか（事実）",
+     "type": "single",
+     "density": 3,
+     "question": "信仰としての死後観とは別に、この世界での事実を決める欄。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.afterlife_fact.unknown",
+       "label": "誰にも分からない",
+       "hint": "現実と同じく、死後は信仰と想像の領域にある。"
+      },
+      {
+       "id": "foundation.afterlife_fact.end",
+       "label": "何も残らない",
+       "hint": "死は完全な終わりで、霊や転生は存在しない。"
+      },
+      {
+       "id": "foundation.afterlife_fact.realm",
+       "label": "死者の領域がある",
+       "hint": "死者が別の場所に存在し、条件しだいで接触できる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.afterlife_fact.return",
+       "label": "めぐって生まれ直す",
+       "hint": "転生が事実であり、前世の権利や罪が問題になりうる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.afterlife_fact.linger",
+       "label": "地上に留まる者がいる",
+       "hint": "未練や術によって、一部の死者が残る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "foundation.cycle",
+     "label": "世界規模の周期",
+     "type": "single",
+     "density": 3,
+     "question": "暦とは別に、世界全体が繰り返す大きな変化。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.cycle.calamity",
+       "label": "周期的な災厄",
+       "hint": "次がいつ来るか知られているため、備蓄や儀礼や政治が周期に縛られる。"
+      },
+      {
+       "id": "foundation.cycle.flow",
+       "label": "力の満ち引き",
+       "hint": "魔力や潮、星の並びで、できることが増減する。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.cycle.reset",
+       "label": "文明の仕切り直し",
+       "hint": "一定の時期に技術や記録が失われ、やり直しになる。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.cycle.long",
+       "label": "長い寒暖の波",
+       "hint": "数十年から数百年で住める土地の境が動く。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foundation.civilization",
+   "label": "文明の状態",
+   "fields": [
+    {
+     "id": "foundation.phase",
+     "label": "文明の段階",
+     "type": "single",
+     "density": 2,
+     "question": "技術の高さではなく、上り坂か下り坂か。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.phase.rising",
+       "label": "伸び盛り",
+       "hint": "制度が現実に追いつかず、成功者と取り残された者が同時に生まれる。"
+      },
+      {
+       "id": "foundation.phase.mature",
+       "label": "成熟",
+       "hint": "仕組みは整い、変えることのほうが難しい。"
+      },
+      {
+       "id": "foundation.phase.stagnant",
+       "label": "停滞",
+       "hint": "古い方法が守られ、新しい工夫は疑われる。"
+      },
+      {
+       "id": "foundation.phase.declining",
+       "label": "衰退",
+       "hint": "直せる人が減り、使えるものを使い切っていく。"
+      },
+      {
+       "id": "foundation.phase.collapsed",
+       "label": "崩壊の直後",
+       "hint": "制度が消え、知人の範囲だけが社会になる。",
+       "levels": [
+        9
+       ]
+      },
+      {
+       "id": "foundation.phase.rebuilding",
+       "label": "再建の途中",
+       "hint": "残った設備の持ち主と、分け方をめぐる争いが中心になる。"
+      }
+     ]
+    },
+    {
+     "id": "foundation.spread",
+     "label": "技術の行き渡り方",
+     "type": "single",
+     "density": 2,
+     "question": "水準の高さと、使える人の多さを分けて考える。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "foundation.spread.even",
+       "label": "広く行き渡る",
+       "hint": "地方でも同じものが使え、違いは費用だけ。"
+      },
+      {
+       "id": "foundation.spread.city",
+       "label": "都市に偏る",
+       "hint": "街を一歩出ると、数世代前の暮らしになる。"
+      },
+      {
+       "id": "foundation.spread.class",
+       "label": "身分や所得で分かれる",
+       "hint": "同じ街の中で、使える道具が違う。"
+      },
+      {
+       "id": "foundation.spread.region",
+       "label": "地域ごとに別系統",
+       "hint": "それぞれ別の技術が発達し、優劣では比べられない。"
+      },
+      {
+       "id": "foundation.spread.relic",
+       "label": "遺物だけが突出",
+       "hint": "作れないものを使っている。壊れたら終わり。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "foundation.fusion",
+     "label": "超常と技術の関係",
+     "type": "single",
+     "density": 2,
+     "question": "両方ある世界で、どう付き合っているか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "foundation.fusion.separate",
+       "label": "別々に使う",
+       "hint": "役割が分かれ、担い手も教育も違う。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.fusion.fused",
+       "label": "一体化している",
+       "hint": "術式で動く機械や、機械で増幅する術が普通にある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.fusion.rival",
+       "label": "競い合う",
+       "hint": "どちらに投資するかが、政治と就職の争点になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.fusion.replace",
+       "label": "片方が片方を置き換えつつある",
+       "hint": "古い担い手が仕事と誇りを失っていく。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "foundation.fusion.incompatible",
+       "label": "打ち消し合う",
+       "hint": "近くにあると働かず、街の区画や国境がそれで決まる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

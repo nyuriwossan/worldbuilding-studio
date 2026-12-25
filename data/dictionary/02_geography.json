@@ -1,0 +1,554 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "geography",
+ "no": "02",
+ "label": "地理・自然",
+ "subcategories": [
+  {
+   "id": "geography.land",
+   "label": "地形と広がり",
+   "fields": [
+    {
+     "id": "geography.terrain",
+     "label": "主な地形",
+     "type": "multi",
+     "density": 1,
+     "question": "物語によく出る土地の姿。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.terrain.plain",
+       "label": "平野",
+       "hint": "耕しやすく攻められやすい。人口と戦場が重なる。"
+      },
+      {
+       "id": "geography.terrain.highland",
+       "label": "山地・高原",
+       "hint": "谷ごとに暮らしが分かれ、峠を押さえた者が交易を握る。"
+      },
+      {
+       "id": "geography.terrain.delta",
+       "label": "大河と三角州",
+       "hint": "肥えた土と洪水が一組になり、治水が権力の根拠になる。"
+      },
+      {
+       "id": "geography.terrain.islands",
+       "label": "群島・海岸",
+       "hint": "船が道になり、天候が予定を決める。"
+      },
+      {
+       "id": "geography.terrain.desert",
+       "label": "砂漠・乾燥地",
+       "hint": "水場をつなぐ線の上に街と道ができる。"
+      },
+      {
+       "id": "geography.terrain.forest",
+       "label": "深い森・密林",
+       "hint": "見通しが利かず、案内人と獣道が価値を持つ。"
+      },
+      {
+       "id": "geography.terrain.volcano",
+       "label": "火山地帯",
+       "hint": "温泉と肥沃な灰の恵みが、噴火の危険と引き換えになる。"
+      },
+      {
+       "id": "geography.terrain.under",
+       "label": "地下空間",
+       "hint": "光・換気・排水をどう確保するかが暮らしの条件になる。"
+      },
+      {
+       "id": "geography.terrain.sky",
+       "label": "浮遊する陸地",
+       "hint": "水と土と燃料が限られ、落下が身近な恐怖になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "geography.terrain.body",
+       "label": "巨大な生き物の上",
+       "hint": "足場が動き、病み、いつか死ぬ。採取は傷つける行為でもある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "geography.terrain.artificial",
+       "label": "人工の環境",
+       "hint": "空気も天気も誰かが管理している。止まれば全員が危ない。",
+       "modes": [
+        "sf",
+        "fantasy"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "geography.size",
+     "label": "舞台の広さの感覚",
+     "type": "single",
+     "density": 2,
+     "question": "端から端まで、普通の人が移動するのにかかる時間。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.size.day",
+       "label": "一日で回れる",
+       "hint": "全員が顔見知りで、噂が最速の通信になる。"
+      },
+      {
+       "id": "geography.size.week",
+       "label": "数日〜数週間",
+       "hint": "旅に出ることが生活の区切りになる。"
+      },
+      {
+       "id": "geography.size.season",
+       "label": "一つの季節をかける",
+       "hint": "出発の時期を誤ると帰れない。"
+      },
+      {
+       "id": "geography.size.life",
+       "label": "一生で一度の旅",
+       "hint": "遠方の話はほとんど伝説として届く。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geography.climate",
+   "label": "気候と季節",
+   "fields": [
+    {
+     "id": "geography.climate",
+     "label": "気候",
+     "type": "multi",
+     "density": 1,
+     "question": "暮らしの前提になる暑さ寒さと雨の量。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.climate.temperate",
+       "label": "温暖で四季がある",
+       "hint": "農作業も祭りも、季節の区切りに沿って組まれる。"
+      },
+      {
+       "id": "geography.climate.cold",
+       "label": "寒冷",
+       "hint": "暖房用の燃料と冬越しの食料が、家計の中心になる。"
+      },
+      {
+       "id": "geography.climate.hot_dry",
+       "label": "暑く乾いている",
+       "hint": "昼を避けて動き、日陰と水が富の印になる。"
+      },
+      {
+       "id": "geography.climate.hot_wet",
+       "label": "蒸し暑い",
+       "hint": "物が腐りやすく、風通しと保存法に工夫が集まる。"
+      },
+      {
+       "id": "geography.climate.monsoon",
+       "label": "雨季と乾季",
+       "hint": "道が消える時期と畑が割れる時期が交互に来る。"
+      },
+      {
+       "id": "geography.climate.polar",
+       "label": "極寒・氷雪",
+       "hint": "移動も建築も凍ることを前提にする。"
+      },
+      {
+       "id": "geography.climate.controlled",
+       "label": "管理された気候",
+       "hint": "晴れの日が割り当てられ、天気に責任者がいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "geography.season",
+     "label": "季節の数と変わり方",
+     "type": "single",
+     "density": 2,
+     "question": "一年の区切り。暦の決め方は「暦・時間・単位」で扱う。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.season.four",
+       "label": "四季",
+       "hint": "変化がゆるやかで、行事の種類が増える。"
+      },
+      {
+       "id": "geography.season.two",
+       "label": "二季",
+       "hint": "乾季と雨季、明季と暗季など、暮らしが二つに切り替わる。"
+      },
+      {
+       "id": "geography.season.none",
+       "label": "ほとんど変わらない",
+       "hint": "時の流れを、季節ではなく儀礼や仕事で数える。"
+      },
+      {
+       "id": "geography.season.irregular",
+       "label": "長さが読めない",
+       "hint": "次の冬がいつ来るか分からず、備えが信仰や政治になる。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "geography.season_life",
+     "label": "季節で変わる暮らし",
+     "type": "longtext",
+     "density": 3,
+     "question": "閉ざされる道、始まる仕事、食べられるものなど。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "geography.ecology",
+   "label": "生態系",
+   "fields": [
+    {
+     "id": "geography.wildlife",
+     "label": "野の生き物",
+     "type": "multi",
+     "density": 2,
+     "question": "人の暮らしに関わる生き物。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.wildlife.ordinary",
+       "label": "現実と同じ動植物",
+       "hint": "説明が要らず、季節感を出しやすい。"
+      },
+      {
+       "id": "geography.wildlife.megafauna",
+       "label": "巨大な獣",
+       "hint": "狩りは一大事業で、骨や皮が建材になる。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "geography.wildlife.monsters",
+       "label": "魔物・怪物",
+       "hint": "討伐・護衛・保険など、対処する仕事が生まれる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "geography.wildlife.invasive",
+       "label": "外から来た生き物",
+       "hint": "元からいた種が押され、駆除と保護で意見が割れる。"
+      },
+      {
+       "id": "geography.wildlife.domestic",
+       "label": "独自の家畜",
+       "hint": "乗る・乳を搾る・知らせる役の生き物が現実と違う。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "geography.wildlife.extinct",
+       "label": "多くが絶えた",
+       "hint": "生きた動物を見ること自体が、贅沢か犯罪になる。",
+       "modes": [
+        "sf",
+        "fantasy"
+       ],
+       "levels": [
+        6,
+        7,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "id": "geography.vegetation",
+     "label": "植物の特徴",
+     "type": "multi",
+     "density": 3,
+     "question": "景色と食卓を決める植物。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.vegetation.crop",
+       "label": "畑と果樹が広がる",
+       "hint": "人の手が入った景色で、所有と水の争いが絶えない。"
+      },
+      {
+       "id": "geography.vegetation.medicinal",
+       "label": "薬や毒になる草木",
+       "hint": "採取の知識が財産になり、採りすぎが問題になる。"
+      },
+      {
+       "id": "geography.vegetation.giant",
+       "label": "巨大植物",
+       "hint": "街を覆うほど大きく、住まいにも脅威にもなる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "geography.vegetation.luminous",
+       "label": "光る植物",
+       "hint": "灯りを火に頼らず、夜の過ごし方が変わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "geography.vegetation.sparse",
+       "label": "ほとんど育たない",
+       "hint": "緑が残る場所は、管理地か聖域になる。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geography.resource",
+   "label": "資源",
+   "fields": [
+    {
+     "id": "geography.resources",
+     "label": "暮らしを支える資源",
+     "type": "multi",
+     "density": 2,
+     "question": "この世界で「ないと困る」もの。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.resources.water",
+       "label": "水",
+       "hint": "井戸や水門の管理者が、静かな権力を持つ。"
+      },
+      {
+       "id": "geography.resources.soil",
+       "label": "肥えた土地",
+       "hint": "畑を持つかどうかが、身分とほぼ重なる。"
+      },
+      {
+       "id": "geography.resources.wood",
+       "label": "木材",
+       "hint": "建物・船・燃料で奪い合い、禿げ山が災害を呼ぶ。"
+      },
+      {
+       "id": "geography.resources.ore",
+       "label": "金属と鉱石",
+       "hint": "鉱山町が生まれ、掘り尽くした後に廃墟が残る。"
+      },
+      {
+       "id": "geography.resources.fuel",
+       "label": "燃料",
+       "hint": "産地と航路を押さえた国が、値段で他国を動かす。"
+      },
+      {
+       "id": "geography.resources.arcane",
+       "label": "超常の力を持つ資源",
+       "hint": "結晶や霊泉など。生活燃料にも兵器にもなる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "geography.resources.salvage",
+       "label": "旧時代の残骸",
+       "hint": "新しく掘るより、拾って直すほうが早い。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ],
+       "levels": [
+        7,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "id": "geography.distribution",
+     "label": "資源の偏り",
+     "type": "single",
+     "density": 2,
+     "question": "どこに、どれだけ差があるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.distribution.even",
+       "label": "どこでも手に入る",
+       "hint": "争いの理由は、資源以外のところにある。"
+      },
+      {
+       "id": "geography.distribution.few",
+       "label": "一部の土地に集中",
+       "hint": "持つ土地は豊かとは限らず、外から支配されやすい。"
+      },
+      {
+       "id": "geography.distribution.remote",
+       "label": "人の住みにくい場所にある",
+       "hint": "採る人の命の値段が、価格に含まれている。"
+      },
+      {
+       "id": "geography.distribution.depleting",
+       "label": "尽きかけている",
+       "hint": "残りの量を知る者が、口外するか迷っている。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geography.hazard",
+   "label": "災害と危険",
+   "fields": [
+    {
+     "id": "geography.disaster",
+     "label": "よくある災害",
+     "type": "multi",
+     "density": 2,
+     "question": "数年に一度は起き、備えの習慣があるもの。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.disaster.flood",
+       "label": "洪水・高潮",
+       "hint": "住む高さが、そのまま身分や所得を表すことがある。"
+      },
+      {
+       "id": "geography.disaster.quake",
+       "label": "地震",
+       "hint": "低い建物、軽い屋根、持ち出し袋の習慣が残る。"
+      },
+      {
+       "id": "geography.disaster.drought",
+       "label": "干ばつ",
+       "hint": "水の配分をめぐり、普段の仲の良さが試される。"
+      },
+      {
+       "id": "geography.disaster.storm",
+       "label": "暴風・豪雪",
+       "hint": "数日閉じ込められることを前提に、家と人付き合いができている。"
+      },
+      {
+       "id": "geography.disaster.eruption",
+       "label": "噴火",
+       "hint": "噴火の合間の年数を、古老や寺社が数えている。"
+      },
+      {
+       "id": "geography.disaster.fire",
+       "label": "大火",
+       "hint": "燃える前提で街をつくり、延焼を止める役が英雄になる。"
+      },
+      {
+       "id": "geography.disaster.plague",
+       "label": "疫病",
+       "hint": "隔離のやり方に、その社会の弱い者への態度が出る。"
+      }
+     ]
+    },
+    {
+     "id": "geography.danger",
+     "label": "危険な土地",
+     "type": "multi",
+     "density": 2,
+     "question": "近づく者に理由が要る場所。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "geography.danger.toxic",
+       "label": "汚染・瘴気の地",
+       "hint": "防護具と滞在時間の管理が必要で、住み続ける人もいる。"
+      },
+      {
+       "id": "geography.danger.monster",
+       "label": "怪物の縄張り",
+       "hint": "境界の線が、季節で動く。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "geography.danger.forbidden",
+       "label": "立入禁止の聖域",
+       "hint": "自然を守ってきた理由が、信仰として残っている。"
+      },
+      {
+       "id": "geography.danger.war",
+       "label": "戦場の跡",
+       "hint": "地雷や呪い、不発弾など、終わった戦いがまだ人を傷つける。"
+      },
+      {
+       "id": "geography.danger.lost",
+       "label": "戻れないと言われる場所",
+       "hint": "本当に危険なのか、誰かが近づけたくないのかが分からない。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

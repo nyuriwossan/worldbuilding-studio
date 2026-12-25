@@ -1,0 +1,775 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "technology",
+ "no": "08",
+ "label": "科学・技術",
+ "subcategories": [
+  {
+   "id": "technology.level",
+   "label": "技術の土台",
+   "fields": [
+    {
+     "id": "technology.level_note",
+     "label": "技術水準の説明",
+     "type": "text",
+     "density": 1,
+     "question": "基本設定の文明水準では表しきれないこと。「医療だけ進んでいる」など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech"
+    },
+    {
+     "id": "technology.materials",
+     "label": "主な素材と加工",
+     "type": "multi",
+     "density": 2,
+     "question": "道具や建物の見た目を決める。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.materials.stone",
+       "label": "石・骨・木",
+       "hint": "作り手の癖が、一つずつ残る。",
+       "levels": [
+        0,
+        1
+       ]
+      },
+      {
+       "id": "technology.materials.bronze",
+       "label": "青銅",
+       "hint": "材料の産地が離れているため、交易が必要になる。",
+       "levels": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "id": "technology.materials.iron",
+       "label": "鉄",
+       "hint": "農具と武器が、同じ鍛冶場から出てくる。",
+       "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "technology.materials.steel",
+       "label": "鋼と機械加工",
+       "hint": "同じ形の部品を、いくつも作れる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "technology.materials.plastic",
+       "label": "合成素材",
+       "hint": "軽くて安く、捨てた後が問題になる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.materials.smart",
+       "label": "変化する先端素材",
+       "hint": "傷が塞がる、色が変わる、記憶する。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.materials.arcane",
+       "label": "力を帯びた素材",
+       "hint": "加工できる職人が、国に守られている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "technology.power",
+     "label": "主な動力",
+     "type": "multi",
+     "density": 1,
+     "question": "何の力で、物を動かしているか。普及率は別の欄で。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.power.human",
+       "label": "人の力",
+       "hint": "安いのではなく、人の値段が安い。"
+      },
+      {
+       "id": "technology.power.animal",
+       "label": "家畜の力",
+       "hint": "餌代と、世話と、休ませる日がある。"
+      },
+      {
+       "id": "technology.power.water",
+       "label": "水力",
+       "hint": "川沿いに工場と町が並ぶ。涸れれば止まる。"
+      },
+      {
+       "id": "technology.power.wind",
+       "label": "風力",
+       "hint": "回らない日の過ごし方が決まっている。"
+      },
+      {
+       "id": "technology.power.steam",
+       "label": "蒸気",
+       "hint": "煙と、時間に正確な暮らしが、同時にやってくる。",
+       "levels": [
+        4,
+        5,
+        6,
+        9
+       ]
+      },
+      {
+       "id": "technology.power.engine",
+       "label": "内燃機関",
+       "hint": "燃料の値段が、国際情勢の体温計になる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "technology.power.electric",
+       "label": "電気",
+       "hint": "止まったときに、何に頼っていたかが分かる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "technology.power.nuclear",
+       "label": "核・核融合",
+       "hint": "恩恵は広く、危険は一か所に集まる。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.power.arcane",
+       "label": "魔力・精霊の力",
+       "hint": "働いている側に、意思があるかもしれない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "technology.power.relic",
+       "label": "仕組みの分からない遺物",
+       "hint": "触ってよい場所と、祈る場所の区別がつかない。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "technology.power_limit",
+     "label": "動力の泣きどころ",
+     "type": "multi",
+     "density": 3,
+     "question": "安定して使えない理由。立地や産業にも影響する。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.power_limit.place",
+       "label": "場所を選ぶ",
+       "hint": "水や風のある所にしか、工場が建たない。"
+      },
+      {
+       "id": "technology.power_limit.season",
+       "label": "季節で変わる",
+       "hint": "冬場だけ、別の仕事をする。"
+      },
+      {
+       "id": "technology.power_limit.supply",
+       "label": "燃料の供給を握られている",
+       "hint": "停止の通告が、武器になる。"
+      },
+      {
+       "id": "technology.power_limit.repair",
+       "label": "直せる人が少ない",
+       "hint": "引退した技師の家を、役人が訪ねてくる。"
+      },
+      {
+       "id": "technology.power_limit.pollution",
+       "label": "煙や廃棄物が出る",
+       "hint": "風下に、誰が住んでいるか。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technology.industry",
+   "label": "ものづくり",
+   "fields": [
+    {
+     "id": "technology.manufacture",
+     "label": "作り方",
+     "type": "multi",
+     "density": 2,
+     "question": "日用品が、どこで生まれるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.manufacture.home",
+       "label": "家庭で自作",
+       "hint": "上手な人の家に、材料を持って集まる。"
+      },
+      {
+       "id": "technology.manufacture.workshop",
+       "label": "工房と職人",
+       "hint": "作った人の顔が分かる。待つのが当たり前。"
+      },
+      {
+       "id": "technology.manufacture.manufactory",
+       "label": "分業の作業場",
+       "hint": "一人では、何も完成させられない。",
+       "levels": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "id": "technology.manufacture.factory",
+       "label": "機械工場",
+       "hint": "物は安くなり、仕事の時間は時計に決められる。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "technology.manufacture.auto",
+       "label": "自動工場",
+       "hint": "人は、壊れたときだけ呼ばれる。",
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.manufacture.print",
+       "label": "その場で出力",
+       "hint": "設計図の値段が、物の値段になる。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.manufacture.conjure",
+       "label": "術で作る",
+       "hint": "本物かどうかを、鑑定する職がある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "technology.quality",
+     "label": "物の手に入りやすさ",
+     "type": "single",
+     "density": 3,
+     "question": "一つの道具を、どのくらい使い続けるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.quality.precious",
+       "label": "貴重で受け継ぐ",
+       "hint": "鍋の持ち主が、三代前まで分かる。"
+      },
+      {
+       "id": "technology.quality.repair",
+       "label": "直しながら使う",
+       "hint": "修理の店が、町の情報通。"
+      },
+      {
+       "id": "technology.quality.buy",
+       "label": "買い替える",
+       "hint": "直すほうが高くつく。"
+      },
+      {
+       "id": "technology.quality.throw",
+       "label": "使い捨て",
+       "hint": "集めて暮らす人々がいる。"
+      }
+     ]
+    },
+    {
+     "id": "technology.measure",
+     "label": "時計や計測の精度",
+     "type": "text",
+     "density": 3,
+     "question": "時刻や長さを、どこまで正確に測れるか。約束の守り方が変わる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech"
+    }
+   ]
+  },
+  {
+   "id": "technology.information",
+   "label": "計算と情報",
+   "fields": [
+    {
+     "id": "technology.info_tech",
+     "label": "情報の記録と処理",
+     "type": "multi",
+     "density": 2,
+     "question": "通信手段は「交通・物流」で扱う。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.info_tech.memory",
+       "label": "人が覚える",
+       "hint": "語り部を失うことが、書庫の火事に等しい。"
+      },
+      {
+       "id": "technology.info_tech.hand",
+       "label": "手書き",
+       "hint": "写し間違いが、別の説を生む。"
+      },
+      {
+       "id": "technology.info_tech.press",
+       "label": "印刷",
+       "hint": "同じ文章を、離れた人どうしが読んでいる。",
+       "levels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "technology.info_tech.photo",
+       "label": "写真・録音",
+       "hint": "思い出の形が変わる。加工の疑いも生まれる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "technology.info_tech.computer",
+       "label": "計算機・データベース",
+       "hint": "消したはずの記録が、残っている。",
+       "levels": [
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "technology.info_tech.ai",
+       "label": "人工知能",
+       "hint": "判断の理由を、誰も説明できないことがある。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.info_tech.crystal",
+       "label": "術による記録",
+       "hint": "見た場面を、そのまま残せる。見た人の思い込みごと。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "technology.surveillance",
+     "label": "記録される暮らし",
+     "type": "single",
+     "density": 3,
+     "question": "誰が、どこまで知っているか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.surveillance.none",
+       "label": "ほとんど残らない",
+       "hint": "別の街へ行けば、別人になれる。"
+      },
+      {
+       "id": "technology.surveillance.local",
+       "label": "近所の目",
+       "hint": "記録はないが、忘れられることもない。"
+      },
+      {
+       "id": "technology.surveillance.office",
+       "label": "役所の台帳",
+       "hint": "書き間違えた名前で、一生を過ごす人がいる。"
+      },
+      {
+       "id": "technology.surveillance.digital",
+       "label": "行動が自動で残る",
+       "hint": "便利さと引き換えに、同意した覚えがない。",
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technology.frontier",
+   "label": "先端と失われた技術",
+   "fields": [
+    {
+     "id": "technology.frontier",
+     "label": "特徴的な技術",
+     "type": "multi",
+     "density": 2,
+     "question": "この世界らしさを決める技術。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.frontier.heritage",
+       "label": "土地に伝わる技術",
+       "hint": "橋や染め物など。教わった者の数が、年々減る。"
+      },
+      {
+       "id": "technology.frontier.info",
+       "label": "情報通信の技術",
+       "hint": "便利になる前の暮らしを、思い出せない。",
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.frontier.robot",
+       "label": "ロボット・自律機械",
+       "hint": "仕事を任せた後に、責任の持ち主が問題になる。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.frontier.gene",
+       "label": "遺伝子や生命の操作",
+       "hint": "治療と改良の境目を、誰が決めるか。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.frontier.cyber",
+       "label": "体と機械の接続",
+       "hint": "更新費用を払えない人がいる。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.frontier.virtual",
+       "label": "仮想空間",
+       "hint": "現実の住所より、あちらの知人が多い。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.frontier.space",
+       "label": "宇宙航行",
+       "hint": "出発は、長い別れになる。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.frontier.clone",
+       "label": "複製・人格の保存",
+       "hint": "どちらが本人かを、法が決めかねている。",
+       "modes": [
+        "sf"
+       ],
+       "levels": [
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.frontier.automata",
+       "label": "歯車と蒸気の精密機械",
+       "hint": "量産できない職人技でもある。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ],
+       "levels": [
+        4,
+        5
+       ]
+      },
+      {
+       "id": "technology.frontier.alchemy",
+       "label": "物質を変える術",
+       "hint": "成功より、費用の報告書が多い。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "technology.lost_tech",
+     "label": "失われた技術",
+     "type": "single",
+     "density": 2,
+     "question": "過去のほうが進んでいた場合。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.lost_tech.relic",
+       "label": "使えるが作れない",
+       "hint": "予備がなくなる日を、数えている。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "technology.lost_tech.ruin",
+       "label": "遺跡から掘り出す",
+       "hint": "発掘の権利が、国と盗掘者の争いになる。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "technology.lost_tech.forbidden",
+       "label": "知っているが使わない",
+       "hint": "理由を記した文書が、読めなくなりつつある。"
+      },
+      {
+       "id": "technology.lost_tech.myth",
+       "label": "実在が疑われている",
+       "hint": "信じる学者は、笑われている。"
+      }
+     ]
+    },
+    {
+     "id": "technology.research",
+     "label": "研究する人々",
+     "type": "multi",
+     "density": 3,
+     "question": "新しいものは、どこから生まれるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "technology.research.court",
+       "label": "権力者の庇護",
+       "hint": "成果より、報告の仕方が上手な者が残る。"
+      },
+      {
+       "id": "technology.research.academy",
+       "label": "学術機関",
+       "hint": "論文と派閥がある。"
+      },
+      {
+       "id": "technology.research.company",
+       "label": "企業",
+       "hint": "売れない発見は、倉庫に眠る。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "technology.research.army",
+       "label": "軍",
+       "hint": "予算は潤沢で、発表はできない。"
+      },
+      {
+       "id": "technology.research.lone",
+       "label": "個人の変わり者",
+       "hint": "隣人が、爆発音に慣れている。"
+      },
+      {
+       "id": "technology.research.temple",
+       "label": "宗教施設",
+       "hint": "写本と薬草園が、知の蓄えになる。"
+      }
+     ]
+    },
+    {
+     "id": "technology.rejection",
+     "label": "技術への反発",
+     "type": "multi",
+     "density": 3,
+     "question": "新しいものを拒む理由。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "technology.rejection.job",
+       "label": "仕事を奪われる",
+       "hint": "壊したのは機械で、怒りの相手は人だった。"
+      },
+      {
+       "id": "technology.rejection.faith",
+       "label": "信仰に反する",
+       "hint": "使ってはいけない理由が、後から整えられる。"
+      },
+      {
+       "id": "technology.rejection.danger",
+       "label": "事故の記憶",
+       "hint": "若い世代は、その事故を知らない。"
+      },
+      {
+       "id": "technology.rejection.pride",
+       "label": "手仕事への誇り",
+       "hint": "出来の差は、分かる人にしか分からない。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

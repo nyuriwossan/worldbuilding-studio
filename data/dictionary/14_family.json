@@ -1,0 +1,826 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "family",
+ "no": "14",
+ "label": "家族・人間関係",
+ "subcategories": [
+  {
+   "id": "family.household",
+   "label": "家族の形",
+   "fields": [
+    {
+     "id": "family.household",
+     "label": "一緒に暮らす単位",
+     "type": "multi",
+     "density": 1,
+     "question": "「家族」と言われて、思い浮かぶ顔ぶれ。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.household.nuclear",
+       "label": "親と子",
+       "hint": "手が足りないときに、頼る相手を探すことになる。"
+      },
+      {
+       "id": "family.household.extended",
+       "label": "三世代以上・親族と同居",
+       "hint": "台所の主導権が、静かに争われる。"
+      },
+      {
+       "id": "family.household.clan",
+       "label": "一族でまとまる",
+       "hint": "個人の縁談が、全員の議題になる。"
+      },
+      {
+       "id": "family.household.collective",
+       "label": "血縁によらない共同体",
+       "hint": "親と呼ぶ人が、何人もいる。"
+      },
+      {
+       "id": "family.household.single",
+       "label": "一人暮らしが普通",
+       "hint": "倒れたときに、誰が気づくか。"
+      },
+      {
+       "id": "family.household.master",
+       "label": "主人と使用人も含む",
+       "hint": "家族と呼ばれても、食卓は別。"
+      },
+      {
+       "id": "family.household.chosen",
+       "label": "自分で選んだ家族",
+       "hint": "届け出の書類に、合う欄がない。"
+      }
+     ]
+    },
+    {
+     "id": "family.head",
+     "label": "家のことを決める人",
+     "type": "single",
+     "density": 2,
+     "question": "家長の権限の強さで、逆らう場面の重みが変わる。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.head.father",
+       "label": "父や最年長の男性",
+       "hint": "本当は、別の人が決めていることも多い。"
+      },
+      {
+       "id": "family.head.mother",
+       "label": "母や最年長の女性",
+       "hint": "財布と、鍵束を持っている。"
+      },
+      {
+       "id": "family.head.elder",
+       "label": "長老や本家",
+       "hint": "分家は、正月に席順で立場を知る。"
+      },
+      {
+       "id": "family.head.couple",
+       "label": "夫婦や大人たちの相談",
+       "hint": "決まらない夜が、続くことがある。"
+      },
+      {
+       "id": "family.head.individual",
+       "label": "それぞれが決める",
+       "hint": "家族の予定を、家族が知らない。"
+      }
+     ]
+    },
+    {
+     "id": "family.belonging",
+     "label": "所属の決まり方",
+     "type": "single",
+     "density": 2,
+     "question": "生まれた家、育った家、法の上の家が、違うことがある。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.belonging.father",
+       "label": "父の家に属す",
+       "hint": "母方の親族とは、疎遠になりがち。"
+      },
+      {
+       "id": "family.belonging.mother",
+       "label": "母の家に属す",
+       "hint": "父は、通ってくる人であることも。"
+      },
+      {
+       "id": "family.belonging.both",
+       "label": "両方に属す",
+       "hint": "祭りの日が重なると、困る。"
+      },
+      {
+       "id": "family.belonging.raised",
+       "label": "育てた家に属す",
+       "hint": "血のつながりを、本人だけが知らない。"
+      },
+      {
+       "id": "family.belonging.registered",
+       "label": "届け出による",
+       "hint": "出生届の日付が、人生を変える。"
+      },
+      {
+       "id": "family.belonging.group",
+       "label": "共同体に属す",
+       "hint": "誰の子か、と尋ねるのは無作法。"
+      }
+     ]
+    },
+    {
+     "id": "family.tie",
+     "label": "血縁以外の深い結びつき",
+     "type": "multi",
+     "density": 3,
+     "question": "家族と同じくらい、重い関係。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.tie.sworn",
+       "label": "義兄弟・誓いの友",
+       "hint": "破った者の名が、物語に残っている。"
+      },
+      {
+       "id": "family.tie.godparent",
+       "label": "名付け親・後見人",
+       "hint": "親に言えないことを、聞く役目。"
+      },
+      {
+       "id": "family.tie.master",
+       "label": "師弟",
+       "hint": "継ぐのは技だけではない。"
+      },
+      {
+       "id": "family.tie.lord",
+       "label": "主従",
+       "hint": "家族より先に、駆けつける義務。"
+      },
+      {
+       "id": "family.tie.contract",
+       "label": "契約した相棒",
+       "hint": "解約の条件が、決めてある。"
+      },
+      {
+       "id": "family.tie.bond",
+       "label": "術による結びつき",
+       "hint": "離れても、鼓動が分かる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "family.marriage",
+   "label": "婚姻",
+   "fields": [
+    {
+     "id": "family.marriage_form",
+     "label": "婚姻の形",
+     "type": "multi",
+     "density": 1,
+     "question": "何を結婚と呼ぶか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.marriage_form.mono",
+       "label": "二人の婚姻",
+       "hint": "例外を認めるかどうかが、争点になる。"
+      },
+      {
+       "id": "family.marriage_form.poly",
+       "label": "複数の配偶者",
+       "hint": "順位と、公平さと、部屋割りの問題。"
+      },
+      {
+       "id": "family.marriage_form.contract",
+       "label": "期間や条件を決めた契約",
+       "hint": "更新の時期が、近づいている。"
+      },
+      {
+       "id": "family.marriage_form.visit",
+       "label": "別々に暮らす",
+       "hint": "訪ねる夜の数を、周囲が数えている。"
+      },
+      {
+       "id": "family.marriage_form.group",
+       "label": "家どうしの結びつき",
+       "hint": "相手が代わっても、約束は続く。"
+      },
+      {
+       "id": "family.marriage_form.soul",
+       "label": "運命や術で決まる相手",
+       "hint": "決められた相手を、好きになれるとは限らない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "family.marriage_choice",
+     "label": "相手の決まり方",
+     "type": "multi",
+     "density": 2,
+     "question": "誰の意思で決まるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.marriage_choice.love",
+       "label": "本人どうし",
+       "hint": "反対されることから、話が始まる。"
+      },
+      {
+       "id": "family.marriage_choice.family",
+       "label": "家が決める",
+       "hint": "本人が最後に知る。"
+      },
+      {
+       "id": "family.marriage_choice.broker",
+       "label": "仲人・紹介所",
+       "hint": "良い所だけを、上手に話す人。"
+      },
+      {
+       "id": "family.marriage_choice.status",
+       "label": "身分の範囲で",
+       "hint": "選べる相手の一覧がある。"
+      },
+      {
+       "id": "family.marriage_choice.state",
+       "label": "国や組織の割り当て",
+       "hint": "適性の数字が、並んでいる。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "family.marriage_who",
+     "label": "結婚できる範囲",
+     "type": "text",
+     "density": 2,
+     "question": "同性、異種族、異なる身分や信仰、近い親族など。どこまで認められるか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "family.wedding",
+     "label": "婚礼",
+     "type": "longtext",
+     "density": 2,
+     "question": "誰が集まり、何を交わし、何を食べるか。費用は誰が出すか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "family.bride_wealth",
+     "label": "婚姻に伴う財産",
+     "type": "multi",
+     "density": 3,
+     "question": "結婚で動く物やお金。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.bride_wealth.dowry",
+       "label": "持参金・嫁入り道具",
+       "hint": "別れるときに、返す決まりがある。"
+      },
+      {
+       "id": "family.bride_wealth.bride",
+       "label": "相手の家へ贈る",
+       "hint": "働いて返す婿がいる。"
+      },
+      {
+       "id": "family.bride_wealth.shared",
+       "label": "二人の共有になる",
+       "hint": "名義の欄で、もめる。"
+      },
+      {
+       "id": "family.bride_wealth.separate",
+       "label": "別々に保つ",
+       "hint": "机の引き出しに、鍵がある。"
+      }
+     ]
+    },
+    {
+     "id": "family.divorce",
+     "label": "別れ",
+     "type": "single",
+     "density": 2,
+     "question": "婚姻を、終わらせられるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.divorce.free",
+       "label": "届け出るだけ",
+       "hint": "翌日も、同じ市場で会う。"
+      },
+      {
+       "id": "family.divorce.reason",
+       "label": "理由と許可が必要",
+       "hint": "隣人が証言に呼ばれる。"
+      },
+      {
+       "id": "family.divorce.one",
+       "label": "片方からしか言い出せない",
+       "hint": "言わせるための、駆け引きがある。"
+      },
+      {
+       "id": "family.divorce.none",
+       "label": "認められない",
+       "hint": "家の中に、線を引いて暮らす。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "family.children",
+   "label": "子どもと養育",
+   "fields": [
+    {
+     "id": "family.care",
+     "label": "子育ての担い手",
+     "type": "multi",
+     "density": 1,
+     "question": "日中、子どもは誰と過ごすか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.care.parents",
+       "label": "親",
+       "hint": "仕事と両立する工夫が、話の種になる。"
+      },
+      {
+       "id": "family.care.grand",
+       "label": "祖父母や親族",
+       "hint": "昔の決まりで、育てられる。"
+      },
+      {
+       "id": "family.care.community",
+       "label": "地域や共同体",
+       "hint": "叱ってくれる他人がいる。"
+      },
+      {
+       "id": "family.care.nurse",
+       "label": "乳母・使用人",
+       "hint": "実の親より、懐いている。"
+      },
+      {
+       "id": "family.care.school",
+       "label": "施設や寮",
+       "hint": "休暇の前日の、落ち着かなさ。"
+      },
+      {
+       "id": "family.care.older",
+       "label": "年上のきょうだい",
+       "hint": "自分の子ども時代が、短い。"
+      },
+      {
+       "id": "family.care.machine",
+       "label": "機械や使い魔",
+       "hint": "寝かしつけの声が、親の声に似せてある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "family.child_view",
+     "label": "子どもの立場",
+     "type": "single",
+     "density": 2,
+     "question": "社会が、子どもをどう見ているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.child_view.protect",
+       "label": "守られる存在",
+       "hint": "してはいけないことの一覧が長い。"
+      },
+      {
+       "id": "family.child_view.worker",
+       "label": "小さな働き手",
+       "hint": "道具が、手の大きさに合わせてある。"
+      },
+      {
+       "id": "family.child_view.heir",
+       "label": "家を継ぐ者",
+       "hint": "誕生の順番で、部屋の位置が違う。"
+      },
+      {
+       "id": "family.child_view.treasure",
+       "label": "数が少なく貴重",
+       "hint": "どこへ行っても、大人の目がある。"
+      },
+      {
+       "id": "family.child_view.small_adult",
+       "label": "大人と同じ扱い",
+       "hint": "罰も、大人と同じ。"
+      }
+     ]
+    },
+    {
+     "id": "family.naming_child",
+     "label": "名付けの習慣",
+     "type": "text",
+     "density": 2,
+     "question": "誰が、いつ付けるか。幼名や秘密の名があるか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "family.adoption",
+     "label": "養子や後見",
+     "type": "multi",
+     "density": 2,
+     "question": "血のつながらない子を、迎える理由。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.adoption.heir",
+       "label": "家を継がせる",
+       "hint": "優秀さで選ばれた子の、重圧。"
+      },
+      {
+       "id": "family.adoption.orphan",
+       "label": "親を失った子",
+       "hint": "もとの名前を、使うかどうか。"
+      },
+      {
+       "id": "family.adoption.alliance",
+       "label": "家どうしの約束",
+       "hint": "人質と呼ばないのが、礼儀。"
+      },
+      {
+       "id": "family.adoption.talent",
+       "label": "才能を見込んで",
+       "hint": "力を失ったら、どうなるのか。"
+      }
+     ]
+    },
+    {
+     "id": "family.coming_age",
+     "label": "成人の迎え方",
+     "type": "multi",
+     "density": 1,
+     "question": "大人と認められる、境目。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.coming_age.age",
+       "label": "年齢で自動的に",
+       "hint": "前日まで、許されなかったこと。"
+      },
+      {
+       "id": "family.coming_age.rite",
+       "label": "儀式を受ける",
+       "hint": "泣かなかったことに、なっている。"
+      },
+      {
+       "id": "family.coming_age.trial",
+       "label": "試験や狩り",
+       "hint": "不合格の者の、行き先。"
+      },
+      {
+       "id": "family.coming_age.work",
+       "label": "仕事に就く",
+       "hint": "最初の給料の使い道を、皆が尋ねる。"
+      },
+      {
+       "id": "family.coming_age.marriage",
+       "label": "結婚する",
+       "hint": "独り身は、いつまでも子ども扱い。"
+      },
+      {
+       "id": "family.coming_age.body",
+       "label": "体の変化",
+       "hint": "本人の心の準備は、待たれない。"
+      }
+     ]
+    },
+    {
+     "id": "family.adult_age",
+     "label": "成人年齢",
+     "type": "number",
+     "density": 1,
+     "question": "種族や国で違う場合は、適用範囲を分けて設定する。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "unit": "歳"
+    }
+   ]
+  },
+  {
+   "id": "family.inheritance",
+   "label": "老いと相続",
+   "fields": [
+    {
+     "id": "family.inherit",
+     "label": "相続のしかた",
+     "type": "single",
+     "density": 1,
+     "question": "家や財産を、誰が受け継ぐか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.inherit.eldest",
+       "label": "長子がまとめて継ぐ",
+       "hint": "下の子は、家を出る前提で育つ。"
+      },
+      {
+       "id": "family.inherit.youngest",
+       "label": "末子が継ぐ",
+       "hint": "最後まで家に残った者の、権利と負担。"
+      },
+      {
+       "id": "family.inherit.divide",
+       "label": "分けて継ぐ",
+       "hint": "畑が、代ごとに細くなる。"
+      },
+      {
+       "id": "family.inherit.choose",
+       "label": "指名した者が継ぐ",
+       "hint": "遺言の日付が、問題になる。"
+      },
+      {
+       "id": "family.inherit.gender",
+       "label": "特定の性だけが継ぐ",
+       "hint": "継げない者の、結婚が急がれる。"
+      },
+      {
+       "id": "family.inherit.any",
+       "label": "性別を問わず継ぐ",
+       "hint": "昔の決まりを、持ち出す親族がいる。"
+      },
+      {
+       "id": "family.inherit.return",
+       "label": "共同体や領主に返す",
+       "hint": "使っていた家も、空けることになる。"
+      }
+     ]
+    },
+    {
+     "id": "family.inherit_what",
+     "label": "受け継がれるもの",
+     "type": "multi",
+     "density": 3,
+     "question": "財産のほかに、何が渡されるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.inherit_what.title",
+       "label": "身分や称号",
+       "hint": "同じ名を、何代も名乗る。"
+      },
+      {
+       "id": "family.inherit_what.debt",
+       "label": "借り",
+       "hint": "断る方法を、知らされていない。"
+      },
+      {
+       "id": "family.inherit_what.skill",
+       "label": "技や秘伝",
+       "hint": "紙には書いていない。"
+      },
+      {
+       "id": "family.inherit_what.duty",
+       "label": "役目",
+       "hint": "選ばなかった仕事を、上手にこなす。"
+      },
+      {
+       "id": "family.inherit_what.grudge",
+       "label": "恨みや約束",
+       "hint": "理由を、誰も覚えていない。"
+      },
+      {
+       "id": "family.inherit_what.power",
+       "label": "特別な力",
+       "hint": "渡した側は、ただの老人になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "family.elder",
+     "label": "老いた人の暮らし",
+     "type": "multi",
+     "density": 2,
+     "question": "働けなくなった後の居場所。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.elder.family",
+       "label": "家族と暮らす",
+       "hint": "面倒を見る人が、一人に偏る。"
+      },
+      {
+       "id": "family.elder.respect",
+       "label": "助言役として敬われる",
+       "hint": "若い者は、その場でだけ頷く。"
+      },
+      {
+       "id": "family.elder.work",
+       "label": "最後まで働く",
+       "hint": "座ったままできる仕事が、残してある。"
+      },
+      {
+       "id": "family.elder.home",
+       "label": "施設で暮らす",
+       "hint": "面会の回数を、互いに知っている。"
+      },
+      {
+       "id": "family.elder.alone",
+       "label": "一人で暮らす",
+       "hint": "毎朝、雨戸が開くかを隣が見ている。"
+      },
+      {
+       "id": "family.elder.leave",
+       "label": "共同体を離れる",
+       "hint": "送り出した側の沈黙。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "family.funeral",
+   "label": "葬送",
+   "fields": [
+    {
+     "id": "family.funeral",
+     "label": "葬り方",
+     "type": "multi",
+     "density": 1,
+     "question": "亡くなった人を、どう送るか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.funeral.cremate",
+       "label": "火葬",
+       "hint": "煙の行方を、目で追う。"
+      },
+      {
+       "id": "family.funeral.bury",
+       "label": "土葬",
+       "hint": "墓の場所に、生前の関係が残る。"
+      },
+      {
+       "id": "family.funeral.water",
+       "label": "水葬・舟で送る",
+       "hint": "流れ着いたときの決まりも、ある。"
+      },
+      {
+       "id": "family.funeral.sky",
+       "label": "鳥や風にゆだねる",
+       "hint": "よその人には、説明しない。"
+      },
+      {
+       "id": "family.funeral.preserve",
+       "label": "体を保存する",
+       "hint": "会いに行ける。それが良いことかは別。"
+      },
+      {
+       "id": "family.funeral.return",
+       "label": "力や素材に還す",
+       "hint": "身近な道具の中に、いる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "family.funeral.digital",
+       "label": "記録を残す",
+       "hint": "話しかければ、返事をする。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "family.mourning",
+     "label": "喪の過ごし方",
+     "type": "text",
+     "density": 2,
+     "question": "期間、服、食べ物、してはいけないこと。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    },
+    {
+     "id": "family.memorial",
+     "label": "故人のしのび方",
+     "type": "multi",
+     "density": 3,
+     "question": "亡くなった後も続く、つながり。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "family.memorial.grave",
+       "label": "墓に参る",
+       "hint": "草の伸び方で、誰も来ていないと分かる。"
+      },
+      {
+       "id": "family.memorial.home",
+       "label": "家で祀る",
+       "hint": "一番先に、よそったご飯。"
+      },
+      {
+       "id": "family.memorial.day",
+       "label": "決まった日に集まる",
+       "hint": "笑い話になるまでの、年数。"
+      },
+      {
+       "id": "family.memorial.name",
+       "label": "名を継ぐ",
+       "hint": "呼ばれるたびに、二人分の返事をする。"
+      },
+      {
+       "id": "family.memorial.silence",
+       "label": "名を口にしない",
+       "hint": "話題がそこへ近づくと、皆が立ち上がる。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

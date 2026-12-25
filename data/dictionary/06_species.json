@@ -1,0 +1,1495 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "species",
+ "no": "06",
+ "label": "種族・人口",
+ "subcategories": [
+  {
+   "id": "species.composition",
+   "label": "種族の構成",
+   "fields": [
+    {
+     "id": "species.composition",
+     "label": "知的な種族の構成",
+     "type": "single",
+     "density": 1,
+     "question": "世界や地域に、どんな存在が暮らすか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.composition.human_only",
+       "label": "人間だけ",
+       "hint": "違いは文化・立場・個人の側に置かれる。"
+      },
+      {
+       "id": "species.composition.human_major",
+       "label": "人間が多数派",
+       "hint": "制度も椅子の高さも、人間に合わせてある。"
+      },
+      {
+       "id": "species.composition.mixed",
+       "label": "複数種族が並び立つ",
+       "hint": "公共の設備と法律に、折り合いの跡が見える。"
+      },
+      {
+       "id": "species.composition.nonhuman",
+       "label": "人間がいない",
+       "hint": "当たり前の基準を、最初から置き直せる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.composition.human_minor",
+       "label": "人間が少数派",
+       "hint": "人間であることが、珍しさや不利になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.living",
+     "label": "住み分け",
+     "type": "single",
+     "density": 2,
+     "question": "種族が違う人々の、日常の距離。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.living.together",
+       "label": "同じ街区に混ざる",
+       "hint": "結婚も喧嘩も、隣人として起こる。"
+      },
+      {
+       "id": "species.living.district",
+       "label": "種族ごとの街区",
+       "hint": "守るための街区が、閉じ込める街区にもなる。"
+      },
+      {
+       "id": "species.living.territory",
+       "label": "領域ごとに分かれる",
+       "hint": "会うのは市場か戦場だけ。"
+      },
+      {
+       "id": "species.living.role",
+       "label": "仕事で分かれる",
+       "hint": "同じ場所にいても、会話は業務だけ。"
+      },
+      {
+       "id": "species.living.hidden",
+       "label": "人の社会に隠れて暮らす",
+       "hint": "見抜いた者が、どう振る舞うかで物語が動く。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.trend",
+     "label": "人口の動き",
+     "type": "single",
+     "density": 2,
+     "question": "増えているか、減っているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.trend.growing",
+       "label": "増えている",
+       "hint": "住まいと仕事の奪い合いが始まる。"
+      },
+      {
+       "id": "species.trend.stable",
+       "label": "おおむね一定",
+       "hint": "土地や役職の空きが、代替わりでしか出ない。"
+      },
+      {
+       "id": "species.trend.shrinking",
+       "label": "減っている",
+       "hint": "学校が閉じ、祭りの担ぎ手が足りない。"
+      },
+      {
+       "id": "species.trend.uneven",
+       "label": "若い層か老いた層に偏る",
+       "hint": "戦争や疫病の年が、人口の形に残っている。"
+      },
+      {
+       "id": "species.trend.migrating",
+       "label": "移り住む人が多い",
+       "hint": "出身地の言葉と、子どもの言葉が違う。"
+      }
+     ]
+    },
+    {
+     "id": "species.mixed_status",
+     "label": "混血・複数の出自への扱い",
+     "type": "single",
+     "density": 2,
+     "question": "複数の種族や文化に属する人が、社会でどう扱われるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.mixed_status.common",
+       "label": "ありふれている",
+       "hint": "特に呼び名がない。"
+      },
+      {
+       "id": "species.mixed_status.rare",
+       "label": "珍しい",
+       "hint": "善意の質問攻めに、本人が疲れている。"
+      },
+      {
+       "id": "species.mixed_status.choose",
+       "label": "どちらかに属すことを求められる",
+       "hint": "書類の欄が一つしかない。"
+      },
+      {
+       "id": "species.mixed_status.excluded",
+       "label": "どちらからも外される",
+       "hint": "同じ境遇の者どうしの集まりが、居場所になる。"
+      },
+      {
+       "id": "species.mixed_status.valued",
+       "label": "つなぎ手として重んじられる",
+       "hint": "通訳や外交の役を、当然のように期待される。"
+      }
+     ]
+    },
+    {
+     "id": "species.innate_class",
+     "label": "生まれつきの社会区分",
+     "type": "text",
+     "density": 3,
+     "question": "種族とは別に、体質や能力で分かれる区分がある世界で使う（第二の性、属性、適合型など）。判定の時期・制度・偏見も書ける。",
+     "allowFree": false,
+     "allowAbsent": true,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "species.profile",
+   "label": "種族の基本（種族ごと）",
+   "fields": [
+    {
+     "id": "species.sp_name",
+     "label": "種族名",
+     "type": "text",
+     "density": 1,
+     "question": "本人たちの自称と、他種族からの呼び名を分けてもよい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "naming": "species"
+    },
+    {
+     "id": "species.sp_alias",
+     "label": "別称・呼ばれ方",
+     "type": "table",
+     "density": 2,
+     "question": "敬称、俗称、蔑称、学術名など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "呼び名",
+      "誰が使うか",
+      "響き"
+     ],
+     "entity": "species"
+    },
+    {
+     "id": "species.sp_kind",
+     "label": "存在のあり方",
+     "type": "single",
+     "density": 1,
+     "question": "生物としての位置づけ。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_kind.organic",
+       "label": "生き物",
+       "hint": "生まれ、食べ、老いる。"
+      },
+      {
+       "id": "species.sp_kind.long",
+       "label": "長く生きる生き物",
+       "hint": "歴史を、自分の記憶として語る。"
+      },
+      {
+       "id": "species.sp_kind.shifting",
+       "label": "姿を変える生き物",
+       "hint": "どの姿が本当か、という質問を嫌がる者もいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_kind.spirit",
+       "label": "霊的な存在",
+       "hint": "体は借り物か、力の濃淡でできている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_kind.undead",
+       "label": "死後も活動する存在",
+       "hint": "相続や婚姻が、死で終わるかどうかが問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_kind.made",
+       "label": "作られた存在",
+       "hint": "製造者・所有者・本人の権利が衝突する。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_kind.collective",
+       "label": "集合して一つの意識をもつ",
+       "hint": "個人という言葉が通じない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_kind.divine",
+       "label": "神格に近い存在",
+       "hint": "信じる者の数が、存在の強さに関わることもある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_look",
+     "label": "外見の特徴",
+     "type": "multi",
+     "density": 1,
+     "question": "種族全体に共通する特徴。個体差は自由記入へ。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_look.humanlike",
+       "label": "ほぼ人間と同じ",
+       "hint": "見た目で分からないことが、安全にも疑いにもなる。"
+      },
+      {
+       "id": "species.sp_look.ears",
+       "label": "耳の形が違う",
+       "hint": "帽子や髪型の文化が発達する。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_look.horns",
+       "label": "角がある",
+       "hint": "寝具、戸口、帽子がすべて角に合わせてある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_look.tail",
+       "label": "尾がある",
+       "hint": "感情が隠せず、交渉では不利になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_look.wings",
+       "label": "翼がある",
+       "hint": "服の背と、椅子の背もたれが違う。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_look.fur",
+       "label": "毛並みがある",
+       "hint": "季節の生え替わりが、掃除の季節になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_look.scales",
+       "label": "鱗がある",
+       "hint": "脱皮や手入れが、身だしなみに入る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_look.fins",
+       "label": "ひれ・えらがある",
+       "hint": "乾燥が大敵で、水場の近さが住まいの条件。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_look.plant",
+       "label": "植物の部分がある",
+       "hint": "花や葉の状態が、体調を示す。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_look.metal",
+       "label": "金属や機械の体",
+       "hint": "部品の年代で、世代が分かる。",
+       "modes": [
+        "sf",
+        "fantasy"
+       ]
+      },
+      {
+       "id": "species.sp_look.translucent",
+       "label": "体が透ける・光る",
+       "hint": "隠れるのが苦手か、得意かのどちらか。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_look.nonhuman",
+       "label": "人の形をしていない",
+       "hint": "道具も椅子も握手も、作法から違う。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_size",
+     "label": "体の大きさ",
+     "type": "single",
+     "density": 1,
+     "question": "人間を基準にした目安。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_size.tiny",
+       "label": "手のひらほど",
+       "hint": "猫も雨粒も脅威になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_size.small",
+       "label": "人間の子どもほど",
+       "hint": "年齢を誤解されることに慣れている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_size.same",
+       "label": "人間と同じくらい",
+       "hint": "同じ家具が使える。"
+      },
+      {
+       "id": "species.sp_size.large",
+       "label": "人間より一回り大きい",
+       "hint": "宿の寝台が、いつも足りない。"
+      },
+      {
+       "id": "species.sp_size.giant",
+       "label": "家ほどもある",
+       "hint": "街に入る道が決められている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_size.varied",
+       "label": "個体差が大きい",
+       "hint": "平均を語ることに意味がない。"
+      }
+     ]
+    },
+    {
+     "id": "species.sp_individual",
+     "label": "個体差・例外",
+     "type": "longtext",
+     "density": 3,
+     "question": "「この種族らしくない」と言われる者は、どんな違いをもつか。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species"
+    }
+   ]
+  },
+  {
+   "id": "species.life",
+   "label": "寿命と生まれ方（種族ごと）",
+   "fields": [
+    {
+     "id": "species.sp_lifespan",
+     "label": "寿命",
+     "type": "single",
+     "density": 1,
+     "question": "相続、教育、友情の長さに影響する。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_lifespan.short",
+       "label": "人間より短い",
+       "hint": "一年の重みが違い、約束の期限も短い。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_lifespan.human",
+       "label": "人間と同じくらい",
+       "hint": "世代の感覚が共有できる。"
+      },
+      {
+       "id": "species.sp_lifespan.long",
+       "label": "数百年",
+       "hint": "友人を見送ることに慣れるか、慣れないか。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_lifespan.very_long",
+       "label": "千年以上",
+       "hint": "国の始まりを、見てきた者がいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_lifespan.ageless",
+       "label": "老いないが死ぬことはある",
+       "hint": "事故と争いだけが死因になるので、臆病か大胆に分かれる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_lifespan.immortal",
+       "label": "死なない",
+       "hint": "終わらないことが、罰にもなる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_lifespan.maintained",
+       "label": "手入れしだい",
+       "hint": "部品や魔力の供給を、誰が握るか。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_years",
+     "label": "平均寿命の目安",
+     "type": "number",
+     "density": 3,
+     "question": "数字を決めておくと、年表や成人年齢との照合ができる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "unit": "年"
+    },
+    {
+     "id": "species.sp_growth",
+     "label": "成長のしかた",
+     "type": "single",
+     "density": 2,
+     "question": "子ども時代の長さ。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_growth.human",
+       "label": "人間と同じ速さ",
+       "hint": "学校を一緒に進級できる。"
+      },
+      {
+       "id": "species.sp_growth.fast",
+       "label": "早く大人になる",
+       "hint": "人間の数年で、教える側に回る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_growth.slow",
+       "label": "ゆっくり育つ",
+       "hint": "同い年の人間が、親の年齢になっている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_growth.stop",
+       "label": "成人後に見た目が止まる",
+       "hint": "年齢を尋ねることの意味が変わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_growth.stage",
+       "label": "段階的に姿が変わる",
+       "hint": "変態や羽化の前後で、名前を変える文化もある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_growth.born_adult",
+       "label": "最初から完成している",
+       "hint": "知識はあるが、経験がない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_adult",
+     "label": "成人とみなす年齢",
+     "type": "number",
+     "density": 2,
+     "question": "身体の成熟と、法の上の成人を分けて考える。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "unit": "歳"
+    },
+    {
+     "id": "species.sp_birth",
+     "label": "生まれ方",
+     "type": "single",
+     "density": 2,
+     "question": "家族の形に直結する。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_birth.live",
+       "label": "親から生まれる",
+       "hint": "人間に近い家族の形になりやすい。"
+      },
+      {
+       "id": "species.sp_birth.egg",
+       "label": "卵から生まれる",
+       "hint": "卵を守る期間が、親の仕事と衝突する。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_birth.split",
+       "label": "分かれて増える",
+       "hint": "どちらが元か、という問いが成り立たない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_birth.made",
+       "label": "作られる",
+       "hint": "作る資格と、作られる理由が問われる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_birth.nature",
+       "label": "自然の中から生じる",
+       "hint": "親がいないので、名付けた者が身内になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_birth.converted",
+       "label": "他種族から変わる",
+       "hint": "元の家族との関係が残る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_birth.unknown",
+       "label": "本人たちも知らない",
+       "hint": "調べようとする者が、嫌われる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_fertility",
+     "label": "増えやすさ",
+     "type": "single",
+     "density": 3,
+     "question": "人口と、子どもの扱われ方に影響する。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_fertility.high",
+       "label": "増えやすい",
+       "hint": "若者が余り、外へ出ていく。"
+      },
+      {
+       "id": "species.sp_fertility.normal",
+       "label": "人間と同程度",
+       "hint": "特別な制度はいらない。"
+      },
+      {
+       "id": "species.sp_fertility.low",
+       "label": "生まれにくい",
+       "hint": "子どもは一族全体で育てられ、期待も重い。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_fertility.none",
+       "label": "増えない",
+       "hint": "今いる者が最後という自覚がある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_hybrid",
+     "label": "他種族との子",
+     "type": "single",
+     "density": 2,
+     "question": "生まれるかどうかと、社会の受け止め方は別。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_hybrid.possible",
+       "label": "生まれる",
+       "hint": "特徴の出方は、きょうだいでも違う。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_hybrid.rare",
+       "label": "まれに生まれる",
+       "hint": "医師も前例を探すところから始まる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_hybrid.kin_only",
+       "label": "近い種族とだけ",
+       "hint": "どこまでが近いかが、学説で揺れる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_hybrid.aided",
+       "label": "術や技術の助けが要る",
+       "hint": "費用と倫理の審査がある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_hybrid.impossible",
+       "label": "生まれない",
+       "hint": "それでも家族になる方法は、いくつもある。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "species.environment",
+   "label": "住む場所と体の条件（種族ごと）",
+   "fields": [
+    {
+     "id": "species.sp_habitat",
+     "label": "暮らしやすい環境",
+     "type": "multi",
+     "density": 1,
+     "question": "好みではなく、体に合う場所。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_habitat.city",
+       "label": "街なか",
+       "hint": "どの種族よりも、人の多い場所に慣れている。"
+      },
+      {
+       "id": "species.sp_habitat.forest",
+       "label": "森",
+       "hint": "木を切る量に、独自の取り決めがある。"
+      },
+      {
+       "id": "species.sp_habitat.mountain",
+       "label": "山・高地",
+       "hint": "平地では息が重く感じる。"
+      },
+      {
+       "id": "species.sp_habitat.under",
+       "label": "地下",
+       "hint": "まぶしさが苦手で、時刻は鐘で知る。"
+      },
+      {
+       "id": "species.sp_habitat.water",
+       "label": "水中・水辺",
+       "hint": "水から離れられる時間に限りがある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_habitat.sky",
+       "label": "空・高所",
+       "hint": "床が地面に近いと落ち着かない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_habitat.cold",
+       "label": "寒冷地",
+       "hint": "夏は氷室で働きたがる。"
+      },
+      {
+       "id": "species.sp_habitat.hot",
+       "label": "高温の地",
+       "hint": "冬の間、動きが鈍る。"
+      },
+      {
+       "id": "species.sp_habitat.other",
+       "label": "異界や特殊な場所",
+       "hint": "この世界にいること自体が、負担になっている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_habitat.any",
+       "label": "場所を選ばない",
+       "hint": "どこにでもいて、どこでもよそ者。"
+      }
+     ]
+    },
+    {
+     "id": "species.sp_population",
+     "label": "人口と珍しさ",
+     "type": "single",
+     "density": 1,
+     "question": "出会う頻度の目安。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_population.majority",
+       "label": "最も多い",
+       "hint": "制度の標準とされる。"
+      },
+      {
+       "id": "species.sp_population.common",
+       "label": "よく見かける",
+       "hint": "街の店や学校に、ふつうにいる。"
+      },
+      {
+       "id": "species.sp_population.minority",
+       "label": "少数",
+       "hint": "会えば互いに会釈する。"
+      },
+      {
+       "id": "species.sp_population.rare",
+       "label": "めったに会わない",
+       "hint": "噂と本人像の差が大きい。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_population.few",
+       "label": "数えるほど",
+       "hint": "全員の名が知られている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_population.unknown",
+       "label": "実数が分からない",
+       "hint": "数えられることを避けている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_food",
+     "label": "食べるもの",
+     "type": "multi",
+     "density": 2,
+     "question": "同じ食卓につけるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_food.omnivore",
+       "label": "人間と同じ",
+       "hint": "好みの差で済む。"
+      },
+      {
+       "id": "species.sp_food.meat",
+       "label": "肉が中心",
+       "hint": "市場で買えない地域では、狩りの許可が要る。"
+      },
+      {
+       "id": "species.sp_food.plant",
+       "label": "植物が中心",
+       "hint": "宴会で食べるものがないことに、慣れている。"
+      },
+      {
+       "id": "species.sp_food.mineral",
+       "label": "鉱物や金属",
+       "hint": "落とした硬貨が、おやつに見える。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_food.light",
+       "label": "光や熱",
+       "hint": "曇りの続く土地では弱る。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_food.energy",
+       "label": "魔力や電力",
+       "hint": "供給元との契約が、命綱になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_food.blood",
+       "label": "血や生気",
+       "hint": "合意のある入手方法が、共存の条件になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_food.none",
+       "label": "食べなくてもよい",
+       "hint": "それでも食卓に座る理由がある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "species.ability",
+   "label": "能力と弱点（種族ごと）",
+   "fields": [
+    {
+     "id": "species.sp_body",
+     "label": "身体の強み",
+     "type": "multi",
+     "density": 1,
+     "question": "種族の傾向。すべての個体に当てはまるとは限らない。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_body.strength",
+       "label": "力が強い",
+       "hint": "加減を覚えることが、子どもの最初の課題。"
+      },
+      {
+       "id": "species.sp_body.endurance",
+       "label": "疲れにくい",
+       "hint": "休ませてもらえない働き方に、使われやすい。"
+      },
+      {
+       "id": "species.sp_body.speed",
+       "label": "素早い",
+       "hint": "待つことが苦手とされる。"
+      },
+      {
+       "id": "species.sp_body.sense",
+       "label": "感覚が鋭い",
+       "hint": "市場の匂いや騒音が、つらいことがある。"
+      },
+      {
+       "id": "species.sp_body.night",
+       "label": "夜目が利く",
+       "hint": "昼の仕事では不利になる。"
+      },
+      {
+       "id": "species.sp_body.flight",
+       "label": "飛べる",
+       "hint": "空の関所と、飛行の法律がいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_body.aquatic",
+       "label": "水中で動ける",
+       "hint": "沈んだ物の引き上げを、一手に引き受ける。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_body.heal",
+       "label": "治りが早い",
+       "hint": "痛みがないわけではない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_body.craft",
+       "label": "細かい作業が得意",
+       "hint": "得意と好きは別だと言う者もいる。"
+      },
+      {
+       "id": "species.sp_body.average",
+       "label": "特に目立たない",
+       "hint": "道具と協力で補ってきた歴史がある。"
+      }
+     ]
+    },
+    {
+     "id": "species.sp_power",
+     "label": "特殊な力",
+     "type": "multi",
+     "density": 2,
+     "question": "体系としての設定は「魔法・特殊能力」で。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_power.affinity",
+       "label": "魔法や異能になじみやすい",
+       "hint": "才能のない者が、同族の中で肩身が狭い。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_power.shape",
+       "label": "姿を変える",
+       "hint": "身分証と本人確認が、社会の課題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_power.mind",
+       "label": "心に触れる",
+       "hint": "近くにいる者が、考えを隠す習慣をもつ。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_power.element",
+       "label": "自然の力を扱う",
+       "hint": "感情と天気が、つながって見られる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_power.charm",
+       "label": "人を惹きつける",
+       "hint": "好意が本物か、本人にも分からない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_power.foresee",
+       "label": "先を感じ取る",
+       "hint": "言わなかったことを、後で責められる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_power.link",
+       "label": "仲間とつながる",
+       "hint": "離れていても、痛みが伝わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_weak",
+     "label": "弱点・苦手",
+     "type": "multi",
+     "density": 1,
+     "question": "暮らしの不便として表れるものを選ぶと使いやすい。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_weak.sun",
+       "label": "日光",
+       "hint": "昼の約束ができない。学校も役所も昼に開く。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_weak.dry",
+       "label": "乾燥",
+       "hint": "旅の荷物の大半が水になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_weak.cold",
+       "label": "寒さ",
+       "hint": "冬の仕事を断れるかが、争点になる。"
+      },
+      {
+       "id": "species.sp_weak.heat",
+       "label": "暑さ",
+       "hint": "涼しい部屋の家賃が高い。"
+      },
+      {
+       "id": "species.sp_weak.iron",
+       "label": "特定の金属",
+       "hint": "硬貨や食器の材質が、差別にも配慮にもなる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_weak.holy",
+       "label": "聖なるものや結界",
+       "hint": "建物の入口で足が止まる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_weak.noise",
+       "label": "騒音・強い匂い",
+       "hint": "市場や駅に、長くいられない。"
+      },
+      {
+       "id": "species.sp_weak.dependence",
+       "label": "供給が切れると止まる",
+       "hint": "停電や値上げが、生死に関わる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_weak.name",
+       "label": "名前や契約に縛られる",
+       "hint": "本名を隠す習慣がある。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_weak.sleep",
+       "label": "長い眠りの時期がある",
+       "hint": "眠る間の財産管理が、商売になっている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_need",
+     "label": "生きるための条件",
+     "type": "text",
+     "density": 2,
+     "question": "水、温度、湿度、契約、修理、同族との接触など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species"
+    }
+   ]
+  },
+  {
+   "id": "species.society",
+   "label": "文化と社会（種族ごと）",
+   "fields": [
+    {
+     "id": "species.sp_culture",
+     "label": "文化のまとまり",
+     "type": "single",
+     "density": 1,
+     "question": "種族と文化圏は別。文化圏は別に登録して結びつける。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_culture.diverse",
+       "label": "地域ごとに違う",
+       "hint": "同じ種族というだけで、一括りにされることを嫌う。"
+      },
+      {
+       "id": "species.sp_culture.shared",
+       "label": "共通の習慣がある",
+       "hint": "離れて暮らしても、祭りの日だけは集まる。"
+      },
+      {
+       "id": "species.sp_culture.lost",
+       "label": "多くが失われた",
+       "hint": "年長者の記憶から、復元しようとしている。"
+      },
+      {
+       "id": "species.sp_culture.adopted",
+       "label": "周囲の文化に溶け込む",
+       "hint": "種族の言葉を話せない若者が増えている。"
+      },
+      {
+       "id": "species.sp_culture.hidden",
+       "label": "外には見せない",
+       "hint": "尋ねられると、当たり障りのない答えが返る。"
+      }
+     ]
+    },
+    {
+     "id": "species.sp_values",
+     "label": "大切にされること",
+     "type": "text",
+     "density": 2,
+     "question": "傾向として書き、従わない者もいることを忘れずに。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species"
+    },
+    {
+     "id": "species.sp_language",
+     "label": "言葉",
+     "type": "multi",
+     "density": 2,
+     "question": "会話のしかた。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_language.common",
+       "label": "共通語を話す",
+       "hint": "種族の言葉は、家の中だけに残る。"
+      },
+      {
+       "id": "species.sp_language.own",
+       "label": "固有の言葉がある",
+       "hint": "人間の喉では出せない音が含まれる。"
+      },
+      {
+       "id": "species.sp_language.gesture",
+       "label": "身ぶり・尾・耳で補う",
+       "hint": "言葉だけ訳しても、半分しか伝わらない。"
+      },
+      {
+       "id": "species.sp_language.mind",
+       "label": "声を使わない",
+       "hint": "沈黙が、無視ではなく会話の途中。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_language.song",
+       "label": "歌や音で伝える",
+       "hint": "遠くまで届くので、秘密の話には向かない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "species.sp_naming",
+     "label": "名付け方",
+     "type": "text",
+     "density": 2,
+     "question": "幼名、氏族名、改名の機会など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species"
+    },
+    {
+     "id": "species.sp_faith",
+     "label": "信仰との関わり",
+     "type": "text",
+     "density": 3,
+     "question": "種族全体が一つの信仰をもつとは限らない。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species"
+    },
+    {
+     "id": "species.sp_relation",
+     "label": "他種族との関係",
+     "type": "table",
+     "density": 1,
+     "question": "歴史的な経緯と、個人どうしの例外を分けて書く。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "相手",
+      "関係",
+      "理由",
+      "例外"
+     ],
+     "entity": "species"
+    },
+    {
+     "id": "species.sp_status",
+     "label": "社会での立場",
+     "type": "single",
+     "density": 1,
+     "question": "法の上の扱い。実際の待遇は自由記入で補う。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "species",
+     "axis": "era",
+     "options": [
+      {
+       "id": "species.sp_status.equal",
+       "label": "同じ権利をもつ",
+       "hint": "守られているかは、別の問題。"
+      },
+      {
+       "id": "species.sp_status.limited",
+       "label": "一部が制限される",
+       "hint": "就ける仕事や住める区画が決まっている。"
+      },
+      {
+       "id": "species.sp_status.protected",
+       "label": "保護の対象",
+       "hint": "守られることが、行動の制限を伴う。"
+      },
+      {
+       "id": "species.sp_status.separate",
+       "label": "自治をもつ",
+       "hint": "自分たちの法と裁きがある。"
+      },
+      {
+       "id": "species.sp_status.property",
+       "label": "所有物とみなされる",
+       "hint": "権利を求める運動か、逃亡が物語になる。"
+      },
+      {
+       "id": "species.sp_status.hostile",
+       "label": "敵とみなされる",
+       "hint": "戦争が終わっても、法が残っている。",
+       "modes": [
+        "alt_real",
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "species.sp_status.unrecognized",
+       "label": "存在を認められていない",
+       "hint": "統計にも法律にも載っていない。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

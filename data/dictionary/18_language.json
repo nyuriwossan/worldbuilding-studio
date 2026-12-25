@@ -1,0 +1,526 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "language",
+ "no": "18",
+ "label": "言語・命名",
+ "subcategories": [
+  {
+   "id": "language.spoken",
+   "label": "話し言葉",
+   "fields": [
+    {
+     "id": "language.situation",
+     "label": "言葉の分布",
+     "type": "single",
+     "density": 1,
+     "question": "どこまで言葉が通じるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "language.situation.one",
+       "label": "どこでも通じる",
+       "hint": "訛りだけが、出身を示す。"
+      },
+      {
+       "id": "language.situation.common",
+       "label": "共通語と地元の言葉",
+       "hint": "怒ったときに、地元の言葉が出る。"
+      },
+      {
+       "id": "language.situation.many",
+       "label": "複数の言語が並ぶ",
+       "hint": "看板も役所も、二つ三つの言葉で書く。"
+      },
+      {
+       "id": "language.situation.class",
+       "label": "身分で言葉が違う",
+       "hint": "使用人は、両方話せる。"
+      },
+      {
+       "id": "language.situation.barrier",
+       "label": "通じない相手がいる",
+       "hint": "最初に覚えるのは、数と、謝る言葉。"
+      }
+     ]
+    },
+    {
+     "id": "language.translator",
+     "label": "通訳と翻訳",
+     "type": "multi",
+     "density": 2,
+     "question": "言葉の間を、誰がつなぐか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "language.translator.person",
+       "label": "通訳者",
+       "hint": "訳さなかった一言が、ある。"
+      },
+      {
+       "id": "language.translator.child",
+       "label": "両方で育った子",
+       "hint": "大人の話を、早く知りすぎる。"
+      },
+      {
+       "id": "language.translator.book",
+       "label": "辞書や会話帳",
+       "hint": "百年前の言い回しで、話してしまう。"
+      },
+      {
+       "id": "language.translator.device",
+       "label": "翻訳の機械",
+       "hint": "冗談だけが、訳せない。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "language.translator.magic",
+       "label": "術で通じる",
+       "hint": "言葉は分かるのに、意味が分からない。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "language.special",
+     "label": "特別な言葉",
+     "type": "multi",
+     "density": 2,
+     "question": "日常語とは別に、使われる言葉。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "language.special.ancient",
+       "label": "古い言葉",
+       "hint": "儀式と法律にだけ、残っている。"
+      },
+      {
+       "id": "language.special.magic",
+       "label": "力をもつ言葉",
+       "hint": "正しく発音できる者が、減っている。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "language.special.sign",
+       "label": "手話",
+       "hint": "声の代わりではなく、語彙も文法もある一つの言語。"
+      },
+      {
+       "id": "language.special.signal",
+       "label": "合図・身ぶり",
+       "hint": "静かな場所と、騒がしい場所で育つ。"
+      },
+      {
+       "id": "language.special.trade",
+       "label": "商売の隠語",
+       "hint": "値段を、客の前で相談できる。"
+      },
+      {
+       "id": "language.special.criminal",
+       "label": "裏社会の言葉",
+       "hint": "知っていること自体が、疑いを招く。"
+      },
+      {
+       "id": "language.special.species",
+       "label": "種族の言葉",
+       "hint": "出せない音を、省いて呼ばれる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "language.special.youth",
+       "label": "若者言葉・俗語",
+       "hint": "大人が使い始めると、すたれる。"
+      }
+     ]
+    },
+    {
+     "id": "language.swear",
+     "label": "挨拶・誓い・罵り",
+     "type": "table",
+     "density": 1,
+     "question": "「こんにちは」「乾杯」「くそ」にあたる言い方。信仰や地理から作ると、世界の色が出る。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "場面",
+      "言い回し",
+      "意味や由来"
+     ]
+    },
+    {
+     "id": "language.honorific",
+     "label": "敬称と呼び方",
+     "type": "table",
+     "density": 1,
+     "question": "王、師、年上、配偶者、見知らぬ人など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "相手",
+      "呼び方",
+      "間違えるとどうなるか"
+     ]
+    },
+    {
+     "id": "language.sound",
+     "label": "響きの傾向",
+     "type": "text",
+     "density": 2,
+     "question": "濁音が多い、母音で終わる、長い名を好むなど。固有名詞の統一感に効く。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true
+    }
+   ]
+  },
+  {
+   "id": "language.writing",
+   "label": "文字と記録",
+   "fields": [
+    {
+     "id": "language.script",
+     "label": "文字のしくみ",
+     "type": "multi",
+     "density": 2,
+     "question": "見た目と、覚えやすさ。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "language.script.sound",
+       "label": "音を表す文字",
+       "hint": "習えばすぐ読めるが、意味は別に覚える。"
+      },
+      {
+       "id": "language.script.meaning",
+       "label": "意味を表す文字",
+       "hint": "言葉が違っても、筆談ができる。"
+      },
+      {
+       "id": "language.script.mixed",
+       "label": "複数の文字を併用",
+       "hint": "どの文字で書くかに、気持ちが出る。"
+      },
+      {
+       "id": "language.script.knot",
+       "label": "結び目・刻み・模様",
+       "hint": "読む指の動きが、美しい。"
+      },
+      {
+       "id": "language.script.sacred",
+       "label": "限られた人だけの文字",
+       "hint": "読めないことが、ありがたさになる。"
+      }
+     ]
+    },
+    {
+     "id": "language.medium",
+     "label": "記録に使うもの",
+     "type": "multi",
+     "density": 2,
+     "question": "書いた物が、どれだけ残るか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "tech",
+     "options": [
+      {
+       "id": "language.medium.memory",
+       "label": "人の記憶と歌",
+       "hint": "継ぐ者が、途絶えかけている。"
+      },
+      {
+       "id": "language.medium.stone",
+       "label": "石・粘土・金属",
+       "hint": "消したいことほど、残る。"
+      },
+      {
+       "id": "language.medium.skin",
+       "label": "皮・木・竹",
+       "hint": "削って、上から書き直した跡。"
+      },
+      {
+       "id": "language.medium.paper",
+       "label": "紙",
+       "hint": "湿気と虫と、火。"
+      },
+      {
+       "id": "language.medium.print",
+       "label": "印刷物",
+       "hint": "誤植のある版が、いちばん高い。",
+       "levels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "language.medium.digital",
+       "label": "電子の記録",
+       "hint": "読む機械のほうが、先になくなる。",
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "language.medium.crystal",
+       "label": "術の記録媒体",
+       "hint": "開くのに、合言葉がいる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "language.naming",
+   "label": "名付けの決まり",
+   "fields": [
+    {
+     "id": "language.person_name",
+     "label": "人名の形",
+     "type": "single",
+     "density": 1,
+     "question": "名前を見て、何が分かるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "language.person_name.given",
+       "label": "名だけ",
+       "hint": "同じ名の人を、あだ名で呼び分ける。"
+      },
+      {
+       "id": "language.person_name.family_first",
+       "label": "家名＋名",
+       "hint": "呼ぶ側との距離で、どちらを使うか変わる。"
+      },
+      {
+       "id": "language.person_name.given_first",
+       "label": "名＋家名",
+       "hint": "結婚で、家名をどうするかの話になる。"
+      },
+      {
+       "id": "language.person_name.parent",
+       "label": "親の名を含む",
+       "hint": "親と縁を切った者の、名乗り方。"
+      },
+      {
+       "id": "language.person_name.place",
+       "label": "出身地や所属を付ける",
+       "hint": "故郷を失った者が、土地の名だけを持っている。"
+      },
+      {
+       "id": "language.person_name.title",
+       "label": "役職や称号が名になる",
+       "hint": "退いた後、何と呼ばれるか。"
+      },
+      {
+       "id": "language.person_name.number",
+       "label": "番号や記号",
+       "hint": "自分で名を付ける場面が、山場になる。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ]
+      },
+      {
+       "id": "language.person_name.long",
+       "label": "いくつも連なる",
+       "hint": "正式な場で、全部読み上げられる。"
+      }
+     ]
+    },
+    {
+     "id": "language.name_life",
+     "label": "名前が変わるとき",
+     "type": "multi",
+     "density": 2,
+     "question": "一生の間の、呼び名の変化。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "language.name_life.child",
+       "label": "幼名から成人の名へ",
+       "hint": "幼名で呼ぶ人が、残り少ない。"
+      },
+      {
+       "id": "language.name_life.marriage",
+       "label": "結婚",
+       "hint": "旧姓で届く手紙。"
+      },
+      {
+       "id": "language.name_life.succession",
+       "label": "名を継ぐ",
+       "hint": "前の人と、比べられる。"
+      },
+      {
+       "id": "language.name_life.faith",
+       "label": "入信・出家",
+       "hint": "元の名は、書類にだけ残る。"
+      },
+      {
+       "id": "language.name_life.crime",
+       "label": "罰や赦し",
+       "hint": "名を奪われた者を、何と呼ぶか。"
+      },
+      {
+       "id": "language.name_life.secret",
+       "label": "真の名を隠す",
+       "hint": "明かした相手の人数を、覚えている。"
+      }
+     ]
+    },
+    {
+     "id": "language.place_name",
+     "label": "地名の付け方",
+     "type": "multi",
+     "density": 2,
+     "question": "地図に並べたとき、同じ土地だと感じられる規則。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "naming": "city",
+     "axis": "era",
+     "options": [
+      {
+       "id": "language.place_name.terrain",
+       "label": "地形や自然から",
+       "hint": "開発で、名前だけが残った。"
+      },
+      {
+       "id": "language.place_name.person",
+       "label": "人の名から",
+       "hint": "政権が変わると、地図も変わる。"
+      },
+      {
+       "id": "language.place_name.faith",
+       "label": "神や聖人から",
+       "hint": "信仰が変わった後も、呼び続ける。"
+      },
+      {
+       "id": "language.place_name.event",
+       "label": "出来事から",
+       "hint": "由来を聞いた旅人が、黙る。"
+      },
+      {
+       "id": "language.place_name.old",
+       "label": "先住の人々の言葉から",
+       "hint": "意味を、今の住民は知らない。"
+      },
+      {
+       "id": "language.place_name.number",
+       "label": "番号や計画名",
+       "hint": "住民が、勝手に愛称を付けた。"
+      }
+     ]
+    },
+    {
+     "id": "language.person_examples",
+     "label": "人名の例",
+     "type": "table",
+     "density": 1,
+     "question": "並べて見て、同じ土地の人に見えるか確かめる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "名",
+      "読み",
+      "性別・印象",
+      "意味や由来"
+     ],
+     "naming": "person"
+    },
+    {
+     "id": "language.house_names",
+     "label": "家名の例",
+     "type": "table",
+     "density": 1,
+     "question": "王家、名門、庶民。格によって響きを変えることもできる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "家名",
+      "読み",
+      "格や立場",
+      "由来"
+     ],
+     "naming": "house"
+    },
+    {
+     "id": "language.terms",
+     "label": "用語集",
+     "type": "table",
+     "density": 1,
+     "question": "作中の独自用語。ロアブックの項目にも使える。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "用語",
+      "読み",
+      "意味",
+      "使う人"
+     ],
+     "naming": "term"
+    },
+    {
+     "id": "language.taboo_name",
+     "label": "呼んではいけない名",
+     "type": "text",
+     "density": 3,
+     "question": "亡くなった人、敵、神。代わりの呼び方も。",
+     "allowFree": false,
+     "allowAbsent": true,
+     "allowUndecided": true
+    }
+   ]
+  }
+ ]
+}

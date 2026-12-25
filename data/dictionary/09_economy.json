@@ -1,0 +1,917 @@
+{
+ "schema": "wbs-dictionary",
+ "version": "0.1.0",
+ "basis": "creative",
+ "id": "economy",
+ "no": "09",
+ "label": "経済・通貨",
+ "subcategories": [
+  {
+   "id": "economy.money",
+   "label": "通貨の全体像",
+   "fields": [
+    {
+     "id": "economy.exchange",
+     "label": "取引のしかた",
+     "type": "multi",
+     "density": 1,
+     "question": "人々は、何と引き換えに物を得るか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.exchange.coin",
+       "label": "お金で買う",
+       "hint": "値段があることで、知らない人とも取引できる。"
+      },
+      {
+       "id": "economy.exchange.barter",
+       "label": "物々交換",
+       "hint": "釣り合いが合わない分を、次の約束で埋める。"
+      },
+      {
+       "id": "economy.exchange.credit",
+       "label": "つけ・掛け売り",
+       "hint": "年に数回の精算日が、一家の山場になる。"
+      },
+      {
+       "id": "economy.exchange.gift",
+       "label": "贈り合い",
+       "hint": "返さないことが、いちばん高くつく。"
+      },
+      {
+       "id": "economy.exchange.ration",
+       "label": "配給・割り当て",
+       "hint": "券の偽造と、列の順番が問題になる。"
+      },
+      {
+       "id": "economy.exchange.labor",
+       "label": "働いて返す",
+       "hint": "技術のある人が、気前よくふるまえる。"
+      }
+     ]
+    },
+    {
+     "id": "economy.money_state",
+     "label": "通貨の統一",
+     "type": "single",
+     "density": 1,
+     "question": "一つの社会に、何種類のお金があるか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.money_state.one",
+       "label": "一種類に統一",
+       "hint": "国の力を、毎日手のひらで確かめている。"
+      },
+      {
+       "id": "economy.money_state.several",
+       "label": "複数が混在",
+       "hint": "両替商が、情勢をいちばん早く知る。"
+      },
+      {
+       "id": "economy.money_state.foreign",
+       "label": "外国の通貨が強い",
+       "hint": "自国の貨幣は、税金を払うためにだけ使う。"
+      },
+      {
+       "id": "economy.money_state.local",
+       "label": "地域や組織ごと",
+       "hint": "街を出ると、ただの板や紙になる。"
+      },
+      {
+       "id": "economy.money_state.chaos",
+       "label": "信用が崩れている",
+       "hint": "朝と夕方で、値段が違う。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economy.currency",
+   "label": "通貨（通貨ごと）",
+   "fields": [
+    {
+     "id": "economy.cu_name",
+     "label": "通貨名",
+     "type": "text",
+     "density": 1,
+     "question": "日常で呼ぶときの略称も決めると、会話に出しやすい。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "currency",
+     "naming": "currency"
+    },
+    {
+     "id": "economy.cu_form",
+     "label": "形",
+     "type": "multi",
+     "density": 1,
+     "question": "何を手渡しているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "currency",
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.cu_form.coin",
+       "label": "金属の硬貨",
+       "hint": "重さと音で、本物か確かめる癖がある。"
+      },
+      {
+       "id": "economy.cu_form.bullion",
+       "label": "地金を量って使う",
+       "hint": "秤を持つ商人が、有利になる。"
+      },
+      {
+       "id": "economy.cu_form.paper",
+       "label": "紙幣",
+       "hint": "発行者への信用が、紙の値打ちになる。",
+       "levels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "economy.cu_form.digital",
+       "label": "電子データ",
+       "hint": "停電の日に、全員が一文なしになる。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "economy.cu_form.crystal",
+       "label": "力を帯びた結晶",
+       "hint": "使えば減る。貯金と燃料が同じもの。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "economy.cu_form.goods",
+       "label": "米・塩・布などの品物",
+       "hint": "腐る、湿る、食べられるお金。"
+      },
+      {
+       "id": "economy.cu_form.token",
+       "label": "札・貝・蓋など",
+       "hint": "作れないこと、集めにくいことが値打ちを支える。"
+      },
+      {
+       "id": "economy.cu_form.ledger",
+       "label": "帳簿の上の数字",
+       "hint": "実物を見た者は、ほとんどいない。"
+      }
+     ]
+    },
+    {
+     "id": "economy.cu_material",
+     "label": "材質・見た目",
+     "type": "text",
+     "density": 2,
+     "question": "刻まれた肖像や図柄から、発行者の主張が読み取れる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "currency"
+    },
+    {
+     "id": "economy.cu_issuer",
+     "label": "発行主体",
+     "type": "single",
+     "density": 1,
+     "question": "誰がこのお金を保証しているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "currency",
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.cu_issuer.state",
+       "label": "国・君主",
+       "hint": "肖像が変わるたびに、治世の交代を知る。"
+      },
+      {
+       "id": "economy.cu_issuer.city",
+       "label": "都市",
+       "hint": "隣の街では、少し割り引かれる。"
+      },
+      {
+       "id": "economy.cu_issuer.bank",
+       "label": "銀行・商会",
+       "hint": "取り付け騒ぎの噂が、いちばん怖い。"
+      },
+      {
+       "id": "economy.cu_issuer.temple",
+       "label": "宗教組織",
+       "hint": "偽造が、罰当たりとされる。"
+      },
+      {
+       "id": "economy.cu_issuer.company",
+       "label": "企業",
+       "hint": "給料も買い物も同じ会社で、貯金が外に出ない。",
+       "modes": [
+        "alt_real",
+        "sf"
+       ],
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "economy.cu_issuer.none",
+       "label": "発行者がいない",
+       "hint": "珍しさと習慣だけが、値打ちを支えている。"
+      }
+     ]
+    },
+    {
+     "id": "economy.cu_units",
+     "label": "額面と補助単位",
+     "type": "table",
+     "density": 1,
+     "question": "最小単位を1として書くと、換算が自動で計算できる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "単位名",
+      "最小単位のいくつ分",
+      "形・材質",
+      "よく使う場面"
+     ],
+     "entity": "currency"
+    },
+    {
+     "id": "economy.cu_rate",
+     "label": "他の通貨との交換比率",
+     "type": "table",
+     "density": 2,
+     "question": "相場が動く場合は「おおよそ」と書く。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "相手の通貨",
+      "この通貨1に対する量",
+      "両替の手数料",
+      "備考"
+     ],
+     "entity": "currency"
+    },
+    {
+     "id": "economy.cu_rate_type",
+     "label": "相場の動き方",
+     "type": "single",
+     "density": 3,
+     "question": "比率が固定か、変わるか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "currency",
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.cu_rate_type.fixed",
+       "label": "固定",
+       "hint": "公定の比率と、裏通りの比率が違う。"
+      },
+      {
+       "id": "economy.cu_rate_type.float",
+       "label": "日々変わる",
+       "hint": "港の掲示板の前に、人だかりができる。"
+      },
+      {
+       "id": "economy.cu_rate_type.season",
+       "label": "季節や行事で動く",
+       "hint": "収穫の後と、祭りの前で違う。"
+      },
+      {
+       "id": "economy.cu_rate_type.none",
+       "label": "交換できない",
+       "hint": "持ち出しても、記念品にしかならない。"
+      }
+     ]
+    },
+    {
+     "id": "economy.cu_area",
+     "label": "使える範囲",
+     "type": "text",
+     "density": 1,
+     "question": "地域・店・身分。受け取りを断られる場所も。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "entity": "currency"
+    },
+    {
+     "id": "economy.cu_problem",
+     "label": "通貨の問題",
+     "type": "multi",
+     "density": 3,
+     "question": "お金そのものが起こす騒ぎ。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "entity": "currency",
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.cu_problem.fake",
+       "label": "偽造",
+       "hint": "見分け方が、母から子へ伝わっている。"
+      },
+      {
+       "id": "economy.cu_problem.debase",
+       "label": "質を落とした改鋳",
+       "hint": "古い硬貨が、引き出しに隠される。"
+      },
+      {
+       "id": "economy.cu_problem.short",
+       "label": "小銭が足りない",
+       "hint": "釣りの代わりに、飴や借用書が渡される。"
+      },
+      {
+       "id": "economy.cu_problem.inflation",
+       "label": "値上がり",
+       "hint": "給料は、もらった日に使い切る。"
+      },
+      {
+       "id": "economy.cu_problem.hoard",
+       "label": "溜め込まれて出回らない",
+       "hint": "金持ちほど、支払いが遅い。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economy.living",
+   "label": "物価と賃金",
+   "fields": [
+    {
+     "id": "economy.prices",
+     "label": "物価表",
+     "type": "table",
+     "density": 1,
+     "question": "パンや米、食堂の食事、宿代、服、運賃、薬代など。通貨を登録すると日給との比率を表示できる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "品目",
+      "価格",
+      "単位",
+      "品質・場所",
+      "備考"
+     ]
+    },
+    {
+     "id": "economy.wages",
+     "label": "賃金表",
+     "type": "table",
+     "density": 1,
+     "question": "日給・月給・年俸。食事や住まいが付くかも書く。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "仕事",
+      "金額",
+      "期間",
+      "現物の支給",
+      "備考"
+     ]
+    },
+    {
+     "id": "economy.food_share",
+     "label": "暮らしに占める食費",
+     "type": "single",
+     "density": 2,
+     "question": "家計の余裕を、ひとことで表す。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.food_share.most",
+       "label": "収入のほとんど",
+       "hint": "値上がりが、そのまま飢えにつながる。"
+      },
+      {
+       "id": "economy.food_share.half",
+       "label": "半分ほど",
+       "hint": "服を新調するのは、特別な年だけ。"
+      },
+      {
+       "id": "economy.food_share.some",
+       "label": "三割以下",
+       "hint": "選んで食べる余裕がある。"
+      },
+      {
+       "id": "economy.food_share.little",
+       "label": "わずか",
+       "hint": "食べることが、趣味や体面になる。"
+      }
+     ]
+    },
+    {
+     "id": "economy.living_tiers",
+     "label": "暮らし向きの段階",
+     "type": "table",
+     "density": 3,
+     "question": "困窮・質素・人並み・裕福など。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "段階",
+      "一日の費用",
+      "住まい",
+      "食事",
+      "体面"
+     ]
+    },
+    {
+     "id": "economy.price_gap",
+     "label": "値段の差",
+     "type": "multi",
+     "density": 2,
+     "question": "同じ物の値段が、変わる理由。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.price_gap.place",
+       "label": "都市と田舎",
+       "hint": "送り賃と、店の家賃が上乗せされる。"
+      },
+      {
+       "id": "economy.price_gap.season",
+       "label": "季節",
+       "hint": "冬の野菜を食べられることが、身分の証になる。"
+      },
+      {
+       "id": "economy.price_gap.person",
+       "label": "相手を見て決まる",
+       "hint": "よそ者価格と、値切る作法がある。"
+      },
+      {
+       "id": "economy.price_gap.official",
+       "label": "公定価格",
+       "hint": "安いが、棚が空いている。"
+      },
+      {
+       "id": "economy.price_gap.quality",
+       "label": "質と珍しさ",
+       "hint": "同じ名前の品が、十倍違う。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economy.industry",
+   "label": "産業と市場",
+   "fields": [
+    {
+     "id": "economy.industry",
+     "label": "主な産業",
+     "type": "multi",
+     "density": 1,
+     "question": "この地域が、何で食べているか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.industry.farm",
+       "label": "農業",
+       "hint": "天気の話が、挨拶ではなく本題になる。"
+      },
+      {
+       "id": "economy.industry.fish",
+       "label": "漁業・海運",
+       "hint": "家に男手がいない時期が、決まっている。"
+      },
+      {
+       "id": "economy.industry.mine",
+       "label": "鉱業",
+       "hint": "事故の鐘に、町中が手を止める。"
+      },
+      {
+       "id": "economy.industry.craft",
+       "label": "手工業",
+       "hint": "親方の数が、町の格になる。"
+      },
+      {
+       "id": "economy.industry.factory",
+       "label": "工業",
+       "hint": "始業の合図で、町全体が動く。",
+       "levels": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "id": "economy.industry.trade",
+       "label": "商業・仲介",
+       "hint": "作らずに稼ぐことへの、反感と憧れ。"
+      },
+      {
+       "id": "economy.industry.tour",
+       "label": "巡礼・観光",
+       "hint": "よそ行きの顔と、裏の顔がある。"
+      },
+      {
+       "id": "economy.industry.finance",
+       "label": "金融",
+       "hint": "物のない取引が、村の暮らしを左右する。",
+       "levels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "economy.industry.info",
+       "label": "情報・娯楽",
+       "hint": "人気が、値段そのものになる。",
+       "levels": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "economy.industry.hunt",
+       "label": "冒険・討伐・採取",
+       "hint": "危険な仕事に、保険と仲介が付く。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      },
+      {
+       "id": "economy.industry.war",
+       "label": "軍需・傭兵",
+       "hint": "平和になると困る人々がいる。"
+      },
+      {
+       "id": "economy.industry.arcane",
+       "label": "術や道具の供給",
+       "hint": "技術者の引き抜きが、外交問題になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "economy.market",
+     "label": "市場のしくみ",
+     "type": "multi",
+     "density": 2,
+     "question": "どこで、どう売り買いするか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.market.daily",
+       "label": "常設の店や市場",
+       "hint": "顔なじみになると、おまけが付く。"
+      },
+      {
+       "id": "economy.market.periodic",
+       "label": "定期市",
+       "hint": "市の日に合わせて、婚礼も裁判も組まれる。"
+      },
+      {
+       "id": "economy.market.peddler",
+       "label": "行商人",
+       "hint": "品物より、よその話を待たれている。"
+      },
+      {
+       "id": "economy.market.fair",
+       "label": "年に一度の大市",
+       "hint": "一年分の取引と、一年分の騒ぎが集まる。"
+      },
+      {
+       "id": "economy.market.department",
+       "label": "大型店・通信販売",
+       "hint": "試着して、別の店で買う人が出てくる。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "economy.market.black",
+       "label": "闇市",
+       "hint": "禁じられた物と、単に足りない物が並ぶ。"
+      },
+      {
+       "id": "economy.market.auction",
+       "label": "競り",
+       "hint": "値を付ける合図を、間違えると大変なことになる。"
+      }
+     ]
+    },
+    {
+     "id": "economy.control",
+     "label": "誰が市場を仕切るか",
+     "type": "single",
+     "density": 2,
+     "question": "値段と参入を決める力。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.control.free",
+       "label": "自由競争",
+       "hint": "安くて良い物が残る、とは限らない。"
+      },
+      {
+       "id": "economy.control.guild",
+       "label": "組合が決める",
+       "hint": "質は守られ、新入りは入れない。"
+      },
+      {
+       "id": "economy.control.state",
+       "label": "国が管理",
+       "hint": "計画の数字と、現場の数字が違う。"
+      },
+      {
+       "id": "economy.control.monopoly",
+       "label": "少数の大手",
+       "hint": "競争しているように見せるのも、仕事のうち。"
+      },
+      {
+       "id": "economy.control.custom",
+       "label": "昔からの取り決め",
+       "hint": "誰が決めたか、もう分からない。"
+      }
+     ]
+    },
+    {
+     "id": "economy.circulation",
+     "label": "食べ物や品物の行き先",
+     "type": "multi",
+     "density": 3,
+     "question": "作ったものを、何に回すか。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.circulation.self",
+       "label": "自分たちで使う",
+       "hint": "売るほどはないが、買わずに済む。"
+      },
+      {
+       "id": "economy.circulation.sell",
+       "label": "市場に出す",
+       "hint": "良い物から売るので、家には残らない。"
+      },
+      {
+       "id": "economy.circulation.tribute",
+       "label": "納める",
+       "hint": "数を測る役人の升が、少し大きい。"
+      },
+      {
+       "id": "economy.circulation.gift",
+       "label": "贈る",
+       "hint": "贈り先の順番に、村の力関係が出る。"
+      },
+      {
+       "id": "economy.circulation.store",
+       "label": "蓄える",
+       "hint": "倉の鍵を、誰が持つか。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economy.tax",
+   "label": "税と信用",
+   "fields": [
+    {
+     "id": "economy.tax_form",
+     "label": "税の納め方",
+     "type": "multi",
+     "density": 2,
+     "question": "国や領主に、何で納めるか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.tax_form.goods",
+       "label": "収穫物などの現物",
+       "hint": "不作の年も、量が変わらないことがある。"
+      },
+      {
+       "id": "economy.tax_form.money",
+       "label": "お金",
+       "hint": "納めるために、作物を安く売ることになる。"
+      },
+      {
+       "id": "economy.tax_form.labor",
+       "label": "労働",
+       "hint": "橋や城壁に、名もない人々の跡が残る。"
+      },
+      {
+       "id": "economy.tax_form.head",
+       "label": "人の数で",
+       "hint": "届け出ない子どもが増える。"
+      },
+      {
+       "id": "economy.tax_form.trade",
+       "label": "売買や通行に",
+       "hint": "裏道が発達する。"
+      },
+      {
+       "id": "economy.tax_form.income",
+       "label": "収入に応じて",
+       "hint": "正直に書くほど損をする、と皆が言う。",
+       "levels": [
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "economy.tax_note",
+     "label": "税率や手数料",
+     "type": "table",
+     "density": 3,
+     "question": "数字が決まっていなくても、重いか軽いかを書いておく。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      "名目",
+      "割合・額",
+      "誰が払う",
+      "誰が集める"
+     ]
+    },
+    {
+     "id": "economy.finance",
+     "label": "貸し借りと蓄え",
+     "type": "multi",
+     "density": 2,
+     "question": "急にお金が要るとき、どうするか。",
+     "allowFree": true,
+     "allowAbsent": true,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.finance.pawn",
+       "label": "質屋",
+       "hint": "冬服が、夏の間だけ預けられる。"
+      },
+      {
+       "id": "economy.finance.lender",
+       "label": "金貸し",
+       "hint": "返せないことを、見込んだ貸し方がある。"
+      },
+      {
+       "id": "economy.finance.bank",
+       "label": "銀行",
+       "hint": "口座を持てるかどうかが、信用の線引き。",
+       "levels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "economy.finance.mutual",
+       "label": "仲間内の積み立て",
+       "hint": "くじで順番が決まり、逃げた者の話が語り継がれる。"
+      },
+      {
+       "id": "economy.finance.insurance",
+       "label": "保険",
+       "hint": "人や船の命に、値段が付く。",
+       "levels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "id": "economy.finance.hide",
+       "label": "家に隠す",
+       "hint": "床下や瓶の中。亡くなった後に、家族が探す。"
+      }
+     ]
+    },
+    {
+     "id": "economy.labor_form",
+     "label": "働かせ方の土台",
+     "type": "multi",
+     "density": 2,
+     "question": "産業を支えている、労働の種類。職業の詳細は「教育・職業」へ。",
+     "allowFree": true,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "axis": "era",
+     "options": [
+      {
+       "id": "economy.labor_form.wage",
+       "label": "賃金労働",
+       "hint": "雇う側と雇われる側が、同じ酒場には行かない。"
+      },
+      {
+       "id": "economy.labor_form.family",
+       "label": "家族の働き",
+       "hint": "給料がないので、働いている数に入らない。"
+      },
+      {
+       "id": "economy.labor_form.forced",
+       "label": "強制された労働",
+       "hint": "安さの理由を、買う側は知らされない。"
+      },
+      {
+       "id": "economy.labor_form.season",
+       "label": "季節の出稼ぎ",
+       "hint": "帰ってくるたびに、子どもが大きくなっている。"
+      },
+      {
+       "id": "economy.labor_form.gig",
+       "label": "日雇い・請負",
+       "hint": "朝の集合場所で、その日の暮らしが決まる。"
+      },
+      {
+       "id": "economy.labor_form.machine",
+       "label": "機械や使い魔",
+       "hint": "人の仕事は、見張りと後始末になる。",
+       "modes": [
+        "fantasy",
+        "sf"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
