@@ -102,6 +102,24 @@ async def main():
         await go('c-food'); await F('food.staple').locator('.fh').focus(); 
         if await F('food.staple').locator('.ed').count() == 0: await pg.keyboard.press('Enter')
         ok('キーボードで開いても、焦点が残る', await pg.evaluate("document.activeElement.dataset.fk") == 'h:food.staple@~')
+        # はじめて開いた画面から、指だけで抽選する。小窓を開くボタンはどれも1回で開き、開いたまま、選択欄に焦点を当てない
+        c3 = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); q = await c3.new_page(); q.set_default_timeout(6000); q.on('pageerror', lambda e: errs.append(str(e))); cd = await c3.new_cdp_session(q)
+        async def tap(sel):
+            e = q.locator(sel).first; await e.evaluate("e=>{if(!e.closest('dialog'))e.scrollIntoView({block:'center'})}"); await q.wait_for_timeout(180); r = await e.bounding_box(); x, y = r['x'] + r['width'] / 2, r['y'] + r['height'] / 2
+            await cd.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y}]}); await q.wait_for_timeout(50); await cd.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); await q.wait_for_timeout(500)
+        opened = lambda: q.evaluate("document.querySelector('#dlg').open&&document.activeElement.tagName")
+        await q.goto(U); await q.wait_for_selector('.atlas'); await tap('#q-name'); await q.keyboard.type('試しの島')
+        await tap('main [data-a=lottery]'); ok('「おまかせで引く」が、文字を打った直後でも1回で開く', await opened() == 'H2', await opened()); ok('何もない世界では、3項目の案が出る', await q.locator('.li').count() == 3)
+        await q.evaluate("window.__s=document.querySelector('[data-b=lo-add]')"); await q.select_option('[data-b=lo-add]', '5'); ok('数を変えても、選択欄を作り直さない', await q.evaluate('window.__s.isConnected') and await q.locator('.li').count() == 5)
+        await tap('.li'); await tap('#logo'); ok('1回で入れられ、外した案は入らない', await opened() is False and '4項目' in await txt(q.locator('#toast')), await txt(q.locator('#toast')))
+        await tap('main [data-a=lottery]'); ok('2回目も1回で開き、足さない設定になっている', await opened() == 'H2' and await q.locator('[data-b=lo-add]').input_value() == '0'); await tap('#dlg [data-a=close]'); ok('1回で閉じる', await opened() is False)
+        bad = []
+        for h, sel in [('c-food', 'main [data-a=lottery]'), ('base', 'main [data-a=preset]'), ('base', 'main [data-a=switch]')]:
+            await q.evaluate('h=>{location.hash=h}', h); await q.wait_for_timeout(150); await tap(sel)
+            if await opened() != 'H2': bad.append((h, sel, await opened(), await txt(q.locator('#toast')), await q.evaluate('scrollY'))); continue
+            await tap('#dlg [data-a=close]')
+        ok('ほかの小窓も、1回で開く', not bad, bad)
+        await q.evaluate("location.hash='c-food'"); await q.wait_for_timeout(150); await tap('[data-b=cq]'); await q.evaluate("window.__i=document.querySelector('[data-b=cq]')"); await q.keyboard.type('酒'); ok('探す欄は、打っても作り直さない（日本語の変換が途切れない）', await q.evaluate('window.__i.isConnected&&document.activeElement===window.__i') and await q.locator('#clist .f').count() < 12); await c3.close()
         # 保存領域が使えないとき
         c2 = await b.new_context(); await c2.add_init_script("Object.defineProperty(window,'indexedDB',{value:undefined})"); p3 = await c2.new_page(); await p3.goto(U); await p3.wait_for_selector('.atlas'); ok('保存できない環境では、はっきり知らせる', '保存できません' in await txt(p3.locator('#notice')))
         ok('JavaScriptのエラーがない', not errs, errs[:4]); ok('外部への通信がない', not ext, ext[:3]); await b.close()

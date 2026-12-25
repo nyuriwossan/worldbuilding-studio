@@ -24,15 +24,20 @@ export function map(){
 /* ---------- カテゴリ ---------- */
 export const ctxBar=()=>{const era=ofType(S.w,'era').sort((a,b)=>(a.fields['history.er_order']?.num??0)-(b.fields['history.er_order']?.num??0));return`<label class="l ${era.length?'':'one'}">どこの話か<select data-b="scope" data-fk="scope"><option value="">世界共通</option>${SCOPE_TYPES.map(t=>{const l=ofType(S.w,t);return l.length?`<optgroup label="${TYPES[t]}">${sel(l.map(e=>[e.id,e.name+(isActive(e)?'':'（外してあります）')]),S.scope)}</optgroup>`:'';}).join('')}</select></label>${era.length?`<label class="l">いつの話か<select data-b="era" data-fk="era"><option value="">時代を限らない</option>${sel(era.map(e=>[e.id,e.name]),S.era)}</select></label>`:''}`;};
 const usable=f=>S.w.setup.modes.length!==1||S.w.setup.modes[0]!=='realistic'||!f.options||f.options.some(o=>fits({...f,axis:null},{modes:o.modes},S.w.setup));
-export function category(id){
-  const c=byId(id);if(!c)return map();const i=cats().indexOf(c),d=S.w.setup.density,x={scope:S.scope,era:S.era},q=S.cq;
+// 探す欄に打つたび、この一覧だけを入れ替える（入力欄を作り直すと、日本語の変換が途切れる）
+export function categoryList(id){
+  const c=byId(id),d=S.w.setup.density,x={scope:S.scope,era:S.era},q=S.cq;
   const match=f=>!q||(f.label+f.question+(f.mean||'')).includes(q)||(f.options||[]).some(o=>(o.label+(o.mean||'')+o.hint).includes(q));
-  return`<h2>${c.label}</h2><p class="s">気になる項目だけ開いてください。${S.w.setup.modes.length?'':'候補を絞りたいときは、<a href="#base">基本</a>で世界の基盤を選べます。'}</p><div class="bar">${ctxBar()}</div>
-  <div class="row gap"><button type="button" class="b sm" data-a="used" aria-pressed="${S.used}">使っている項目だけ</button><button type="button" class="b sm q" data-a="lottery" data-v="${c.id}">ここを引く</button><input type="search" style="flex:1 1 160px;width:auto" data-b="cq" data-fk="cq" aria-label="このカテゴリの中を探す" placeholder="この中を探す" value="${esc(q)}"></div>
-  ${c.subs.map(s=>{const all=s.fields.filter(f=>!f.entity),rec=f=>getRec(S.w,f,x),more=S.more.has(s.id);let l=all.filter(f=>rec(f)||S.draft.has(f.id)||((f.density<=d||more||q)&&usable(f))).filter(match);if(S.used)l=l.filter(rec);
+  return c.subs.map(s=>{const all=s.fields.filter(f=>!f.entity),rec=f=>getRec(S.w,f,x),more=S.more.has(s.id);let l=all.filter(f=>rec(f)||S.draft.has(f.id)||((f.density<=d||more||q)&&usable(f))).filter(match);if(S.used)l=l.filter(rec);
     const deep=!q&&!S.used?all.filter(f=>!rec(f)&&f.density>d&&usable(f)).length:0,odd=!S.used?all.filter(f=>!usable(f)&&!rec(f)).length:0,types=S.used||q?[]:[...new Set(s.fields.map(f=>f.entity).filter(Boolean))];
     if(!l.length&&!types.length&&!deep&&!odd)return'';
-    return`<section><h3>${s.label}</h3>${l.map(f=>fieldHTML(f,x)).join('')}${types.map(t=>`<div class="gap"><p class="s">${TYPES[t]}は、いくつでも登録できます。</p><div class="row">${ofType(S.w,t).map(chip).join('')}<button type="button" class="b sm" data-a="addent" data-v="${t}">＋ ${TYPES[t]}を登録</button></div></div>`).join('')}${deep?`<p><button type="button" class="b sm q" data-a="more2" data-v="${s.id}">${more?'詳しい項目を閉じる':'詳しい項目も見る'}</button></p>`:''}${odd?`<p class="s">超常を前提とする項目は、現実準拠の間たたんでいます。</p>`:''}</section>`;}).join('')||'<p class="empty">ここにはまだ何もありません。</p>'}
+    return`<section><h3>${s.label}</h3>${l.map(f=>fieldHTML(f,x)).join('')}${types.map(t=>`<div class="gap"><p class="s">${TYPES[t]}は、いくつでも登録できます。</p><div class="row">${ofType(S.w,t).map(chip).join('')}<button type="button" class="b sm" data-a="addent" data-v="${t}">＋ ${TYPES[t]}を登録</button></div></div>`).join('')}${deep?`<p><button type="button" class="b sm q" data-a="more2" data-v="${s.id}">${more?'詳しい項目を閉じる':'詳しい項目も見る'}</button></p>`:''}${odd?`<p class="s">超常を前提とする項目は、現実準拠の間たたんでいます。</p>`:''}</section>`;}).join('')||'<p class="empty">ここにはまだ何もありません。</p>';
+}
+export function category(id){
+  const c=byId(id);if(!c)return map();const i=cats().indexOf(c),q=S.cq;
+  return`<h2>${c.label}</h2><p class="s">気になる項目だけ開いてください。${S.w.setup.modes.length?'':'候補を絞りたいときは、<a href="#base">基本</a>で世界の基盤を選べます。'}</p><div class="bar">${ctxBar()}</div>
+  <div class="row gap"><button type="button" class="b sm" data-a="used" aria-pressed="${S.used}">使っている項目だけ</button><button type="button" class="b sm q" data-a="lottery" data-v="${c.id}">ここを引く</button><input type="search" style="flex:1 1 160px;width:auto" data-b="cq" data-fk="cq" aria-label="このカテゴリの中を探す" placeholder="この中を探す" value="${esc(q)}"></div>
+  <div id="clist">${categoryList(id)}</div>
   <div class="row gap" style="justify-content:space-between;margin-top:32px">${i?`<a class="b sm" href="#c-${cats()[i-1].id}">← ${cats()[i-1].label}</a>`:'<span></span>'}${cats()[i+1]?`<a class="b sm" href="#c-${cats()[i+1].id}">${cats()[i+1].label} →</a>`:''}</div>`;
 }
 const chip=e=>`<a class="b sm q" href="#e-${e.id}">${esc(e.name)}${isActive(e)?'':'<small>（外してあります）</small>'}</a>`;

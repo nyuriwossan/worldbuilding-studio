@@ -11,7 +11,7 @@ import {esc,ctxOf,headTag,headValue,tools,derive,isSpecific} from './field.js';
 import * as V from './views.js';
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
 /* ---------- 描画 ---------- */
-let pendingGo=null;
+let pendingGo=null,byTouch=false,openedAt=0;
 function render(){
   const h=decodeURIComponent(location.hash.slice(1))||'map',fk=document.activeElement?.dataset?.fk,sc=[document.activeElement?.selectionStart,document.activeElement?.selectionEnd],y=scrollY;
   if(S.scope&&!S.w.entities[S.scope])S.scope=null;if(S.era&&!S.w.entities[S.era])S.era=null;
@@ -20,7 +20,7 @@ function render(){
   $('#side').innerHTML=V.side(c||(e&&S.w.entities[e]?HOME[S.w.entities[e].type]:null));
   const tab=c?'map':e?'entries':h;document.querySelectorAll('.dock a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#undo').disabled=!S.undo.length;$('#redo').disabled=!S.redo.length;
-  if(fk&&fk!=='gone'){const n=[...main.querySelectorAll('[data-fk]')].find(x=>x.dataset.fk===fk);if(n){n.focus({preventScroll:true});if(sc[0]!=null&&n.setSelectionRange)try{n.setSelectionRange(...sc);}catch{}}}
+  if(fk&&!byTouch){const n=[...main.querySelectorAll('[data-fk]')].find(x=>x.dataset.fk===fk);if(n){n.focus({preventScroll:true});if(sc[0]!=null&&n.setSelectionRange)try{n.setSelectionRange(...sc);}catch{}}}
   scrollTo(0,y);
 }
 function patch(f,ctx,k){ // 入力中は、その項目の見出しと計算欄だけを直す（入力欄を作り直さない）
@@ -29,7 +29,8 @@ function patch(f,ctx,k){ // 入力中は、その項目の見出しと計算欄�
 }
 addEventListener('hashchange',()=>{S.cq='';const g=pendingGo;pendingGo=null;render();if(g){const n=[...main.querySelectorAll('.f')].find(x=>x.dataset.k.startsWith(g+'@'));if(n){n.scrollIntoView({block:'center'});n.querySelector('.fh').focus({preventScroll:true});return;}}scrollTo(0,0);main.focus({preventScroll:true});});
 let tt;function toast(m,undo=false){const b=$('#toast');b.innerHTML=`<div><span>${esc(m)}</span>${undo?'<button type="button" data-a="undo">元に戻す</button>':''}</div>`;clearTimeout(tt);tt=setTimeout(()=>b.innerHTML='',undo?8000:3500);}
-function modal(html,foot){dlg.innerHTML=`<div class="in">${html}</div><div class="foot row">${foot||''}<button type="button" class="b q" data-a="close">閉じる</button></div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;}
+// 小窓は見出しに焦点を置く。選択欄に当てると、iPhoneでは次のタップがその欄を閉じるのに使われてしまう
+function modal(html,foot){dlg.innerHTML=`<div class="in">${html}</div><div class="foot row">${foot||''}<button type="button" class="b q" data-a="close">閉じる</button></div>`;const h=dlg.querySelector('h2');h.tabIndex=-1;h.autofocus=true;if(!dlg.open){dlg.showModal();openedAt=Date.now();}h.focus({preventScroll:true});dlg.scrollTop=0;}
 const goTo=h=>{if(location.hash==='#'+h)render();else location.hash=h;};
 /* ---------- 値の書き換え ---------- */
 const toNum=s=>{const t=String(s).normalize('NFKC').replace(/[,\s]/g,'');return t===''?null:/^-?\d+(\.\d+)?$/.test(t)?Number(t):undefined;};
@@ -42,7 +43,7 @@ function editRow(r,i,k2,sub,v,col){
 }
 function bind(t,ev){
   const b=t.dataset.b;if(!b)return;const sel=t.tagName==='SELECT',v=t.value;if(sel!==(ev==='change'))return;
-  if(b==='q'){S.q=v.trim();$('#hits').innerHTML=V.hitsHTML();return;}if(b==='cq'){S.cq=v.trim();render();return;}
+  if(b==='q'){S.q=v.trim();$('#hits').innerHTML=V.hitsHTML();return;}if(b==='cq'){S.cq=v.trim();$('#clist').innerHTML=V.categoryList(location.hash.slice(3));return;}
   if(b==='scope'){S.scope=v||null;S.draft.clear();return render();}if(b==='era'){S.era=v||null;S.draft.clear();return render();}if(b==='wage'){S.wage=+v;return render();}
   if(b==='note')return change(w=>w.setup.note=v,{key:'note',render:false});
   if(b==='quick'){const f=S.dict.fields.get(t.dataset.v);return change(w=>{ensureRec(w,f,{}).text=v;tidy(w,f,{});},{key:'q'+f.id,render:false});}
@@ -51,7 +52,7 @@ function bind(t,ev){
   if(b==='ememo')return change(w=>w.entities[id].memo=v,{key:'em'+id,render:false});
   if(b==='parent')return change(w=>w.entities[id].parent=v||null);if(b==='tpl')return change(w=>w.entities[id].template=v||null);if(b==='link'&&v)return change(w=>toggleLink(w,id,v));
   if(b==='lkind'){const[a,c]=t.dataset.v.split('|');return change(w=>{const l=w.entities[a].links.find(x=>x.to===c);if(l)l.kind=v;},{key:'lk'+a+c,render:false});}
-  if(b.startsWith('nm-')){nm[b.slice(3)]=v;return namesBody();}if(b.startsWith('lo-')){lot[b.slice(3)]=v;return lotteryRoll();}
+  if(b.startsWith('nm-')){nm[b.slice(3)]=v;return namesBody();}if(b.startsWith('lo-')){lot[b.slice(3)]=v;return lotteryBody();}
   const box=t.closest('.f');if(!box)return;const k=box.dataset.k,{f,ctx}=ctxOf(k);
   if(b==='num'){const n=toNum(v);t.setAttribute('aria-invalid',n===undefined);if(n===undefined){status('数字で書いてください。言葉で書くときは、下の欄へ');return;}}
   let ok=true;change(w=>{const r=ensureRec(w,f,ctx);r.state='set';r.origin='author';
@@ -104,7 +105,9 @@ const A={
     modal(`<h2 id="dlgt">${esc(p.label)}</h2><p>${esc(p.desc)}</p>${con.length?`<h4>すでに決めたこととぶつかる</h4><div class="rows">${con.join('')}</div>`:''}${add.length?`<h4>新しく入る</h4>${add.map(([a,b])=>`<div>${esc(a)}：<b>${esc(b)}</b></div>`).join('')}`:''}${!con.length&&!add.length?'<p>どれも、すでに同じ設定になっています。</p>':''}`,'<button type="button" class="b p" data-a="preset2">入れる</button>');},
   preset2(){const c={};dlg.querySelectorAll('input[type=radio]:checked').forEach(x=>c[x.name.slice(2)]=x.value);const n=change(w=>applyPlan(w,S.dict,pl,c));dlg.close();toast(n?`${n}か所に入れました`:'変わったところはありません',!!n);},
   /* 抽選 */
-  lottery(t){const v=t.dataset.v;lot={v,add:'0',where:'here',cat:v.startsWith('e:')||v==='all'?'':v};lotteryRoll();},reroll(){lotteryRoll();},
+  lottery(t){const v=t.dataset.v;lot={v,add:'0',cat:v.startsWith('e:')||v==='all'?'':v};
+    // まだ引ける項目がなければ、新しく足す数を3で見せる（入れるかどうかは一覧で選ぶ）
+    if(v==='all'&&!targets(S.w,S.dict,{all:true}).targets.length)lot.add='3';lotteryOpen();},reroll(){lotteryBody();},
   lottery2(){const on=[...dlg.querySelectorAll('.li input')].map(x=>x.checked),c=lot.ch.filter((_,i)=>on[i]);if(!c.length)return dlg.close();const n=change(w=>applyDraw(w,S.dict,c));dlg.close();toast(`${n}項目を変えました`,true);},
   /* 命名 */
   async names(t,k,f,x){nm={target:t.dataset.v,source:'words',cat:'',lang:'',q:'',ent:t.dataset.e||null,f:t.dataset.e?null:f,x,k};modal('<h2 id="dlgt">名前の候補</h2><p class="s">辞書を読み込んでいます…</p>');try{S.names??=Object.fromEntries(await Promise.all(['targets','words','nature','family','myth'].map(async n=>[n,await(await fetch(`data/naming/${n}.json`)).json()])));}catch{modal('<h2 id="dlgt">名前の候補</h2><p>名前の辞書を読み込めませんでした。通信を確かめて、もう一度開いてください。</p>');return;}
@@ -118,16 +121,19 @@ const A={
     change(w=>{const r=ensureRec(w,sm.f,sm.x);r.state='set';r.rows=[...(r.rows||[]).filter(x=>!isBlankRow(x)),...s.items.map(([item,n])=>({item,price:{n:r2(n),cur,unit},note:'創作の参考例'}))];});dlg.close();toast(`${s.items.length}行を足しました`,true);},
 };
 let pl,lot,nm,sm;
-function lotteryRoll(){
+function lotteryOpen(){
+  const ent=lot.v.startsWith('e:')?lot.v.slice(2):null,t=ent?`「${esc(S.w.entities[ent].name)}」を引く`:lot.v==='all'?'おまかせで引く':`${esc(S.dict.cats.find(c=>c.id===lot.v).label)}を引く`;
+  modal(`<h2 id="dlgt">${t}</h2><p class="s">引き直すのは、いま使っている項目だけです。新しい項目を足したいときは、数を選んでください。</p>${ent?'':`<div class="${lot.v==='all'?'money':''}">${lot.v==='all'?`<label class="l">カテゴリ<select data-b="lo-cat"><option value="">すべて</option>${S.dict.cats.map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}</select></label>`:''}<label class="l">新しく足す項目<select data-b="lo-add">${[0,1,3,5,8].map(n=>`<option value="${n}" ${+lot.add===n?'selected':''}>${n?n+'個':'足さない'}</option>`).join('')}</select></label></div>`}<div id="lolist"></div>`,'<button type="button" class="b p" data-a="lottery2" id="logo">選んだものを入れる</button><button type="button" class="b" data-a="reroll">引き直す</button>');lotteryBody();
+}
+// 一覧だけを入れ替える。上の選択欄は作り直さない
+function lotteryBody(){
   const ent=lot.v.startsWith('e:')?lot.v.slice(2):null,here={scope:S.scope,era:S.era},cats=lot.cat?[lot.cat]:null;
-  const o=ent?{entity:ent}:lot.v==='all'&&lot.where!=='common'?{all:true,cats}:{...(lot.v==='all'?{}:here),cats},T=targets(S.w,S.dict,o),add=ent?0:+lot.add;
+  const o=ent?{entity:ent}:lot.v==='all'?{all:true,cats}:{...here,cats},T=targets(S.w,S.dict,o),add=ent?0:+lot.add;
   lot.ch=draw(S.w,S.dict,{targets:T.targets,add,addCats:cats,...(lot.v==='all'?{}:here),rules:S.dict.rules});
   const lab=a=>a.map(x=>S.dict.options.get(x)?.label||'').join('、')||'—',where=c=>c.ctx.entity?S.w.entities[c.ctx.entity].name:[c.ctx.scope&&S.w.entities[c.ctx.scope].name,c.ctx.era&&S.w.entities[c.ctx.era].name].filter(Boolean).join('・'),why={};T.skipped.forEach(x=>why[x.why]=(why[x.why]||0)+1);delete why['選択式ではない'];
-  const t=ent?`「${esc(S.w.entities[ent].name)}」を引く`:lot.v==='all'?'おまかせで引く':`${esc(S.dict.cats.find(c=>c.id===lot.v).label)}を引く`,fk=document.activeElement?.dataset?.b;
-  modal(`<h2 id="dlgt">${t}</h2><p class="s">引き直すのは、いま使っている項目だけです。新しい項目を足したいときは、数を選んでください。</p>${ent?'':`<div class="${lot.v==='all'?'money':''}">${lot.v==='all'?`<label class="l">カテゴリ<select data-b="lo-cat"><option value="">すべて</option>${S.dict.cats.map(c=>`<option value="${c.id}" ${lot.cat===c.id?'selected':''}>${c.label}</option>`).join('')}</select></label>`:''}<label class="l">新しく足す項目<select data-b="lo-add">${[0,1,3,5,8].map(n=>`<option value="${n}" ${+lot.add===n?'selected':''}>${n?n+'個':'足さない'}</option>`).join('')}</select></label></div>`}
-   ${lot.ch.length?lot.ch.map((c,i)=>`<label class="li"><input type="checkbox" checked data-i="${i}"><span><b>${esc(c.f.label)}</b>${where(c)?` <small>${esc(where(c))}</small>`:''}${c.isNew?' <span class="tag">新しく足す</span>':''}<br>${c.isNew?'':`<span class="s">${esc(lab(c.before))} → </span>`}${esc(lab(c.after))}</span></label>`).join(''):'<p class="empty">引ける項目がありません。新しく足す数を選ぶか、先に何か選んでください。</p>'}
-   ${Object.keys(why).length?`<p class="s">変えない項目：${Object.entries(why).map(([a,n])=>`${a}（${n}）`).join('、')}</p>`:''}`,`<button type="button" class="b p" data-a="lottery2" ${lot.ch.length?'':'disabled'}>選んだものを入れる</button><button type="button" class="b" data-a="reroll">引き直す</button>`);
-  if(fk)dlg.querySelector(`[data-b="${fk}"]`)?.focus();
+  $('#logo').disabled=!lot.ch.length;
+  $('#lolist').innerHTML=(lot.ch.length?lot.ch.map((c,i)=>`<label class="li"><input type="checkbox" checked data-i="${i}"><span><b>${esc(c.f.label)}</b>${where(c)?` <small>${esc(where(c))}</small>`:''}${c.isNew?' <span class="tag">新しく足す</span>':''}<br>${c.isNew?'':`<span class="s">${esc(lab(c.before))} → </span>`}${esc(lab(c.after))}</span></label>`).join(''):'<p class="empty">引ける項目がありません。新しく足す数を選ぶか、先に何か選んでください。</p>')
+   +(Object.keys(why).length?`<p class="s">変えない項目：${Object.entries(why).map(([a,n])=>`${a}（${n}）`).join('、')}</p>`:'');
 }
 function namesBody(first){
   const D=S.names,w=nm.source==='words',opt=$('#nmopt');if(first||nm.last!==nm.source){nm.cat='';nm.lang='';opt.innerHTML=w?`<label class="l">意味のまとまり<select data-b="nm-cat"><option value="">${esc(D.targets.targets[nm.target].label)}に合うもの</option>${D.words.categories.map(c=>`<option value="${c.id}">${esc(c.label)}</option>`).join('')}</select></label><label class="l">言葉の種類<select data-b="nm-lang"><option value="">すべて</option>${Object.entries(D.words.languages).map(([k,l])=>`<option value="${k}">${l.label}</option>`).join('')}</select></label>`:nm.source==='nature'?`<label class="l">分類<select data-b="nm-cat"><option value="">${esc(D.targets.targets[nm.target].label)}に合うもの</option>${[...new Set(D.nature.entries.map(e=>e.cat))].map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>`:nm.source==='family'?'<label class="l">系統<select data-b="nm-cat"><option value="">すべて</option><option value="japanese">現代の日本風</option><option value="wafu">和風</option><option value="western">西洋風</option></select></label>':'';nm.last=nm.source;}
@@ -135,14 +141,17 @@ function namesBody(first){
   $('#nmlist').innerHTML=`<p class="s">${p.length}件から${nm.list.length}件。${w?D.words.notice.split('。')[1]+'。':esc((D[nm.source].notice||''))}</p>`+(nm.list.map((c,i)=>`<div class="nm"><span><b>${esc(c.name)}</b>${c.reading&&c.reading!==c.name?` <small>${esc(c.reading)}</small>`:''}<br><small>${esc(c.origin)}　${esc(c.gloss)}${c.overlap?'　'+esc(c.overlap):''}${c.verify?`　［${esc(c.verify)}］`:''}</small></span>${ref?'':`<button type="button" class="b sm" data-a="usename" data-i="${i}">使う</button>`}</div>`).join('')||'<p class="empty">見つかりません。別の言葉で探してください。</p>');
 }
 const act=t=>{const k=t.closest('.f')?.dataset.k,x=k?ctxOf(k):{};A[t.dataset.a]?.(t,k,x.f,x.ctx);};
-document.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const t=e.target.closest('[data-a]');if(t&&t.dataset.a!=='hand')act(t);});
+let done=null;// 指で確定した直後に、同じ場所へ遅れて届くclickは無視する（開いたばかりの小窓を閉じてしまうため）
+document.addEventListener('click',e=>{if(done&&e.detail&&Date.now()-done.at<700&&Math.hypot(e.clientX-done.x,e.clientY-done.y)<25){e.preventDefault();return;}
+  if(e.target===dlg){if(Date.now()-openedAt>400)dlg.close();return;}const t=e.target.closest('[data-a]');if(t&&t.dataset.a!=='hand')act(t);});
+addEventListener('touchstart',()=>{byTouch=true;},{passive:true,capture:true});addEventListener('keydown',e=>{if(e.key==='Tab')byTouch=false;},true);addEventListener('mousemove',e=>{if(e.movementX||e.movementY)byTouch=false;},{passive:true});
 /* 指でのタップは、離した時点で確定する。iPhoneでは、clickが届かず二度押しが必要になることがあるため。
    スクロール、長押し、複数の指、流れている画面を止めるための接触では動かさない */
 let tp=null,scrolled=0;addEventListener('scroll',()=>{scrolled=Date.now();},{passive:true,capture:true});
 document.addEventListener('touchstart',e=>{const b=e.target.closest?.('button[data-a]');tp=b&&e.touches.length===1&&Date.now()-scrolled>120?{b,x:e.touches[0].clientX,y:e.touches[0].clientY,at:Date.now()}:null;},{passive:true});
 document.addEventListener('touchmove',e=>{if(tp&&Math.hypot(e.touches[0].clientX-tp.x,e.touches[0].clientY-tp.y)>10)tp=null;},{passive:true});
 document.addEventListener('touchcancel',()=>{tp=null;});
-document.addEventListener('touchend',e=>{const p=tp;tp=null;if(!p||!e.cancelable||p.b.disabled||!p.b.isConnected||Date.now()-p.at>600||scrolled>p.at)return;e.preventDefault();const a=document.activeElement;if(a!==p.b&&/^(INPUT|TEXTAREA)$/.test(a?.tagName))a.blur();act(p.b);},{passive:false});
+document.addEventListener('touchend',e=>{const p=tp;tp=null;if(!p||!e.cancelable||p.b.disabled||!p.b.isConnected||Date.now()-p.at>600||scrolled>p.at)return;e.preventDefault();const a=document.activeElement;done={x:p.x,y:p.y,at:Date.now()};if(a!==p.b&&/^(INPUT|TEXTAREA|SELECT)$/.test(a?.tagName))a.blur();act(p.b);},{passive:false});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)){e.preventDefault();e.shiftKey?forward():back();}});
 /* ---------- 起動 ---------- */
 on({render,status(t){if(t)$('#saved').textContent=t;$('#undo').disabled=!S.undo.length;},conflict(){status('保存を止めています');$('#notice').innerHTML=`<div class="w"><p><b>この作品は、別の画面で先に変更されています。</b> 上書きを防ぐため、この画面の保存を止めました。</p><div class="row"><button type="button" class="b sm" data-a="reload">別の画面の内容を開く</button><button type="button" class="b sm" data-a="overwrite">この画面の内容で上書きする</button></div></div>`;}});
