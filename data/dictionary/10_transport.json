@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "transport",
  "no": "10",
@@ -152,6 +152,16 @@
        ],
        "mean": "離れた場所へ、一瞬で移れるとされる門や装置。"
       }
+     ],
+     "rep": [
+      "transport.main.walk",
+      "transport.main.ride",
+      "transport.main.cart",
+      "transport.main.sail",
+      "transport.main.rail",
+      "transport.main.car",
+      "transport.main.airship",
+      "transport.main.space"
      ]
     },
     {
@@ -908,6 +918,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "transport.co_kind.messenger",
+      "transport.co_kind.bird",
+      "transport.co_kind.post",
+      "transport.co_kind.phone",
+      "transport.co_kind.network",
+      "transport.co_kind.magic"
      ]
     },
     {

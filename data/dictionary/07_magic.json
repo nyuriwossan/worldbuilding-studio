@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "magic",
  "no": "07",
@@ -252,6 +252,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "magic.ab_source.element",
+      "magic.ab_source.inner",
+      "magic.ab_source.ambient",
+      "magic.ab_source.spirit",
+      "magic.ab_source.divine",
+      "magic.ab_source.knowledge"
      ]
     },
     {
@@ -340,6 +348,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "magic.ab_origin.blood",
+      "magic.ab_origin.innate",
+      "magic.ab_origin.awaken",
+      "magic.ab_origin.study",
+      "magic.ab_origin.contract",
+      "magic.ab_origin.tool"
      ]
     },
     {
@@ -426,6 +442,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "magic.ab_use.chant",
+      "magic.ab_use.gesture",
+      "magic.ab_use.draw",
+      "magic.ab_use.ritual",
+      "magic.ab_use.will",
+      "magic.ab_use.device"
      ]
     },
     {
@@ -551,6 +575,15 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "magic.ab_effect.attack",
+      "magic.ab_effect.heal",
+      "magic.ab_effect.protect",
+      "magic.ab_effect.move",
+      "magic.ab_effect.know",
+      "magic.ab_effect.summon",
+      "magic.ab_effect.life"
      ]
     },
     {

@@ -6,7 +6,7 @@ export const uid=p=>`${p}-${Date.now().toString(36)}${(seq++%1296).toString(36).
 const now=()=>new Date().toISOString();
 export function newWorld(title=''){
   return{format:FORMAT,schemaVersion:SCHEMA_VERSION,dictionaryVersion:'',id:uid('w'),rev:0,meta:{title,memo:'',createdAt:now(),updatedAt:now()},
-    setup:{modes:[],era:[],tech:[],specials:[],scale:'',density:1,note:''},settings:[],entities:{},marks:{},outputs:[],ext:{}};
+    setup:{modes:[],era:[],tech:[],specials:[],scale:'',density:1,method:'',note:''},settings:[],entities:{},marks:{},outputs:[],ext:{}};
 }
 export const isBlankRow=r=>!r||!Object.values(r).some(v=>v&&typeof v==='object'?Object.values(v).some(x=>x!==''&&x!=null):v!==''&&v!=null);
 export const filledRows=r=>(r?.rows||[]).filter(x=>!isBlankRow(x));
@@ -27,7 +27,7 @@ export function dropRec(w,f,ctx={}){if(f.entity){if(w.entities[ctx.entity])delet
 export function tidy(w,f,ctx){if(isBlank(getRec(w,f,ctx)))dropRec(w,f,ctx);}
 export function setPicks(r,ids,dict){r.picks=[...ids];r.labels=Object.fromEntries(ids.map(i=>[i,dict.options.get(i)?.label??r.labels?.[i]??i]));}
 export function togglePick(w,dict,f,ctx,id){
-  const r=ensureRec(w,f,ctx);r.state='set';r.origin='author';const p=r.picks||[];
+  const r=ensureRec(w,f,ctx);const p=r.state==='set'?r.picks||[]:[];r.state='set';r.origin='author';
   setPicks(r,p.includes(id)?p.filter(x=>x!==id):f.type==='single'?[id]:[...p,id],dict);tidy(w,f,ctx);
 }
 /* 適用範囲での扱い。4つの操作を、必ずここを通して行う（docs/PHASE2_DESIGN.md 1.2） */

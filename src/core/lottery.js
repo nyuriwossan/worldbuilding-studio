@@ -1,5 +1,5 @@
 // 抽選。使っている選択式の項目だけを引く。新しい項目を足すのは、個数を指定したときだけ。
-import {fits} from './dict.js';
+import {fits,depthOf} from './dict.js';
 import {getRec,ensureRec,setPicks,isActive} from './model.js';
 import {check} from './rules.js';
 export function whyNot(f,r){ // 引かない理由。引けるなら空文字
@@ -21,7 +21,7 @@ function drawOne(f,before,setup,rng){
 }
 export function draw(w,dict,{targets:list,add=0,addCats=null,scope=null,era=null,rng=Math.random,rules=null}){
   const setup=w.setup;let extra=[];
-  if(add>0){const free=[...dict.fields.values()].filter(f=>!f.entity&&f.options&&f.density<=setup.density&&(!addCats||addCats.includes(dict.catOf.get(f.id).id))&&!getRec(w,f,{scope,era})&&f.options.some(o=>fits(f,o,setup)));extra=shuffle(free,rng).slice(0,add).map(f=>({f,ctx:{scope,era},isNew:true}));}
+  if(add>0){const free=[...dict.fields.values()].filter(f=>!f.entity&&f.options&&f.density<=depthOf(setup)&&(!addCats||addCats.includes(dict.catOf.get(f.id).id))&&!getRec(w,f,{scope,era})&&f.options.some(o=>fits(f,o,setup)));extra=shuffle(free,rng).slice(0,add).map(f=>({f,ctx:{scope,era},isNew:true}));}
   const base=rules?new Set(check(w,rules).filter(x=>x.level==='A').map(x=>x.key)):null;let best=null;
   for(let i=0;i<(rules?20:1);i++){
     const ch=[...list,...extra].map(t=>{const before=getRec(w,t.f,t.ctx)?.picks||[];const after=drawOne(t.f,before,setup,rng);return after&&{...t,before,after};}).filter(Boolean);

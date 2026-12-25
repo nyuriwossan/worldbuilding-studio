@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "work",
  "no": "15",
@@ -86,6 +86,14 @@
         8
        ]
       }
+     ],
+     "rep": [
+      "work.school.home",
+      "work.school.private",
+      "work.school.temple",
+      "work.school.public",
+      "work.school.craft",
+      "work.school.academy"
      ]
     },
     {
@@ -203,6 +211,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "work.subjects.letters",
+      "work.subjects.count",
+      "work.subjects.faith",
+      "work.subjects.history",
+      "work.subjects.body",
+      "work.subjects.science"
      ]
     }
    ]
@@ -406,6 +422,15 @@
        "label": "清掃・葬儀・処理",
        "hint": "必要なのに、話題にされない仕事。"
       }
+     ],
+     "rep": [
+      "work.jobs.farmer",
+      "work.jobs.artisan",
+      "work.jobs.merchant",
+      "work.jobs.soldier",
+      "work.jobs.healer",
+      "work.jobs.office",
+      "work.jobs.mage"
      ]
     },
     {

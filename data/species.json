@@ -1,6 +1,6 @@
 {
  "schema": "wbs-species",
- "version": "0.2.0",
+ "version": "0.2.1",
  "note": "suggestionsは編集できる候補。選んだだけでは確定しない。文化・信仰・価値観・道徳性・職業は提示しない。",
  "species": [
   {

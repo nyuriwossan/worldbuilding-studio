@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "politics",
  "no": "04",
@@ -92,6 +92,14 @@
        "label": "長老や寄合",
        "hint": "決まるまで帰れない。反対者の面子を潰さない技がある。"
       }
+     ],
+     "rep": [
+      "politics.government.monarchy",
+      "politics.government.constitutional",
+      "politics.government.elected",
+      "politics.government.council",
+      "politics.government.clerical",
+      "politics.government.military"
      ]
     },
     {
@@ -662,6 +670,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "politics.punishment.fine",
+      "politics.punishment.prison",
+      "politics.punishment.labor",
+      "politics.punishment.exile",
+      "politics.punishment.death",
+      "politics.punishment.seal"
      ]
     },
     {

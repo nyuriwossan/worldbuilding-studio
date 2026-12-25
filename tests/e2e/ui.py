@@ -26,6 +26,7 @@ async def main():
         # はじめて開く → 名前とひとことだけで資料になる
         await pg.goto(U); await pg.wait_for_selector('.atlas'); await shot('01_first')
         t = await txt(pg.locator('main')); ok('最初の画面に「未設定」「未入力」や割合が出ない', not any(x in t for x in ['未設定', '未入力', '%', '残り']), t[:80])
+        ok('最初に、3つの設計方法を選べる', await pg.locator('.ways button').count() == 3 and await pg.locator('.atlas').count() == 1); await pg.locator('.ways [data-v=free]').click()
         await pg.fill('#q-name', '灯の島'); await pg.fill('textarea[data-b=quick]', '灯りを売って暮らす小さな島。'); await go('sheet')
         t = await txt(pg.locator('.sheet')); ok('名前とひとことだけで、まとめが成り立つ', '灯の島' in t and '小さな島' in t and '世界の基礎' not in t, t); await shot('02_sheet_min')
         await saved(); await pg.reload(); await pg.wait_for_selector('.sheet'); ok('開き直しても残っている', '灯の島' in await txt(pg.locator('.sheet')))
@@ -33,7 +34,7 @@ async def main():
         await go('c-housing'); f = await openf('housing.light'); await f.locator('[data-v="housing.light.fire"]').click(); await f.locator('[data-b=free]').fill('鯨油の角灯')
         ok('選択と自由記入の併用', await txt(f.locator('.fh .v')) == 'ろうそく・油・薪、鯨油の角灯', await txt(f.locator('.fh .v'))); await shot('03_field')
         ok('意味とヒントが分かれて出る', await pg.locator('.f .mean').count() >= 1 and await f.locator('.hint').count() >= 5)
-        ok('簡易では、詳しい項目をたたんでおく', await F('housing.sewer').count() == 0); await go('base'); await pg.locator('[data-k2=density][data-v="2"]').click(); await go('c-housing')
+        ok('少なめでは、詳しい項目をたたんでおく', await F('housing.sewer').count() == 0); await go('base'); await pg.locator('[data-k2=density][data-v="2"]').click(); await go('c-housing')
         f = await openf('housing.sewer'); await f.get_by_role('button', name='存在しない').click(); ok('存在しない', await txt(F('housing.sewer').locator('.fh .v')) == '存在しない')
         await F('housing.sewer').get_by_role('button', name='この項目を消す').click(); ok('消すと跡が残らない', await txt(F('housing.sewer').locator('.fh .v')) == ''); await pg.locator('#undo').click(); ok('元に戻す', await txt(F('housing.sewer').locator('.fh .v')) == '存在しない')
         # 国を登録し、扱いの4択
@@ -50,7 +51,7 @@ async def main():
         # モード変更で設定が消えない
         await pg.select_option('[data-b=scope]', ''); f = await openf('housing.light'); await f.get_by_role('button', name='条件の外').count(); await F('housing.light').locator('[data-v="housing.light.magic"]').click(); await go('base'); await pg.locator('[data-v=realistic]').click(); await go('c-housing'); ok('基盤を変えても、選んだものは残る', '術の灯り' in await txt(F('housing.light').locator('.fh .v')) and 'いまの条件の外' in await txt(F('housing.light').locator('.op'))); await pg.locator('#undo').click()
         # 抽選
-        await F('housing.light').locator('[data-a=clear]').click(); f = await openf('housing.light'); await f.locator('[data-v="housing.light.gas"]').click(); f = await openf('housing.bath'); await f.locator('[data-v="housing.bath.steam"]').click(); await F('housing.bath').locator('[data-a=lock]').click()
+        await F('housing.light').locator('[data-a=clear]').click(); f = await openf('housing.light'); await f.locator('[data-v="housing.light.gas"]').click(); f = await openf('housing.bath'); ok('じっくり設計では、代表的な候補から見せる', await f.locator('[data-v="housing.bath.steam"]').count() == 0); await f.locator('[data-v="rep:housing.bath"]').click(); await F('housing.bath').locator('[data-v="housing.bath.steam"]').click(); await F('housing.bath').locator('[data-a=lock]').click()
         n0 = await pg.evaluate("document.querySelectorAll('.f .fh .v:not(:empty)').length"); await pg.locator('.row [data-a=lottery]').click(); t = await txt(pg.locator('#dlg')); ok('抽選は、使っている項目だけ。固定は理由つきで除く', await pg.locator('.li').count() == 1 and '固定している' in t, t); await shot('06_lottery')
         await pg.locator('[data-a=lottery2]').click(); ok('抽選で項目が増えない', n0 == await pg.evaluate("document.querySelectorAll('.f .fh .v:not(:empty)').length") and await txt(F('housing.bath').locator('.fh .v')) == '蒸し風呂'); await pg.locator('#toast [data-a=undo]').click(); ok('抽選を元に戻す', await txt(F('housing.light').locator('.fh .v')) == 'ガス灯')
         # プリセットの競合
@@ -91,7 +92,7 @@ async def main():
         await go('base'); await pg.locator('main [data-a=opensample]').click(); await pg.wait_for_timeout(500)
         for w in (320, 390, 1100):
             await pg.set_viewport_size({'width': w, 'height': 800}); bad = []
-            for h in ['map', 'base', 'entries', 'sheet', 'e-sp2', 'e-cu1', 'e-tr1'] + ['c-' + x for x in ['foundation', 'nation', 'economy', 'transport', 'housing', 'calendar']]:
+            for h in ['easy', 'map', 'base', 'entries', 'sheet', 'e-sp2', 'e-cu1', 'e-tr1'] + ['c-' + x for x in ['foundation', 'nation', 'economy', 'transport', 'housing', 'calendar']]:
                 await go(h)
                 if h[:2] == 'c-' or h[:2] == 'e-': await pg.evaluate("()=>{for(let i=0;i<4;i++){const x=[...document.querySelectorAll('.fh[aria-expanded=false]')][0];if(x)x.click();}}")
                 o = await pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth"); s = await pg.evaluate("[...document.querySelectorAll('main button,main select,main input:not([type=radio]),.dock a')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43.5).length")
@@ -108,7 +109,7 @@ async def main():
             e = q.locator(sel).first; await e.evaluate("e=>{if(!e.closest('dialog'))e.scrollIntoView({block:'center'})}"); await q.wait_for_timeout(180); r = await e.bounding_box(); x, y = r['x'] + r['width'] / 2, r['y'] + r['height'] / 2
             await cd.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y}]}); await q.wait_for_timeout(50); await cd.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); await q.wait_for_timeout(500)
         opened = lambda: q.evaluate("document.querySelector('#dlg').open&&document.activeElement.tagName")
-        await q.goto(U); await q.wait_for_selector('.atlas'); await tap('#q-name'); await q.keyboard.type('試しの島')
+        await q.goto(U); await q.wait_for_selector('.atlas'); await tap('.ways [data-v=free]'); await tap('#q-name'); await q.keyboard.type('試しの島')
         await tap('main [data-a=lottery]'); ok('「おまかせで引く」が、文字を打った直後でも1回で開く', await opened() == 'H2', await opened()); ok('何もない世界では、3項目の案が出る', await q.locator('.li').count() == 3)
         await q.evaluate("window.__s=document.querySelector('[data-b=lo-add]')"); await q.select_option('[data-b=lo-add]', '5'); ok('数を変えても、選択欄を作り直さない', await q.evaluate('window.__s.isConnected') and await q.locator('.li').count() == 5)
         await tap('.li'); await tap('#logo'); ok('1回で入れられ、外した案は入らない', await opened() is False and '4項目' in await txt(q.locator('#toast')), await txt(q.locator('#toast')))
@@ -120,6 +121,46 @@ async def main():
             await tap('#dlg [data-a=close]')
         ok('ほかの小窓も、1回で開く', not bad, bad)
         await q.evaluate("location.hash='c-food'"); await q.wait_for_timeout(150); await tap('[data-b=cq]'); await q.evaluate("window.__i=document.querySelector('[data-b=cq]')"); await q.keyboard.type('酒'); ok('探す欄は、打っても作り直さない（日本語の変換が途切れない）', await q.evaluate('window.__i.isConnected&&document.activeElement===window.__i') and await q.locator('#clist .f').count() < 12); await c3.close()
+        # 3つの設計方法。指だけで、はじめから資料になるまで
+        c3 = await b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); q = await c3.new_page(); q.set_default_timeout(6000); q.on('pageerror', lambda e: errs.append(str(e))); cd = await c3.new_cdp_session(q)
+        W = lambda: q.evaluate("async()=>{const d=await new Promise((r,j)=>{const x=indexedDB.open('worldbuildingStudio-dev');x.onsuccess=()=>r(x.result);x.onerror=j});const n=[...d.objectStoreNames].find(s=>/world/.test(s)),l=await new Promise(r=>{const x=d.transaction(n).objectStore(n).getAll();x.onsuccess=()=>r(x.result)});d.close();const w=l.map(x=>x.world||x).at(-1);return JSON.stringify([w.settings.map(({id,...s})=>s),Object.values(w.entities).map(e=>[e.type,e.name,e.use]),{...w.setup,method:0}])}")
+        pr = lambda s: q.locator(s).first.get_attribute('aria-pressed'); out = lambda: q.locator('#ezout').inner_text()
+        await q.goto(U); await q.wait_for_selector('.ways'); await tap('.ways [data-v=easy]'); n = await q.locator('.ez').count() - 2; ok('かんたん設計は、一画面に5〜10の問い', '#easy' in q.url and 5 <= n <= 10, n)
+        t = await q.locator('main').inner_text(); ok('一つも答えなくても、催促しない', not any(x in t for x in ['必須', '未入力', '未設定', '%', '残り']))
+        for s in ['[data-a=setup][data-v=fantasy]', '[data-a=ezlevel][data-v="2"]', '[data-v="geography.terrain.islands"]', '[data-a=ezsp][data-v=elf]', '[data-v="magic.exists.%s"]' % (await q.evaluate("document.querySelector('[data-v^=\"magic.exists.\"]').dataset.v")).split('.')[-1], '[data-v="foundation.tone.quiet"]']:
+            await tap(s)
+            if await pr(s) != 'true': ok('かんたん設計：1回で選べる ' + s, False)
+        t = await out(); ok('同じ画面で、資料ができていく', all(x in t for x in ['ファンタジー', '中世', '群島', 'エルフ', '静かな日常']), t)
+        await tap('[data-fk=zname]'); await q.keyboard.type('霧灯の島々'); await tap('#zsp'); await q.keyboard.type('霧を食べる人々'); await tap('[data-a=ezspadd]'); t = await out(); ok('自由に書いたものも入る', '霧灯の島々' in t and '霧を食べる人々' in t, t)
+        await tap('[data-a=ezsp][data-v=elf]'); ok('種族は、もう一度押すと外れる', await pr('[data-a=ezsp][data-v=elf]') == 'false' and 'エルフ' not in await out()); await tap('[data-a=ezsp][data-v=elf]')
+        await tap('[data-a=eznone]'); ok('「この世界には無い」と決められる', '存在しない' in await out()); await tap('[data-v^="magic.exists."]'); ok('無いと決めたあとでも、1回で選び直せる', '存在しない' not in await out() and await pr('[data-a=eznone]') == 'false' and await pr('[data-v^="magic.exists."]') == 'true')
+        k = await q.locator('[data-v^="foundation.tone."]').count(); await tap('[data-v="rep:foundation.tone"]'); ok('ほかの候補も開ける', await q.locator('[data-v^="foundation.tone."]').count() > k)
+        await q.wait_for_timeout(700); w0 = await W(); m = []
+        for v, sel in [('free', '.mt [data-v=free]'), ('full', '.mt [data-v=full]'), ('easy', '.mt [data-v=easy]')]:
+            await tap(sel); await q.wait_for_timeout(700); m.append(await W() == w0)
+        ok('設計方法を変えても、決めたことは一つも変わらない', all(m), m); ok('かんたん設計に戻ると、選んだものが見えている', await pr('[data-v="geography.terrain.islands"]') == 'true')
+        await q.goto(U); await q.reload(); await q.wait_for_selector('main h2'); ok('次に開いたときも、かんたん設計から', await q.locator('.ez').count() > 5); cnt = {}
+        for v in ['free', 'full']:
+            await q.evaluate("location.hash='map'"); await q.wait_for_timeout(150); await tap(f'.mt [data-v={v}]'); await q.evaluate("location.hash='c-housing'"); await q.wait_for_timeout(200); a = await q.locator('.f').count(); await tap('.f[data-k="housing.home_type@~"] .fh'); cnt[v] = (a, await q.locator('.f[data-k="housing.home_type@~"] .op button').count()); await tap('.f[data-k="housing.home_type@~"] .fh')
+        full = await q.evaluate("fetch('data/bundle.json').then(r=>r.json()).then(b=>{const f=b.cats.find(c=>c.id==='housing').subs.flatMap(s=>s.fields);return[f.filter(x=>!x.entity).length,f.find(x=>x.id==='housing.home_type').options.length]})")
+        ok('じっくりは代表的な項目と候補から、詳細はすべて', cnt['free'][0] < cnt['full'][0] == full[0] and cnt['free'][1] < cnt['full'][1], (cnt, full))
+        # 選ぶ操作の5条件：押した場所が動かない・二重に反応しない・素早い二度押しで外れない・一つだけ選ぶ項目・文字を打った直後
+        async def at(s, center=True):
+            e = q.locator(s).first
+            if center: await e.evaluate("e=>e.scrollIntoView({block:'center'})"); await q.wait_for_timeout(180)
+            r = await e.bounding_box(); return r['x'] + r['width'] / 2, r['y'] + 20
+        async def hit(x, y, gap=40):
+            await cd.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y}]}); await q.wait_for_timeout(gap); await cd.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+        async def drift(sels):
+            o = []
+            for s in sels: p0 = await at(s); await hit(*p0); await q.wait_for_timeout(150); o.append(round((await at(s, False))[1] - p0[1]))
+            return o
+        await q.evaluate("location.hash='c-clothing'"); await q.wait_for_timeout(200); await tap('.f[data-k="clothing.daily@~"] .fh'); L = [f'[data-v="{v}"]' for v in await q.locator('.f[data-k="clothing.daily@~"] .op button').evaluate_all('e=>e.map(x=>x.dataset.v)')]
+        d = await drift(L); ok('複数選択：全部を続けて選んでも、押した場所が動かない', not any(d) and [await pr(s) for s in L] == ['true'] * len(L), d); d = await drift(L); ok('続けて外しても動かない', not any(d) and [await pr(s) for s in L] == ['false'] * len(L), d)
+        p0 = await at(L[1]); await hit(*p0); await q.wait_for_timeout(90); await hit(*p0); await q.wait_for_timeout(200); ok('素早い二度押しでも、選んだまま', await pr(L[1]) == 'true'); await q.wait_for_timeout(400); await hit(*p0); await q.wait_for_timeout(150); ok('少し間を置いた1回で外れる', await pr(L[1]) == 'false')
+        await tap('.f[data-k="clothing.daily@~"] [data-b=free]'); await q.keyboard.type('麻の上着'); d = await drift(L[2:3]); ok('文字を打った直後の1回で選べて、文字も残り、動かない', await pr(L[2]) == 'true' and not any(d) and '麻の上着' in await q.locator('.f[data-k="clothing.daily@~"] .fh .v').inner_text(), d)
+        await q.evaluate("location.hash='c-politics'"); await q.wait_for_timeout(200); await tap('.f[data-k="politics.government@~"] .fh'); L = [f'[data-v="{v}"]' for v in (await q.locator('.f[data-k="politics.government@~"] .op button').evaluate_all('e=>e.map(x=>x.dataset.v)'))[:4]]
+        d = await drift(L); a = [await pr(s) for s in L]; ok('単一選択：選び直すと、最後の一つだけが残る。動かない', a == ['false'] * 3 + ['true'] and not any(d), (a, d)); d = await drift(L[3:]); ok('単一選択：もう1回のタップで外れる', await pr(L[3]) == 'false' and not any(d), d); await c3.close()
         # 保存領域が使えないとき
         c2 = await b.new_context(); await c2.add_init_script("Object.defineProperty(window,'indexedDB',{value:undefined})"); p3 = await c2.new_page(); await p3.goto(U); await p3.wait_for_selector('.atlas'); ok('保存できない環境では、はっきり知らせる', '保存できません' in await txt(p3.locator('#notice')))
         ok('JavaScriptのエラーがない', not errs, errs[:4]); ok('外部への通信がない', not ext, ext[:3]); await b.close()

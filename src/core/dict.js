@@ -15,3 +15,11 @@ export function fits(f,o,setup){
   const lv=(f.axis==='tech'?setup.tech:setup.era)||[];
   return!(o.levels&&lv.length&&!lv.includes('mixed')&&!lv.includes('free')&&!lv.some(n=>o.levels.includes(n)));
 }
+/* 設計方法。見せる項目と候補の量だけを変える。データは共通で、方法を変えても設定は動かない */
+export const methodOf=setup=>['easy','full'].includes(setup.method)?setup.method:'free';
+export const depthOf=setup=>({easy:1,full:3})[setup.method]||setup.density;
+// 最初に見せる候補。条件に合うものが8つ以上あるときだけ、代表的なものに絞る
+export function leading(f,setup){
+  const ok=f.options.filter(o=>fits(f,o,setup));if(ok.length<8||setup.method==='full')return ok;
+  const r=new Set(ok.filter(o=>f.rep?.includes(o.id)));for(const o of ok){if(r.size>=5)break;r.add(o);}return ok.filter(o=>r.has(o));
+}

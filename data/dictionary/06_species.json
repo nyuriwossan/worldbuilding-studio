@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "species",
  "no": "06",
@@ -312,6 +312,14 @@
        ],
        "mean": "神、または神に近いとされる位。"
       }
+     ],
+     "rep": [
+      "species.sp_kind.organic",
+      "species.sp_kind.long",
+      "species.sp_kind.shifting",
+      "species.sp_kind.spirit",
+      "species.sp_kind.undead",
+      "species.sp_kind.made"
      ]
     },
     {
@@ -430,6 +438,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "species.sp_look.humanlike",
+      "species.sp_look.ears",
+      "species.sp_look.horns",
+      "species.sp_look.tail",
+      "species.sp_look.wings",
+      "species.sp_look.scales"
      ]
     },
     {
@@ -918,6 +934,14 @@
        "label": "場所を選ばない",
        "hint": "どこにでもいて、どこでもよそ者。"
       }
+     ],
+     "rep": [
+      "species.sp_habitat.city",
+      "species.sp_habitat.forest",
+      "species.sp_habitat.mountain",
+      "species.sp_habitat.under",
+      "species.sp_habitat.water",
+      "species.sp_habitat.any"
      ]
     },
     {
@@ -1048,6 +1072,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "species.sp_food.omnivore",
+      "species.sp_food.meat",
+      "species.sp_food.plant",
+      "species.sp_food.energy",
+      "species.sp_food.blood",
+      "species.sp_food.none"
      ]
     }
    ]
@@ -1130,6 +1162,14 @@
        "label": "特に目立たない",
        "hint": "道具と協力で補ってきた歴史がある。"
       }
+     ],
+     "rep": [
+      "species.sp_body.strength",
+      "species.sp_body.speed",
+      "species.sp_body.sense",
+      "species.sp_body.flight",
+      "species.sp_body.heal",
+      "species.sp_body.average"
      ]
     },
     {
@@ -1299,6 +1339,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "species.sp_weak.sun",
+      "species.sp_weak.cold",
+      "species.sp_weak.heat",
+      "species.sp_weak.iron",
+      "species.sp_weak.holy",
+      "species.sp_weak.name"
      ]
     },
     {

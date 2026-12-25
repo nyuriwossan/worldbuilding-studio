@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "arts",
  "no": "17",
@@ -77,6 +77,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "arts.art.music",
+      "arts.art.dance",
+      "arts.art.theater",
+      "arts.art.letters",
+      "arts.art.paint",
+      "arts.art.craft"
      ]
     },
     {
@@ -242,6 +250,14 @@
        "label": "決闘や闘技を見る",
        "hint": "血を見た夜の、食欲。"
       }
+     ],
+     "rep": [
+      "arts.play.tavern",
+      "arts.play.game",
+      "arts.play.gamble",
+      "arts.play.sport",
+      "arts.play.read",
+      "arts.play.screen"
      ]
     },
     {
@@ -392,6 +408,14 @@
        "label": "出会い・恋の日",
        "hint": "贈り物の意味を、知らずに渡す人。"
       }
+     ],
+     "rep": [
+      "arts.fe_kind.harvest",
+      "arts.fe_kind.faith",
+      "arts.fe_kind.season",
+      "arts.fe_kind.light",
+      "arts.fe_kind.contest",
+      "arts.fe_kind.memorial"
      ]
     },
     {

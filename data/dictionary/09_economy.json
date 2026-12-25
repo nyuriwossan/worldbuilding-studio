@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "economy",
  "no": "09",
@@ -188,6 +188,14 @@
        "hint": "実物を見た者は、ほとんどいない。",
        "mean": "口座の残高のように、記録された数字だけでやりとりするお金。"
       }
+     ],
+     "rep": [
+      "economy.cu_form.coin",
+      "economy.cu_form.paper",
+      "economy.cu_form.digital",
+      "economy.cu_form.crystal",
+      "economy.cu_form.goods",
+      "economy.cu_form.token"
      ]
     },
     {
@@ -736,6 +744,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "economy.industry.farm",
+      "economy.industry.fish",
+      "economy.industry.mine",
+      "economy.industry.craft",
+      "economy.industry.factory",
+      "economy.industry.trade"
      ]
     },
     {

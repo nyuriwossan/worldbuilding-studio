@@ -4,7 +4,7 @@ import {rules,rejected} from '../source/rules.mjs';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const rd=f=>fs.readFileSync(path.join(root,f),'utf8');
 const wr=(f,o)=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,typeof o==='string'?o:JSON.stringify(o,null,1)+'\n');};
-export const DICT_VERSION='0.2.0';
+export const DICT_VERSION='0.2.1';
 const MODE={R:'realistic',A:'alt_real',F:'fantasy',S:'sf'};
 const TYPES=['single','multi','text','longtext','number','unitnumber','table'];
 const errs=[];const cats=[];const cites={}; // 統合元の名前 → 対応先
@@ -45,6 +45,10 @@ const F=new Map(fields.map(f=>[f.id,f])),O=new Map(options.map(o=>[o.id,o]));
 for(const[t,id]of Object.entries(NAME_FIELDS)){if(!F.has(id)||F.get(id).entity!==t)errs.push('名前の項目が不正 '+id);else F.get(id).role='name';}
 fields.forEach(f=>{if(f.entity&&!NAME_FIELDS[f.entity])errs.push('未知の登録種別 '+f.id);});
 let means=0;rd('source/glossary.txt').split('\n').forEach((l,i)=>{if(!l||l[0]==='#')return;const[id,mean]=l.split('|');const t=O.get(id)||F.get(id);if(!t)errs.push(`glossary:${i+1} 不明なID ${id}`);else if(t.mean)errs.push('意味が二重 '+id);else{t.mean=mean;means++;}});
+// 代表的な候補。最初に見せるものの印で、候補そのものは減らさない
+let reps=0;rd('source/representative.txt').split('\n').forEach((l,i)=>{if(!l||l[0]==='#')return;const[id,s]=l.split('|'),f=F.get(id),at=`representative:${i+1} `;if(!f?.options)return errs.push(at+'選択式ではない '+id);
+ const ids=s.trim().split(/\s+/).map(x=>id+'.'+x);ids.forEach(x=>f.options.some(o=>o.id===x)||errs.push(at+'不明な選択肢 '+x));if(ids.length<5||ids.length>8||new Set(ids).size!==ids.length)errs.push(at+'5〜8件にする '+id);f.rep=f.options.map(o=>o.id).filter(x=>ids.includes(x));reps++;});
+fields.forEach(f=>{if((f.options?.length||0)>=8&&!f.rep)errs.push('代表的な候補がない '+f.id);});
 // 名前が完全に一致する選択肢・項目は自動で対応づける
 const byLabel={};options.forEach(o=>(byLabel[o.label]??=[]).push(o.id));fields.forEach(f=>(byLabel[f.label]??=[]).push(f.id));
 // 種族
@@ -78,4 +82,4 @@ wr('data/rules.json',{schema:'wbs-rules',version:DICT_VERSION,levels:{A:'明示�
 const bundle={version:DICT_VERSION,cats:cats.map(c=>({id:c.id,no:c.no,label:c.label,subs:c.subcategories})),species,setup,presets:presets.presets,rules,priceSamples:JSON.parse(rd('source/price-samples.json')),nameFields:NAME_FIELDS};
 fs.writeFileSync(path.join(root,'data/bundle.json'),JSON.stringify(bundle));
 wr('work/cites.json',{cites,byLabel,rejected,ruleFrom:rules.map(r=>[r.id,r.from])});
-console.log(`カテゴリ${cats.length} 小分類${cats.reduce((n,c)=>n+c.subcategories.length,0)} 項目${fields.length} 選択肢${options.length} 種族${species.length} ルール${rules.length}(${['A','B','C'].map(l=>l+rules.filter(r=>r.level===l).length)}) プリセット${presets.presets.length} 意味説明${means} エラー${errs.length}`);
+console.log(`カテゴリ${cats.length} 小分類${cats.reduce((n,c)=>n+c.subcategories.length,0)} 項目${fields.length} 選択肢${options.length} 種族${species.length} ルール${rules.length}(${['A','B','C'].map(l=>l+rules.filter(r=>r.level===l).length)}) プリセット${presets.presets.length} 意味説明${means} 代表候補の指定${reps}項目 エラー${errs.length}`);

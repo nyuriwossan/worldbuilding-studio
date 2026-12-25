@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "technology",
  "no": "08",
@@ -219,6 +219,15 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "technology.power.human",
+      "technology.power.animal",
+      "technology.power.water",
+      "technology.power.steam",
+      "technology.power.electric",
+      "technology.power.nuclear",
+      "technology.power.arcane"
      ]
     },
     {
@@ -651,6 +660,15 @@
        ],
        "mean": "ある物質を、金などの別の物質に変えようとする技術や学問。"
       }
+     ],
+     "rep": [
+      "technology.frontier.heritage",
+      "technology.frontier.info",
+      "technology.frontier.robot",
+      "technology.frontier.cyber",
+      "technology.frontier.space",
+      "technology.frontier.automata",
+      "technology.frontier.alchemy"
      ]
     },
     {

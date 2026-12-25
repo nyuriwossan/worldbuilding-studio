@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "conflict",
  "no": "22",
@@ -72,6 +72,14 @@
        "hint": "被害を届け出ると、自分が捕まる。",
        "mean": "法律の保護や権利の対象から、外されていること。"
       }
+     ],
+     "rep": [
+      "conflict.gap.status",
+      "conflict.gap.wealth",
+      "conflict.gap.region",
+      "conflict.gap.species",
+      "conflict.gap.ability",
+      "conflict.gap.gender"
      ]
     },
     {
@@ -180,6 +188,14 @@
        "label": "元の住民と新しい住民",
        "hint": "三代住んでも、新しい人。"
       }
+     ],
+     "rep": [
+      "conflict.tension.faith",
+      "conflict.tension.tradition",
+      "conflict.tension.generation",
+      "conflict.tension.control",
+      "conflict.tension.resource",
+      "conflict.tension.regulation"
      ]
     },
     {
@@ -287,6 +303,14 @@
        "label": "戦争が近い",
        "hint": "靴の注文が、増えている。"
       }
+     ],
+     "rep": [
+      "conflict.crisis.environment",
+      "conflict.crisis.disease",
+      "conflict.crisis.population",
+      "conflict.crisis.debt",
+      "conflict.crisis.succession",
+      "conflict.crisis.war"
      ]
     },
     {

@@ -1,0 +1,53 @@
+# 代表的な候補。選択肢が8つ以上ある項目で、最初に見せるものを選ぶ（docs/UI.md「設計方法」）
+# 項目ID|候補の短いID（空白区切り）。並び順は辞書のまま。ここに無い候補も「ほかの候補も見る」で全部出る。辞書は減らさない
+# 選ぶ基準：多くの作品で使われる／互いに違いがはっきりしている／説明なしでも意味が分かる
+foundation.tone|hopeful quiet wonder harsh twilight uneasy
+foundation.layout|single layered parallel closed islands worlds
+geography.terrain|plain highland islands desert forest sky artificial
+nation.form|kingdom empire republic federation citystate theocracy
+nation.place_type|capital port fort market farm academic
+nation.place_facility|market clinic school inn worship station
+politics.government|monarchy constitutional elected council clerical military
+politics.punishment|fine prison labor exile death seal
+species.sp_kind|organic long shifting spirit undead made
+species.sp_look|humanlike ears horns tail wings scales
+species.sp_habitat|city forest mountain under water any
+species.sp_food|omnivore meat plant blood energy none
+species.sp_body|strength speed sense flight heal average
+species.sp_weak|sun cold heat iron holy name
+magic.ab_source|element inner ambient spirit divine knowledge
+magic.ab_origin|blood innate awaken study contract tool
+magic.ab_use|chant gesture draw ritual will device
+magic.ab_effect|attack heal protect move know summon life
+technology.power|human animal water steam electric nuclear arcane
+technology.frontier|heritage info robot cyber space automata alchemy
+economy.cu_form|coin paper digital crystal goods token
+economy.industry|farm fish mine craft factory trade
+transport.main|walk ride cart sail rail car airship space
+transport.co_kind|messenger bird post phone network magic
+housing.material|wood stone earth cloth iron magic
+housing.home_type|farm row shop apartment detached tent
+housing.water|tap shared_tap well surface seller magic
+housing.bath|home public river wipe hot_spring rare
+housing.fa_type|inn shop tavern hospital school temple
+food.staple|grain root fish meat bean synth
+food.preserve|dry salt smoke ferment can cold
+food.eatout|stall inn restaurant canteen delivery none
+clothing.daily|simple layer light uniform fashion work
+clothing.material|plant wool silk leather synthetic arcane
+work.school|home private temple public craft academy
+work.subjects|letters count faith history body science
+work.jobs|farmer artisan merchant soldier healer office mage
+medicine.medicine|folk herb faith surgery modern magic
+arts.art|music dance theater letters paint craft
+arts.play|tavern game gamble sport read screen
+arts.fe_kind|harvest faith season light contest memorial
+language.special|ancient magic sign trade species youth
+language.person_name|given family_first given_first parent place title
+calendar.type|solar lunar lunisolar farm faith own
+history.now|postwar revolution peace ruin disaster innovation
+history.ev_kind|founding war disaster reform discovery death
+organization.or_kind|court army knights church guild company school
+conflict.gap|status wealth region species ability gender
+conflict.tension|faith tradition generation control resource regulation
+conflict.crisis|environment disease population debt succession war

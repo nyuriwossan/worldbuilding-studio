@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "clothing",
  "no": "13",
@@ -83,6 +83,14 @@
         8
        ]
       }
+     ],
+     "rep": [
+      "clothing.daily.simple",
+      "clothing.daily.layer",
+      "clothing.daily.light",
+      "clothing.daily.uniform",
+      "clothing.daily.fashion",
+      "clothing.daily.work"
      ]
     },
     {
@@ -151,6 +159,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "clothing.material.plant",
+      "clothing.material.wool",
+      "clothing.material.silk",
+      "clothing.material.leather",
+      "clothing.material.synthetic",
+      "clothing.material.arcane"
      ]
     },
     {

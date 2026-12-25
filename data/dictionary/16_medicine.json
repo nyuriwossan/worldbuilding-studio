@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "medicine",
  "no": "16",
@@ -97,6 +97,14 @@
         8
        ]
       }
+     ],
+     "rep": [
+      "medicine.medicine.folk",
+      "medicine.medicine.herb",
+      "medicine.medicine.faith",
+      "medicine.medicine.surgery",
+      "medicine.medicine.modern",
+      "medicine.medicine.magic"
      ]
     },
     {

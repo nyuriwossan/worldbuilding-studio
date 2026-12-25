@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "geography",
  "no": "02",
@@ -93,6 +93,15 @@
         8
        ]
       }
+     ],
+     "rep": [
+      "geography.terrain.plain",
+      "geography.terrain.highland",
+      "geography.terrain.islands",
+      "geography.terrain.desert",
+      "geography.terrain.forest",
+      "geography.terrain.sky",
+      "geography.terrain.artificial"
      ]
     },
     {

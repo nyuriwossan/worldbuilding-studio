@@ -2,7 +2,7 @@
 "properties":{
 "format":{"const":"worldbuilding-studio.world"},"schemaVersion":{"const":2},"rev":{"type":"integer","description":"保存のたびに増える番号。別の画面との競合を見つけるために使う"},"dictionaryVersion":{"type":"string","description":"作成時の辞書の版。参考情報で、読み込みの条件にはしない"},"id":{"type":"string"},
 "meta":{"type":"object","required":["title"],"properties":{"title":{"type":"string"},"memo":{"type":"string"},"createdAt":{"type":"string"},"updatedAt":{"type":"string"},"copiedFrom":{"type":["string","null"]}}},
-"setup":{"type":"object","properties":{"modes":{"type":"array","items":{"enum":["realistic","alt_real","fantasy","sf","mixed"]}},"note":{"type":"string"},"era":{"$ref":"#/$defs/levels"},"tech":{"$ref":"#/$defs/levels"},"specials":{"type":"array","items":{"type":"string"}},"scale":{"type":"string"},"density":{"enum":[1,2,3]}}},
+"setup":{"type":"object","properties":{"modes":{"type":"array","items":{"enum":["realistic","alt_real","fantasy","sf","mixed"]}},"note":{"type":"string"},"era":{"$ref":"#/$defs/levels"},"tech":{"$ref":"#/$defs/levels"},"specials":{"type":"array","items":{"type":"string"}},"scale":{"type":"string"},"density":{"enum":[1,2,3]},"method":{"enum":["","easy","free","full"],"description":"設計方法。見せ方だけを変え、設定の中身には影響しない。空は、まだ選んでいない"}}},
 "settings":{"type":"array","items":{"$ref":"#/$defs/setting"}},
 "entities":{"type":"object","additionalProperties":{"$ref":"#/$defs/entity"}},
 "marks":{"type":"object","description":"警告への対応。キーは ルールID@登録ID@時代ID","additionalProperties":{"type":"object","required":["status"],"properties":{"status":{"enum":["ignored","held","resolved"]},"note":{"type":"string"},"at":{"type":"string"},"basis":{"type":"string","description":"対応したときの値の要約。値が変わったら、もう一度知らせる"}}}},

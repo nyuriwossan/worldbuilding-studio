@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "organization",
  "no": "21",
@@ -134,6 +134,15 @@
        "label": "寄り合いの連合",
        "hint": "目的は一つ、理由は人数分。"
       }
+     ],
+     "rep": [
+      "organization.or_kind.court",
+      "organization.or_kind.army",
+      "organization.or_kind.knights",
+      "organization.or_kind.church",
+      "organization.or_kind.guild",
+      "organization.or_kind.company",
+      "organization.or_kind.school"
      ]
     },
     {

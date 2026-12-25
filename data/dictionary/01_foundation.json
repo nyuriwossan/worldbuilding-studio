@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "foundation",
  "no": "01",
@@ -109,6 +109,14 @@
        "label": "薄気味悪さが日常にある",
        "hint": "説明のつかないことを、皆が見ないふりをしている。"
       }
+     ],
+     "rep": [
+      "foundation.tone.hopeful",
+      "foundation.tone.quiet",
+      "foundation.tone.wonder",
+      "foundation.tone.harsh",
+      "foundation.tone.twilight",
+      "foundation.tone.uneasy"
      ]
     }
    ]
@@ -193,6 +201,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "foundation.layout.single",
+      "foundation.layout.layered",
+      "foundation.layout.parallel",
+      "foundation.layout.closed",
+      "foundation.layout.islands",
+      "foundation.layout.worlds"
      ]
     },
     {

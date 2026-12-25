@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "food",
  "no": "12",
@@ -80,6 +80,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "food.staple.grain",
+      "food.staple.root",
+      "food.staple.fish",
+      "food.staple.meat",
+      "food.staple.bean",
+      "food.staple.synth"
      ]
     },
     {
@@ -434,6 +442,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "food.preserve.dry",
+      "food.preserve.salt",
+      "food.preserve.smoke",
+      "food.preserve.ferment",
+      "food.preserve.can",
+      "food.preserve.cold"
      ]
     },
     {
@@ -736,6 +752,14 @@
        "label": "外で食べる習慣がない",
        "hint": "旅人は、どこかの家に招かれるしかない。"
       }
+     ],
+     "rep": [
+      "food.eatout.stall",
+      "food.eatout.inn",
+      "food.eatout.restaurant",
+      "food.eatout.canteen",
+      "food.eatout.delivery",
+      "food.eatout.none"
      ]
     },
     {

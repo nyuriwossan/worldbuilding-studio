@@ -1,5 +1,5 @@
-import {S,on,change,back,forward,flush,status,open,overwrite} from './state.js';
-import {indexDict,TYPES,SCOPE_TYPES,HOME} from '../core/dict.js';
+import {S,on,change,setMethod,back,forward,flush,status,open,overwrite} from './state.js';
+import {indexDict,TYPES,SCOPE_TYPES,HOME,depthOf} from '../core/dict.js';
 import {newWorld,migrate,getRec,ensureRec,dropRec,tidy,togglePick,setHandling,hasValue,isActive,addEntity,deleteEntity,references,toggleLink,ofType,uid,isBlankRow} from '../core/model.js';
 import {targets,draw,applyDraw} from '../core/lottery.js';
 import {plan,applyPlan} from '../core/preset.js';
@@ -8,23 +8,30 @@ import {openStore,memoryStore,restore,dbName} from '../core/storage.js';
 import {valueText} from '../core/text.js';
 import {currencyUnits,viewOf} from '../core/quantity.js';
 import {esc,ctxOf,headTag,headValue,tools,derive,isSpecific} from './field.js';
+import {toggleLevel,toggleSpecies,addSpecies} from '../core/easy.js';
 import * as V from './views.js';
+import {easy,outHTML} from './easy.js';
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
 /* ---------- 描画 ---------- */
-let pendingGo=null,byTouch=false,openedAt=0;
+let pendingGo=null,byTouch=false,openedAt=0,held=null;
+const home=()=>S.w.setup.method==='easy'?'easy':'map';
+// 押した場所を、画面の同じ高さに保つ。Safariは、上の表示が増えたときに自動で補正しない
+const topOf=n=>n?.isConnected?n.getBoundingClientRect().top:null;
+function steady(n,fn){const a=topOf(n);fn();const b=topOf(n);if(a!=null&&b!=null&&Math.abs(b-a)>=1)scrollBy(0,b-a);}
+const byData=(k,v)=>v==null?null:[...main.querySelectorAll(`[data-${k}]`)].find(x=>x.dataset[k]===v);
 function render(){
-  const h=decodeURIComponent(location.hash.slice(1))||'map',fk=document.activeElement?.dataset?.fk,sc=[document.activeElement?.selectionStart,document.activeElement?.selectionEnd],y=scrollY;
+  const h=decodeURIComponent(location.hash.slice(1))||home(),fk=document.activeElement?.dataset?.fk,sc=[document.activeElement?.selectionStart,document.activeElement?.selectionEnd],y=scrollY,a=held?.isConnected&&main.contains(held)?held:null,aB=a?.closest('.f'),aK=a?.dataset.fk?['fk',a.dataset.fk]:aB?['k',aB.dataset.k]:null,aT=aK?topOf(aK[0]==='fk'?a:aB):null;
   if(S.scope&&!S.w.entities[S.scope])S.scope=null;if(S.era&&!S.w.entities[S.era])S.era=null;
   const c=h.startsWith('c-')?h.slice(2):null,e=h.startsWith('e-')?h.slice(2):null;
-  main.innerHTML=c?V.category(c):e?V.entry(e):({map:V.map,base:V.base,entries:V.entries,sheet:V.sheet}[h]||V.map)();
+  main.innerHTML=c?V.category(c):e?V.entry(e):({map:V.map,easy,base:V.base,entries:V.entries,sheet:V.sheet}[h]||V.map)();
   $('#side').innerHTML=V.side(c||(e&&S.w.entities[e]?HOME[S.w.entities[e].type]:null));
-  const tab=c?'map':e?'entries':h;document.querySelectorAll('.dock a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const ez=S.w.setup.method==='easy',tab=c?'map':e?'entries':h;$('.dock').innerHTML=(ez?[['easy','かんたん'],['map','海図'],['base','基本'],['sheet','まとめ']]:[['map','海図'],['base','基本'],['entries','登録'],['sheet','まとめ']]).map(([v,l])=>`<a href="#${v}">${l}</a>`).join('');document.querySelectorAll('.dock a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#undo').disabled=!S.undo.length;$('#redo').disabled=!S.redo.length;
   if(fk&&!byTouch){const n=[...main.querySelectorAll('[data-fk]')].find(x=>x.dataset.fk===fk);if(n){n.focus({preventScroll:true});if(sc[0]!=null&&n.setSelectionRange)try{n.setSelectionRange(...sc);}catch{}}}
-  scrollTo(0,y);
+  scrollTo(0,y);if(aT!=null){const b=topOf(byData(...aK));if(b!=null&&Math.abs(b-aT)>=1)scrollBy(0,b-aT);}
 }
 function patch(f,ctx,k){ // 入力中は、その項目の見出しと計算欄だけを直す（入力欄を作り直さない）
-  const n=[...main.querySelectorAll('.f')].find(x=>x.dataset.k===k);if(n){n.querySelector('.fh .t').innerHTML=headTag(f,ctx);n.querySelector('.fh .v').innerHTML=headValue(f,ctx);const t=n.querySelector('.tools'),d=n.querySelector('.derive');if(t&&!t.contains(document.activeElement))t.innerHTML=tools(f,ctx);if(d&&!d.contains(document.activeElement))d.innerHTML=derive(f,ctx);}
+  const n=byData('k',k);if(n?.querySelector('.fh'))steady(main.contains(document.activeElement)&&document.activeElement!==main?document.activeElement:null,()=>{n.querySelector('.fh .t').innerHTML=headTag(f,ctx);n.querySelector('.fh .v').innerHTML=headValue(f,ctx);const t=n.querySelector('.tools'),d=n.querySelector('.derive');if(t&&!t.contains(document.activeElement))t.innerHTML=tools(f,ctx);if(d&&!d.contains(document.activeElement))d.innerHTML=derive(f,ctx);});
   $('#undo').disabled=!S.undo.length;$('#redo').disabled=true;
 }
 addEventListener('hashchange',()=>{S.cq='';const g=pendingGo;pendingGo=null;render();if(g){const n=[...main.querySelectorAll('.f')].find(x=>x.dataset.k.startsWith(g+'@'));if(n){n.scrollIntoView({block:'center'});n.querySelector('.fh').focus({preventScroll:true});return;}}scrollTo(0,0);main.focus({preventScroll:true});});
@@ -60,21 +67,27 @@ function bind(t,ev){
   if(!sel)patch(f,ctx,k);t.setAttribute('aria-invalid',!ok);if(!ok)status('数字で書いてください');
 }
 main.addEventListener('input',e=>bind(e.target,'input'));main.addEventListener('change',e=>bind(e.target,'change'));dlg.addEventListener('input',e=>bind(e.target,'input'));dlg.addEventListener('change',e=>{if(e.target.dataset.b)bind(e.target,'change');});
-main.addEventListener('change',e=>{const t=e.target;if(t.dataset.a!=='hand')return;const k=t.closest('.f').dataset.k,{f,ctx}=ctxOf(k),own=getRec(S.w,f,ctx),v=t.value;
+main.addEventListener('change',e=>{const t=e.target;if(t.dataset.a!=='hand')return;held=t;const k=t.closest('.f').dataset.k,{f,ctx}=ctxOf(k),own=getRec(S.w,f,ctx),v=t.value;
   if(v==='active'&&!own){S.draft.add(k);return render();}S.draft.delete(k);if(v==='inherit'&&!own)return render();
-  const had=own&&hasValue(own);change(w=>setHandling(w,f,ctx,v));if(v==='active'&&!getRec(S.w,f,ctx)){S.draft.add(k);render();}if(v==='inherit'&&had)toast('上位の設定を引き継ぐようにしました',true);});
+  const had=own&&hasValue(own);change(w=>setHandling(w,f,ctx,v));if(v==='active'&&!getRec(S.w,f,ctx)){S.draft.add(k);render();}held=null;if(v==='inherit'&&had)toast('上位の設定を引き継ぐようにしました',true);});
 /* ---------- 操作 ---------- */
 const A={
   undo(){back();$('#toast').innerHTML='';},redo:forward,close(){dlg.close();},
   toggle(t,k){S.open.has(k)?S.open.delete(k):S.open.add(k);render();},
-  go(t){const f=S.dict.fields.get(t.dataset.v);if(!f.entity){S.open.add(f.id+'@'+(S.scope||'')+'~'+(S.era||''));const s=S.dict.catOf.get(f.id).subs.find(x=>x.fields.includes(f));if(f.density>S.w.setup.density)S.more.add(s.id);pendingGo=f.id;}},
+  go(t){const f=S.dict.fields.get(t.dataset.v);if(!f.entity){S.open.add(f.id+'@'+(S.scope||'')+'~'+(S.era||''));const s=S.dict.catOf.get(f.id).subs.find(x=>x.fields.includes(f));if(f.density>depthOf(S.w.setup))S.more.add(s.id);S.more.add('rep:'+f.id);pendingGo=f.id;}},
+  method(t){const v=t.dataset.v,at=location.hash.slice(1)||home();setMethod(v);if(v==='easy')goTo('easy');else if(at==='easy')goTo('map');else render();},
+  flag(t){const v=t.dataset.v;S.more.has(v)?S.more.delete(v):S.more.add(v);render();},
+  ezlevel(t){const v=t.dataset.v;change(w=>toggleLevel(w,/^\d$/.test(v)?+v:v));},
+  ezsp(t){if(twice(t))return;species(t,{tpl:S.dict.species.find(x=>x.id===t.dataset.v)});},ezsp2(t){if(twice(t))return;species(t,{id:t.dataset.v});},
+  ezspadd(){const n=$('#zsp').value;if(!n.trim())return $('#zsp').focus();change(w=>addSpecies(w,n));toast(`「${n.trim()}」を足しました`,true);},
+  eznone(t,k,f,x){change(w=>{const r=ensureRec(w,f,x);r.state=r.state==='absent'?'set':'absent';r.origin='author';tidy(w,f,x);});},
   common(){S.scope=S.era=null;S.draft.clear();render();},
   used(){S.used=!S.used;render();},more2(t){const v=t.dataset.v;S.more.has(v)?S.more.delete(v):S.more.add(v);render();},
   more(t,k){S.more.has(k)?S.more.delete(k):S.more.add(k);render();},
   // 選ぶたびに画面を作り直さず、その項目の表示だけを直す（iPhoneで次のタップが効かなくなるのを避ける）
-  pick(t,k,f,x){const had=!!getRec(S.w,f,x);change(w=>togglePick(w,S.dict,f,x,t.dataset.v),{render:false});const r=getRec(S.w,f,x);
+  pick(t,k,f,x){if(twice(t))return;const was=getRec(S.w,f,x)?.state,had=!!was;change(w=>togglePick(w,S.dict,f,x,t.dataset.v),{render:false});const r=getRec(S.w,f,x);if(had&&was!=='set')return render();
     if(isSpecific(x)&&!f.entity&&had!==!!r){if(!r)S.draft.add(k);return render();}
-    t.closest('.op').querySelectorAll('[data-a=pick]').forEach(b=>b.setAttribute('aria-pressed',!!r?.picks?.includes(b.dataset.v)));patch(f,x,k);},
+    steady(t,()=>{t.closest('.op,.chips').querySelectorAll('[data-a=pick]').forEach(b=>b.setAttribute('aria-pressed',!!r?.picks?.includes(b.dataset.v)));patch(f,x,k);});},
   state(t,k,f,x){change(w=>{const r=ensureRec(w,f,x);r.state=t.dataset.v;r.origin='author';tidy(w,f,x);});if(isSpecific(x)&&!f.entity&&!getRec(S.w,f,x)){S.draft.add(k);render();}},
   merge(t,k,f,x){change(w=>{getRec(w,f,x).merge=t.dataset.v;});},lock(t,k,f,x){change(w=>{const r=getRec(w,f,x);r.locked=!r.locked;tidy(w,f,x);});},
   park(t,k,f,x){change(w=>setHandling(w,f,x,'parked'));toast('値を残したまま外しました',true);},use(t,k,f,x){change(w=>setHandling(w,f,x,'active'));},
@@ -96,7 +109,7 @@ const A={
   async newworld(){await open(newWorld(),{fresh:true});goTo('map');toast('新しい世界を始めました。前の世界も残っています');},
   async opensample(){try{const w=migrate(await(await fetch('samples/mist.world.json')).json());w.id=uid('w');await open(w,{fresh:true});goTo('map');toast('見本を開きました。前の世界も残っています');}catch{toast('見本を読み込めませんでした');}},
   async switch(){await flush();const l=(await S.store.list()).sort((a,b)=>(b.meta?.updatedAt||'').localeCompare(a.meta?.updatedAt||''));modal(`<h2 id="dlgt">保存してある世界</h2>${l.map(w=>`<div class="nm"><span><b>${esc((w.settings||[]).find(s=>s.field==='foundation.name'&&!s.scope)?.text||'まだ名前のない世界')}</b><br><small>${esc(new Date(w.meta?.updatedAt).toLocaleString('ja-JP'))}</small></span>${w.id===S.w.id?'<small>いま開いている</small>':`<button type="button" class="b sm" data-a="switch2" data-v="${w.id}">開く</button>`}</div>`).join('')||'<p>まだありません。</p>'}`);},
-  async switch2(t){try{const w=migrate(await S.store.load(t.dataset.v));dlg.close();await open(w);goTo('map');}catch(e){toast(e.message||'開けませんでした');}},
+  async switch2(t){try{const w=migrate(await S.store.load(t.dataset.v));dlg.close();await open(w);goTo(home());}catch(e){toast(e.message||'開けませんでした');}},
   async overwrite(){await overwrite();$('#notice').innerHTML='';},reload(){location.reload();},
   /* プリセット */
   preset(t){const p=S.dict.presets.find(x=>x.id===t.dataset.v);pl=plan(S.w,S.dict,p);const lab=a=>a.map(x=>S.dict.options.get(x).label).join('、'),SL={modes:'世界の基盤',era:'時代の雰囲気',tech:'技術水準',scale:'世界の規模'},D=S.dict.setup,st=(k,v)=>[].concat(v).map(x=>k==='modes'?D.modes.find(m=>m.id===x)?.label:k==='scale'?D.scales.find(m=>m.id===x)?.label:D.levels.find(m=>m.n===x)?.label||D.levelSpecial.find(m=>m.id===x)?.label).join('、');
@@ -121,6 +134,9 @@ const A={
     change(w=>{const r=ensureRec(w,sm.f,sm.x);r.state='set';r.rows=[...(r.rows||[]).filter(x=>!isBlankRow(x)),...s.items.map(([item,n])=>({item,price:{n:r2(n),cur,unit},note:'創作の参考例'}))];});dlg.close();toast(`${s.items.length}行を足しました`,true);},
 };
 let pl,lot,nm,sm;
+// 同じ候補への、0.35秒以内の二度目は数えない。二度押しの癖や震えで、選んだものが外れるのを防ぐ
+let lastPick={v:'',at:0};function twice(t){const n=Date.now(),v=(t.closest('.f')?.dataset.k||'')+t.dataset.v,d=lastPick.v===v&&n-lastPick.at<350;lastPick={v,at:n};return d;}
+function species(t,o){const r=change(w=>toggleSpecies(w,o),{render:false});t.setAttribute('aria-pressed',r==='added');if(r==='parked')toast('書いた内容があるので、消さずに外しました',true);}
 function lotteryOpen(){
   const ent=lot.v.startsWith('e:')?lot.v.slice(2):null,t=ent?`「${esc(S.w.entities[ent].name)}」を引く`:lot.v==='all'?'おまかせで引く':`${esc(S.dict.cats.find(c=>c.id===lot.v).label)}を引く`;
   modal(`<h2 id="dlgt">${t}</h2><p class="s">引き直すのは、いま使っている項目だけです。新しい項目を足したいときは、数を選んでください。</p>${ent?'':`<div class="${lot.v==='all'?'money':''}">${lot.v==='all'?`<label class="l">カテゴリ<select data-b="lo-cat"><option value="">すべて</option>${S.dict.cats.map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}</select></label>`:''}<label class="l">新しく足す項目<select data-b="lo-add">${[0,1,3,5,8].map(n=>`<option value="${n}" ${+lot.add===n?'selected':''}>${n?n+'個':'足さない'}</option>`).join('')}</select></label></div>`}<div id="lolist"></div>`,'<button type="button" class="b p" data-a="lottery2" id="logo">選んだものを入れる</button><button type="button" class="b" data-a="reroll">引き直す</button>');lotteryBody();
@@ -140,7 +156,7 @@ function namesBody(first){
   const p=pool(D,nm.target,nm),ref=nm.source==='myth';nm.list=ref?p.slice(0,30):sample(p,6);
   $('#nmlist').innerHTML=`<p class="s">${p.length}件から${nm.list.length}件。${w?D.words.notice.split('。')[1]+'。':esc((D[nm.source].notice||''))}</p>`+(nm.list.map((c,i)=>`<div class="nm"><span><b>${esc(c.name)}</b>${c.reading&&c.reading!==c.name?` <small>${esc(c.reading)}</small>`:''}<br><small>${esc(c.origin)}　${esc(c.gloss)}${c.overlap?'　'+esc(c.overlap):''}${c.verify?`　［${esc(c.verify)}］`:''}</small></span>${ref?'':`<button type="button" class="b sm" data-a="usename" data-i="${i}">使う</button>`}</div>`).join('')||'<p class="empty">見つかりません。別の言葉で探してください。</p>');
 }
-const act=t=>{const k=t.closest('.f')?.dataset.k,x=k?ctxOf(k):{};A[t.dataset.a]?.(t,k,x.f,x.ctx);};
+const act=t=>{const k=t.closest('.f')?.dataset.k,x=k?ctxOf(k):{};held=t;try{A[t.dataset.a]?.(t,k,x.f,x.ctx);}finally{held=null;}};
 let done=null;// 指で確定した直後に、同じ場所へ遅れて届くclickは無視する（開いたばかりの小窓を閉じてしまうため）
 document.addEventListener('click',e=>{if(done&&e.detail&&Date.now()-done.at<700&&Math.hypot(e.clientX-done.x,e.clientY-done.y)<25){e.preventDefault();return;}
   if(e.target===dlg){if(Date.now()-openedAt>400)dlg.close();return;}const t=e.target.closest('[data-a]');if(t&&t.dataset.a!=='hand')act(t);});
@@ -154,7 +170,7 @@ document.addEventListener('touchcancel',()=>{tp=null;});
 document.addEventListener('touchend',e=>{const p=tp;tp=null;if(!p||!e.cancelable||p.b.disabled||!p.b.isConnected||Date.now()-p.at>600||scrolled>p.at)return;e.preventDefault();const a=document.activeElement;done={x:p.x,y:p.y,at:Date.now()};if(a!==p.b&&/^(INPUT|TEXTAREA|SELECT)$/.test(a?.tagName))a.blur();act(p.b);},{passive:false});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)){e.preventDefault();e.shiftKey?forward():back();}});
 /* ---------- 起動 ---------- */
-on({render,status(t){if(t)$('#saved').textContent=t;$('#undo').disabled=!S.undo.length;},conflict(){status('保存を止めています');$('#notice').innerHTML=`<div class="w"><p><b>この作品は、別の画面で先に変更されています。</b> 上書きを防ぐため、この画面の保存を止めました。</p><div class="row"><button type="button" class="b sm" data-a="reload">別の画面の内容を開く</button><button type="button" class="b sm" data-a="overwrite">この画面の内容で上書きする</button></div></div>`;}});
+on({render,status(t){if(t)$('#saved').textContent=t;else if($('#ezout')){$('#ezout').innerHTML=outHTML();$('#ezmap').innerHTML=V.atlas();}$('#undo').disabled=!S.undo.length;},conflict(){status('保存を止めています');$('#notice').innerHTML=`<div class="w"><p><b>この作品は、別の画面で先に変更されています。</b> 上書きを防ぐため、この画面の保存を止めました。</p><div class="row"><button type="button" class="b sm" data-a="reload">別の画面の内容を開く</button><button type="button" class="b sm" data-a="overwrite">この画面の内容で上書きする</button></div></div>`;}});
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
 (async()=>{
   try{S.dict=indexDict(await(await fetch('data/bundle.json')).json());}catch{main.innerHTML='<h2>辞書を読み込めませんでした</h2><p>通信を確かめて、開き直してください。書いた設定は消えていません。</p>';return;}

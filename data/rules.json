@@ -1,6 +1,6 @@
 {
  "schema": "wbs-rules",
- "version": "0.2.0",
+ "version": "0.2.1",
  "levels": {
   "A": "明示的な設定矛盾",
   "B": "確認が必要な組み合わせ",

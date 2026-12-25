@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "language",
  "no": "18",
@@ -161,6 +161,14 @@
        "label": "若者言葉・俗語",
        "hint": "大人が使い始めると、すたれる。"
       }
+     ],
+     "rep": [
+      "language.special.ancient",
+      "language.special.magic",
+      "language.special.sign",
+      "language.special.trade",
+      "language.special.species",
+      "language.special.youth"
      ]
     },
     {
@@ -401,6 +409,14 @@
        "label": "いくつも連なる",
        "hint": "正式な場で、全部読み上げられる。"
       }
+     ],
+     "rep": [
+      "language.person_name.given",
+      "language.person_name.family_first",
+      "language.person_name.given_first",
+      "language.person_name.parent",
+      "language.person_name.place",
+      "language.person_name.title"
      ]
     },
     {

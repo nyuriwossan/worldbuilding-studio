@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "history",
  "no": "20",
@@ -118,6 +118,14 @@
        "label": "急な技術の変化",
        "hint": "親の仕事が、博物館にある。"
       }
+     ],
+     "rep": [
+      "history.now.postwar",
+      "history.now.revolution",
+      "history.now.peace",
+      "history.now.ruin",
+      "history.now.disaster",
+      "history.now.innovation"
      ]
     },
     {
@@ -211,6 +219,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "history.ev_kind.founding",
+      "history.ev_kind.war",
+      "history.ev_kind.disaster",
+      "history.ev_kind.reform",
+      "history.ev_kind.discovery",
+      "history.ev_kind.death"
      ]
     },
     {

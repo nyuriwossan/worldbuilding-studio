@@ -11,8 +11,11 @@ export function change(fn,{key='',render=true}={}){
   const t=Date.now();if(!key||key!==last||t-lastAt>4000){S.undo.push(structuredClone(S.w));if(S.undo.length>LIMIT)S.undo.shift();S.redo=[];}last=key;lastAt=t;
   const r=fn(S.w);touch();if(render)listeners.render();else listeners.status();return r;
 }
-export function back(){if(!S.undo.length)return;S.redo.push(S.w);S.w=S.undo.pop();last='';touch();listeners.render();}
-export function forward(){if(!S.redo.length)return;S.undo.push(S.w);S.w=S.redo.pop();last='';touch();listeners.render();}
+// 設計方法は見せ方なので、「元に戻す」の対象にしない
+export function setMethod(v){S.w.setup.method=v;touch();}
+const swap=w=>{const m=S.w.setup.method;S.w=w;w.setup.method=m;};
+export function back(){if(!S.undo.length)return;S.redo.push(S.w);swap(S.undo.pop());last='';touch();listeners.render();}
+export function forward(){if(!S.redo.length)return;S.undo.push(S.w);swap(S.redo.pop());last='';touch();listeners.render();}
 function touch(){S.w.meta.updatedAt=new Date().toISOString();S.w.dictionaryVersion=S.dict.version;schedule();}
 export function schedule(){pending=true;status('保存中…');clearTimeout(timer);timer=setTimeout(flush,500);}
 export function flush(){

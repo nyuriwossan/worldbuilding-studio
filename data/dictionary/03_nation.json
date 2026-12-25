@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "nation",
  "no": "03",
@@ -113,7 +113,15 @@
        "hint": "名乗る者はいても、税と裁判が行き届かない。"
       }
      ],
-     "mean": "主権は、国のことを最終的に決める力。ここでは、それを誰がもつ建前かを選ぶ。"
+     "mean": "主権は、国のことを最終的に決める力。ここでは、それを誰がもつ建前かを選ぶ。",
+     "rep": [
+      "nation.form.kingdom",
+      "nation.form.empire",
+      "nation.form.republic",
+      "nation.form.federation",
+      "nation.form.citystate",
+      "nation.form.theocracy"
+     ]
     },
     {
      "id": "nation.origin",
@@ -392,6 +400,14 @@
        "label": "学校・病院など大きな施設",
        "hint": "敷地の中だけで生活が完結する、小さな社会。"
       }
+     ],
+     "rep": [
+      "nation.place_type.capital",
+      "nation.place_type.port",
+      "nation.place_type.fort",
+      "nation.place_type.market",
+      "nation.place_type.academic",
+      "nation.place_type.farm"
      ]
     },
     {
@@ -485,6 +501,14 @@
        "label": "共同浴場",
        "hint": "身分の違う人が同じ湯に入るかどうか。"
       }
+     ],
+     "rep": [
+      "nation.place_facility.market",
+      "nation.place_facility.clinic",
+      "nation.place_facility.school",
+      "nation.place_facility.inn",
+      "nation.place_facility.worship",
+      "nation.place_facility.station"
      ]
     },
     {

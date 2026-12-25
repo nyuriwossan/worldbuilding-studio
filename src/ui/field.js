@@ -1,6 +1,6 @@
 // 一つの項目の表示と編集。
 import {S} from './state.js';
-import {fits,TYPES} from '../core/dict.js';
+import {fits,leading,TYPES} from '../core/dict.js';
 import {getRec,isActive,filledRows,ofType,scopeList,hasValue} from '../core/model.js';
 import {makeView} from '../core/resolve.js';
 import {valueText,rowText} from '../core/text.js';
@@ -47,12 +47,15 @@ function editor(f,c,k){
     if(r.state==='set')o.push(input(f,c,r,k));}
   o.push(`<div class="row tools">${tools(f,c)}</div>`);return`<div class="ed">${o.join('')}</div>`;
 }
+export const moreBtn=(f,n)=>`<div class="row"><button type="button" class="b sm" data-a="flag" data-v="rep:${f.id}">${S.more.has('rep:'+f.id)?'代表的な候補だけ見る':`ほかの候補も見る（${n}）`}</button></div>`;
 function input(f,c,r,k){
   const o=[],fk=x=>`data-fk="${x}:${esc(k)}"`;
   if(f.options){
     const all=S.more.has(k),q=S.cq,m=x=>!q||(x.label+(x.mean||'')+x.hint).includes(q)||(f.label+f.question).includes(q),on=x=>r.picks?.includes(x.id);
-    const list=f.options.filter(x=>on(x)||((all||fits(f,x,S.w.setup))&&m(x))),out=f.options.filter(x=>!on(x)&&!fits(f,x,S.w.setup)).length,gone=(r.picks||[]).filter(p=>!S.dict.options.has(p));
+    const lead=new Set(leading(f,S.w.setup)),wide=all||!!q||S.more.has('rep:'+f.id),rest=f.options.filter(x=>!on(x)&&fits(f,x,S.w.setup)&&!lead.has(x)).length;
+    const list=f.options.filter(x=>on(x)||((all||fits(f,x,S.w.setup))&&(wide||lead.has(x))&&m(x))),out=f.options.filter(x=>!on(x)&&!fits(f,x,S.w.setup)).length,gone=(r.picks||[]).filter(p=>!S.dict.options.has(p));
     o.push(`<div class="op">${list.map(x=>{const ok=fits(f,x,S.w.setup);return`<button type="button" data-a="pick" data-v="${x.id}" data-fk="${x.id}:${esc(k)}" aria-pressed="${!!on(x)}" class="${ok?'':'off'}"><b>${esc(x.label)}${ok?'':'<small>（いまの条件の外）</small>'}</b>${x.mean?`<span class="mean">${esc(x.mean)}</span>`:''}<span class="hint">${esc(x.hint)}</span></button>`;}).join('')}${gone.map(p=>`<button type="button" data-a="pick" data-v="${esc(p)}" aria-pressed="true"><b>${esc(r.labels?.[p]||p)}</b><span class="s">いまの辞書にはない候補です。設定はそのまま使えます</span></button>`).join('')}</div>`);
+    if(rest&&!all&&!q)o.push(moreBtn(f,rest));
     o.push(`<div class="row">${btn('draw1','この項目だけ引く',undefined,r.locked?'disabled':'')}${out?btn('more',all?'条件に合う候補だけ見る':`条件の外の候補も見る（${out}）`):''}</div>`);
     o.push(`<label class="l">自由に書く<input data-b="free" ${fk('free')} value="${esc(r.free)}"></label>`);
   }else if(f.type==='longtext')o.push(`<textarea data-b="text" ${fk('text')} aria-label="${esc(f.label)}">${esc(r.text)}</textarea>`);

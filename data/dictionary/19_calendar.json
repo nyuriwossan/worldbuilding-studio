@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "calendar",
  "no": "19",
@@ -76,6 +76,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "calendar.type.solar",
+      "calendar.type.lunar",
+      "calendar.type.lunisolar",
+      "calendar.type.farm",
+      "calendar.type.faith",
+      "calendar.type.own"
      ]
     },
     {

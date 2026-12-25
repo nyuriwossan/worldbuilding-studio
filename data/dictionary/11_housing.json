@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.2.0",
+ "version": "0.2.1",
  "basis": "creative",
  "id": "housing",
  "no": "11",
@@ -90,6 +90,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "housing.material.wood",
+      "housing.material.stone",
+      "housing.material.earth",
+      "housing.material.cloth",
+      "housing.material.iron",
+      "housing.material.magic"
      ]
     },
     {
@@ -172,6 +180,14 @@
         8
        ]
       }
+     ],
+     "rep": [
+      "housing.home_type.farm",
+      "housing.home_type.row",
+      "housing.home_type.shop",
+      "housing.home_type.apartment",
+      "housing.home_type.detached",
+      "housing.home_type.tent"
      ]
     },
     {
@@ -391,6 +407,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "housing.water.tap",
+      "housing.water.shared_tap",
+      "housing.water.well",
+      "housing.water.seller",
+      "housing.water.surface",
+      "housing.water.magic"
      ]
     },
     {
@@ -581,6 +605,14 @@
         "sf"
        ]
       }
+     ],
+     "rep": [
+      "housing.bath.home",
+      "housing.bath.public",
+      "housing.bath.river",
+      "housing.bath.wipe",
+      "housing.bath.hot_spring",
+      "housing.bath.rare"
      ]
     }
    ]
@@ -1101,6 +1133,14 @@
        "label": "寮・宿舎",
        "hint": "規則の抜け道が、代々伝わる。"
       }
+     ],
+     "rep": [
+      "housing.fa_type.inn",
+      "housing.fa_type.shop",
+      "housing.fa_type.tavern",
+      "housing.fa_type.hospital",
+      "housing.fa_type.school",
+      "housing.fa_type.temple"
      ]
     },
     {
