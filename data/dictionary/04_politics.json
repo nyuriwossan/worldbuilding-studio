@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "politics",
  "no": "04",
@@ -29,7 +29,8 @@
       {
        "id": "politics.government.constitutional",
        "label": "君主はいるが法に従う",
-       "hint": "君主の言葉は重いが、政策を決めるのは別の機関。"
+       "hint": "君主の言葉は重いが、政策を決めるのは別の機関。",
+       "mean": "君主の力が、憲法や法律で制限されている政治。"
       },
       {
        "id": "politics.government.elected",
@@ -39,7 +40,8 @@
       {
        "id": "politics.government.council",
        "label": "評議会・合議",
-       "hint": "顔ぶれの決め方（家柄・職能・地区・種族）が性格を決める。"
+       "hint": "顔ぶれの決め方（家柄・職能・地区・種族）が性格を決める。",
+       "mean": "少人数の代表が話し合って決めるしくみ。"
       },
       {
        "id": "politics.government.feudal",
@@ -48,7 +50,8 @@
        "levels": [
         2,
         3
-       ]
+       ],
+       "mean": "主君が家来に土地などを与え、家来が軍役などで応える関係を、積み重ねた社会。"
       },
       {
        "id": "politics.government.clerical",
@@ -130,12 +133,14 @@
       {
        "id": "politics.succession.oracle",
        "label": "神意・占い",
-       "hint": "占う者を押さえた者が勝つ。"
+       "hint": "占う者を押さえた者が勝つ。",
+       "mean": "神の意思とされるお告げや占いで決めること。"
       },
       {
        "id": "politics.succession.lot",
        "label": "くじ・輪番",
-       "hint": "全員が統治される側の気持ちを知っている。"
+       "hint": "全員が統治される側の気持ちを知っている。",
+       "mean": "順番に、またはくじで役目を受け持つこと。"
       }
      ]
     },
@@ -153,12 +158,14 @@
       {
        "id": "politics.real_power.regent",
        "label": "後見人・側近",
-       "hint": "若い当主の隣で、いつも先に口を開く。"
+       "hint": "若い当主の隣で、いつも先に口を開く。",
+       "mean": "幼い、または病気の君主に代わって政治を行う人。"
       },
       {
        "id": "politics.real_power.bureaucracy",
        "label": "役人の組織",
-       "hint": "上が替わっても、書類の流し方は変わらない。"
+       "hint": "上が替わっても、書類の流し方は変わらない。",
+       "mean": "専門の役人が、決まった手続きで行政を進める組織。"
       },
       {
        "id": "politics.real_power.army",
@@ -178,7 +185,8 @@
       {
        "id": "politics.real_power.consort",
        "label": "王家の親族・外戚",
-       "hint": "家族の夕食が、もう一つの会議になる。"
+       "hint": "家族の夕食が、もう一つの会議になる。",
+       "mean": "君主の母や妻の一族。"
       },
       {
        "id": "politics.real_power.foreign",
@@ -211,12 +219,14 @@
       {
        "id": "politics.administration.autonomy",
        "label": "自治を認める",
-       "hint": "税さえ納めれば、中のことは問われない。"
+       "hint": "税さえ納めれば、中のことは問われない。",
+       "mean": "地域が、自分たちのことを自分たちで決める権利をもつこと。"
       },
       {
        "id": "politics.administration.contract",
        "label": "請負・委託",
-       "hint": "徴税や治安が商売になり、取り立てが厳しくなる。"
+       "hint": "徴税や治安が商売になり、取り立てが厳しくなる。",
+       "mean": "税の取り立てなどを、民間の人に任せること。"
       }
      ]
     }
@@ -264,7 +274,8 @@
       {
        "id": "politics.class.citizenship",
        "label": "市民か否か",
-       "hint": "納税・兵役・出生など、市民になる条件が焦点。"
+       "hint": "納税・兵役・出生など、市民になる条件が焦点。",
+       "mean": "その国や都市の正式な一員として、権利と義務をもつ資格。"
       },
       {
        "id": "politics.class.equal",
@@ -329,7 +340,8 @@
       {
        "id": "politics.unfree.serf",
        "label": "土地に縛られた農民",
-       "hint": "売られはしないが、村を出る自由もない。"
+       "hint": "売られはしないが、村を出る自由もない。",
+       "mean": "領主の土地に結びつけられ、移住や職業の自由を制限された農民。"
       },
       {
        "id": "politics.unfree.slave",
@@ -339,7 +351,8 @@
       {
        "id": "politics.unfree.debt",
        "label": "借金による拘束",
-       "hint": "契約書は合法で、終わりの日だけが動いていく。"
+       "hint": "契約書は合法で、終わりの日だけが動いていく。",
+       "mean": "借金を返すまで、働く場所や自由を縛られること。"
       },
       {
        "id": "politics.unfree.convict",
@@ -414,7 +427,8 @@
       {
        "id": "politics.voice.petition",
        "label": "請願・直訴",
-       "hint": "届ける行為に、命がけの作法がある。"
+       "hint": "届ける行為に、命がけの作法がある。",
+       "mean": "統治者に、文書や面会で願い出ること。直訴は、手順を飛ばして直接訴えること。"
       },
       {
        "id": "politics.voice.assembly",
@@ -458,12 +472,14 @@
       {
        "id": "politics.law_form.custom",
        "label": "慣習法",
-       "hint": "書かれていないので、覚えている者の証言が法になる。"
+       "hint": "書かれていないので、覚えている者の証言が法になる。",
+       "mean": "文章にされていないが、昔からの習わしとして守られている決まり。"
       },
       {
        "id": "politics.law_form.written",
        "label": "成文法",
-       "hint": "読める者が有利になる。抜け道も条文から生まれる。"
+       "hint": "読める者が有利になる。抜け道も条文から生まれる。",
+       "mean": "文章として書かれ、公にされた法。"
       },
       {
        "id": "politics.law_form.religious",
@@ -478,12 +494,14 @@
       {
        "id": "politics.law_form.precedent",
        "label": "先例を積み重ねる",
-       "hint": "昔の変わった事件が、今日の判決を決める。"
+       "hint": "昔の変わった事件が、今日の判決を決める。",
+       "mean": "過去の裁判の判断を、後の似た事件の基準にする考え方。"
       },
       {
        "id": "politics.law_form.multiple",
        "label": "人により別の法が適用",
-       "hint": "身分・信仰・種族で裁判所が違う。"
+       "hint": "身分・信仰・種族で裁判所が違う。",
+       "mean": "身分・宗教・地域などによって、当てはまる法が違う状態。"
       }
      ]
     },
@@ -511,7 +529,8 @@
       {
        "id": "politics.court.jury",
        "label": "住民の代表",
-       "hint": "噂と評判が、証拠と並ぶ。"
+       "hint": "噂と評判が、証拠と並ぶ。",
+       "mean": "一般の住民から選ばれた人々が、有罪かどうかの判断に加わるしくみ。"
       },
       {
        "id": "politics.court.priest",
@@ -567,12 +586,14 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "指紋や血液など、物の証拠を科学的に調べること。"
       },
       {
        "id": "politics.proof.ordeal",
        "label": "神判・決闘裁判",
-       "hint": "結果より、受ける覚悟があるかを周囲は見ている。"
+       "hint": "結果より、受ける覚悟があるかを周囲は見ている。",
+       "mean": "神の意思が表れるとされる試練や、戦いの勝敗で、正しい側を決める裁き。"
       },
       {
        "id": "politics.proof.magic",
@@ -624,7 +645,8 @@
       {
        "id": "politics.punishment.corporal",
        "label": "身体への刑",
-       "hint": "見せしめの意味が強く、廃止論が出やすい。"
+       "hint": "見せしめの意味が強く、廃止論が出やすい。",
+       "mean": "むち打ちなど、体に苦痛を与える罰。"
       },
       {
        "id": "politics.punishment.death",
@@ -732,7 +754,8 @@
        "label": "異端の教え",
        "hint": "隠れた集まりの合図が、日用品に紛れている。"
       }
-     ]
+     ],
+     "mean": "権力をもつ側が、本や発言の中身を調べ、広めるのを止めることを検閲という。"
     }
    ]
   },
@@ -764,7 +787,8 @@
       {
        "id": "politics.duties.labor",
        "label": "公共工事への労役",
-       "hint": "農繁期と重なると、恨みを買う。"
+       "hint": "農繁期と重なると、恨みを買う。",
+       "mean": "税の代わりに、道路や城などの工事で働くこと。"
       },
       {
        "id": "politics.duties.register",

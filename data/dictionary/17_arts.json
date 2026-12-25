@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "arts",
  "no": "17",
@@ -24,7 +24,8 @@
       {
        "id": "arts.art.oral",
        "label": "語り・口承",
-       "hint": "同じ話が、語る人の数だけある。"
+       "hint": "同じ話が、語る人の数だけある。",
+       "mean": "文字にせず、語りや歌で伝えること。"
       },
       {
        "id": "arts.art.music",
@@ -92,7 +93,8 @@
       {
        "id": "arts.artist.patron",
        "label": "支援者に仕える",
-       "hint": "描きたくないものを、上手に描く。"
+       "hint": "描きたくないものを、上手に描く。",
+       "mean": "芸術家などを、お金や地位の面で支える有力者。"
       },
       {
        "id": "arts.artist.market",
@@ -325,7 +327,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "festival",
-     "naming": "term"
+     "naming": "term",
+     "role": "name"
     },
     {
      "id": "arts.fe_kind",

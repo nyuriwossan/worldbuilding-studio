@@ -1,5 +1,7 @@
 # 品質検査の記録（Phase 1）
 
+当時の記録。Phase 2 の結果は PHASE2_REPORT.md を参照。
+
 ## A. 機械的検証
 
 `node tools/validate.mjs`（20項目、すべて合格）

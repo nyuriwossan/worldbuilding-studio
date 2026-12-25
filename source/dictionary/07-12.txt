@@ -223,8 +223,8 @@
 -temple|宗教組織|偽造が、罰当たりとされる。
 -company|企業|給料も買い物も同じ会社で、貯金が外に出ない。|AS e5-8|<企業クレジット・電子通貨
 -none|発行者がいない|珍しさと習慣だけが、値打ちを支えている。
-@cu_units|額面と補助単位|table|d1 of=currency cols=単位名,最小単位のいくつ分,形・材質,よく使う場面|最小単位を1として書くと、換算が自動で計算できる。||<補助通貨
-@cu_rate|他の通貨との交換比率|table|d2 of=currency cols=相手の通貨,この通貨1に対する量,両替の手数料,備考|相場が動く場合は「おおよそ」と書く。
+@cu_units|額面と補助単位|table|d1 of=currency cols=name:単位名,ratio:最小単位のいくつ分:num,form:形・材質,use:よく使う場面|いちばん小さい単位を1として書くと、値段と日給を比べられるようになる。||<補助通貨
+@cu_rate|他の通貨との交換比率|table|d2 of=currency cols=from:この通貨の1つ分:ownunit,to:相手の通貨でいくら:money,kind:相場の種類:pick.公定.民間の両替.非公式,fee:手数料:pick.なし.あり,era:いつの相場:ref.era,place:どこの相場:ref.scope,note:備考|時代・場所・相場の種類が同じものどうしだけを比べる。空欄は「決めていない」扱い。
 @cu_rate_type|相場の動き方|single|d3 of=currency|比率が固定か、変わるか。
 -fixed|固定|公定の比率と、裏通りの比率が違う。||<固定交換比率
 -float|日々変わる|港の掲示板の前に、人だかりができる。||<変動相場
@@ -238,14 +238,14 @@
 -inflation|値上がり|給料は、もらった日に使い切る。
 -hoard|溜め込まれて出回らない|金持ちほど、支払いが遅い。
 ##living 物価と賃金
-@prices|物価表|table|d1 cols=品目,価格,単位,品質・場所,備考|パンや米、食堂の食事、宿代、服、運賃、薬代など。通貨を登録すると日給との比率を表示できる。||<市場価格
-@wages|賃金表|table|d1 cols=仕事,金額,期間,現物の支給,備考|日給・月給・年俸。食事や住まいが付くかも書く。||<賃金体系,労働と収入
+@prices|物価表|table|d1 cols=item:品目,price:値段:money,quality:品質・場所,note:備考|パンや米、食堂の食事、宿代、服、運賃、薬代など。通貨と賃金を決めると、働いた何日分かを比べられる。||<市場価格
+@wages|賃金表|table|d1 cols=job:仕事,pay:賃金:money,per:期間:pick.時間.日.週.月.年.一仕事,inkind:現物の支給,note:備考|食事や住まいが付くなら、現物の支給に書く。||<賃金体系,労働と収入
 @food_share|暮らしに占める食費|single|d2|家計の余裕を、ひとことで表す。
 -most|収入のほとんど|値上がりが、そのまま飢えにつながる。||<食料価格が賃金の大半を占める
 -half|半分ほど|服を新調するのは、特別な年だけ。
 -some|三割以下|選んで食べる余裕がある。
 -little|わずか|食べることが、趣味や体面になる。
-@living_tiers|暮らし向きの段階|table|d3 cols=段階,一日の費用,住まい,食事,体面|困窮・質素・人並み・裕福など。||<生活水準の段階化
+@living_tiers|暮らし向きの段階|table|d3 cols=tier:段階,cost:一日の費用:money,home:住まい,meal:食事,face:体面|困窮・質素・人並み・裕福など。||<生活水準の段階化
 @price_gap|値段の差|multi|d2|同じ物の値段が、変わる理由。
 -place|都市と田舎|送り賃と、店の家賃が上乗せされる。||<物価の地域差
 -season|季節|冬の野菜を食べられることが、身分の証になる。
@@ -351,8 +351,9 @@
 -space|宇宙|水と空気が、運賃に含まれる。|S
 -gate|門や術|移動というより、扉を開ける感覚。|FS
 @tr_power|動力源|text|d1 of=transport|人力・馬・蒸気・電気・魔力など。
-@tr_speed|速度|unitnumber|d1 of=transport units=km/時,km/日,日で到着,自由記入|「首都まで三日」のように書いてもよい。
-@tr_fare|運賃|table|d1 of=transport cols=区間・等級,金額,通貨,割引・無料の条件|等級で、窓も床も食事も違う。
+@tr_speed|速さ|unitnumber|d1 of=transport units=km/時,km/日,独自の単位|数字を決めないときは、自由記入に「馬より少し速い」と書いてもよい。
+@tr_time|かかる時間|table|d2 of=transport cols=section:区間,time:所要時間:num,unit:単位:pick.時間.日.週.月,cond:季節・天候の条件|距離を決めなくても、主な区間の日数だけで旅の感覚が伝わる。
+@tr_fare|運賃|table|d1 of=transport cols=section:区間・等級,price:運賃:money,cond:割引・無料の条件|等級で、窓も床も食事も違う。
 @tr_freq|運行の頻度|single|d2 of=transport|どのくらい待つか。
 -always|いつでも|乗り遅れても、次がある。
 -daily|日に数本|朝の便に合わせて、町が起きる。||<定期便

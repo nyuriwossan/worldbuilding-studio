@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "magic",
  "no": "07",
@@ -154,7 +154,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "ability",
-     "naming": "ability"
+     "naming": "ability",
+     "role": "name"
     },
     {
      "id": "magic.ab_source",
@@ -193,7 +194,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "空気のように、その場に広く存在していると考えられる力。"
       },
       {
        "id": "magic.ab_source.spirit",
@@ -229,7 +231,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "術式は、術を働かせるための図形・言葉・手順の組み合わせ。"
       },
       {
        "id": "magic.ab_source.tech",
@@ -306,7 +309,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "精霊や悪魔などと条件を取り決め、力を貸してもらうこと。"
       },
       {
        "id": "magic.ab_origin.tool",
@@ -324,7 +328,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "道具や組織を体に入れて、能力を得ること。"
       },
       {
        "id": "magic.ab_origin.practice",
@@ -460,7 +465,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "結界は、内と外を分け、出入りや影響を防ぐ境目のこと。"
       },
       {
        "id": "magic.ab_effect.move",
@@ -505,7 +511,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "錬成は、材料を別の物に変えたり、組み合わせて作り出したりすること。"
       },
       {
        "id": "magic.ab_effect.summon",
@@ -514,7 +521,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "別の場所や世界から存在を呼び出すこと。使役は、従わせて働かせること。"
       },
       {
        "id": "magic.ab_effect.curse",
@@ -608,7 +616,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "術を働かせるために使う物質は、触媒と呼ばれることが多い。"
       },
       {
        "id": "magic.ab_cost.body",
@@ -849,7 +858,8 @@
         "sf"
        ]
       }
-     ]
+     ],
+     "mean": "その人に、力を使う素質があるかどうか。"
     },
     {
      "id": "magic.law",
@@ -914,7 +924,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "一つの集団だけが扱い、ほかの者に認めないこと。"
       },
       {
        "id": "magic.law.duty",

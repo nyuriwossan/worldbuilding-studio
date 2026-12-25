@@ -256,7 +256,7 @@
 -permit|許可証が必要|書類の有無が、人の扱いを決める。
 -closed|原則として閉鎖|例外の窓口がどこにあるかが、権力の所在を示す。
 -disputed|線が定まっていない|同じ村が、二つの国の地図に載っている。
-@diplomacy|国どうしの関係|table|d1 cols=国A,国B,関係,表向き,本音|同盟・従属・冷戦など。表と裏が違えば分けて書く。
+@diplomacy|国どうしの関係|table|d1 cols=a:国A:ref.nation,b:国B:ref.nation,rel:関係,front:表向き,real:本音|同盟・従属・冷戦など。表と裏が違えば分けて書く。
 @treaty|結ばれている取り決め|multi|d3 abs|国どうしを縛る約束。
 -defense|共同防衛|一方の戦争が、自動的に自国の戦争になる。
 -trade|通商協定|関税の一行が、産地の町を潰すことがある。
@@ -473,7 +473,7 @@
 -doom|滅びの日が来る|備える者、享楽に走る者、煽って儲ける者。
 -cycle|同じことが繰り返す|前回の記録を持つ者が、次の備えを握る。
 -vague|どうとでも読める|事件のたびに、予言だったことになる。
-@relation|信仰どうしの関係|table|d2 cols=信仰A,信仰B,関係,きっかけ|共存・競合・弾圧・習合など。
+@relation|信仰どうしの関係|table|d2 cols=a:信仰A:ref.faith,b:信仰B:ref.faith,rel:関係,why:きっかけ|共存・競合・弾圧・習合など。
 #06 species 種族・人口
 ##composition 種族の構成
 @composition|知的な種族の構成|single|d1 abs|世界や地域に、どんな存在が暮らすか。
@@ -647,7 +647,7 @@
 -song|歌や音で伝える|遠くまで届くので、秘密の話には向かない。|FS
 @sp_naming|名付け方|text|d2 of=species|幼名、氏族名、改名の機会など。
 @sp_faith|信仰との関わり|text|d3 of=species|種族全体が一つの信仰をもつとは限らない。
-@sp_relation|他種族との関係|table|d1 of=species cols=相手,関係,理由,例外|歴史的な経緯と、個人どうしの例外を分けて書く。
+@sp_relation|他種族との関係|table|d1 of=species cols=to:相手の種族:ref.species,rel:関係,why:理由,except:例外|歴史的な経緯と、個人どうしの例外を分けて書く。
 @sp_status|社会での立場|single|d1 of=species|法の上の扱い。実際の待遇は自由記入で補う。
 -equal|同じ権利をもつ|守られているかは、別の問題。
 -limited|一部が制限される|就ける仕事や住める区画が決まっている。

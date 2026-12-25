@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "conflict",
  "no": "22",
@@ -69,7 +69,8 @@
       {
        "id": "conflict.gap.law",
        "label": "法の保護",
-       "hint": "被害を届け出ると、自分が捕まる。"
+       "hint": "被害を届け出ると、自分が捕まる。",
+       "mean": "法律の保護や権利の対象から、外されていること。"
       }
      ]
     },
@@ -171,7 +172,8 @@
       {
        "id": "conflict.tension.extraction",
        "label": "外からの支配",
-       "hint": "収奪する側の子どもが、この土地で育っている。"
+       "hint": "収奪する側の子どもが、この土地で育っている。",
+       "mean": "外の勢力が、土地の資源や労働を取り上げ、見返りがほとんどない状態。"
       },
       {
        "id": "conflict.tension.newcomer",
@@ -295,7 +297,8 @@
      "question": "どちらを選んでも、誰かが困る問題。物語の芯になる。",
      "allowFree": false,
      "allowAbsent": false,
-     "allowUndecided": true
+     "allowUndecided": true,
+     "mean": "二つの選択肢のどちらを選んでも、不都合がある状態。"
     }
    ]
   },

@@ -1,6 +1,6 @@
 {
  "schema": "wbs-index",
- "version": "0.1.0",
+ "version": "0.2.0",
  "categories": [
   {
    "id": "foundation",
@@ -301,7 +301,7 @@
     {
      "id": "transport.vehicle",
      "label": "移動手段（手段ごと）",
-     "fields": 11
+     "fields": 12
     },
     {
      "id": "transport.route",
@@ -314,7 +314,7 @@
      "fields": 7
     }
    ],
-   "fields": 25,
+   "fields": 26,
    "options": 91
   },
   {

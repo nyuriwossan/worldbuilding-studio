@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "foundation",
  "no": "01",
@@ -31,9 +31,21 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "呼び名",
-      "誰が使うか",
-      "由来"
+      {
+       "key": "c1",
+       "label": "呼び名",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "誰が使うか",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "由来",
+       "type": "text"
+      }
      ]
     },
     {
@@ -133,7 +145,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "歴史や法則が少しずつ違う世界が、別々に存在しているという考え方。"
       },
       {
        "id": "foundation.layout.closed",
@@ -302,7 +315,8 @@
        "modes": [
         "alt_real",
         "sf"
-       ]
+       ],
+       "mean": "歴史上のある出来事が違う結果になり、そこから先が変わった世界。"
       },
       {
        "id": "foundation.reality.hidden",
@@ -575,12 +589,14 @@
       {
        "id": "foundation.phase.mature",
        "label": "成熟",
-       "hint": "仕組みは整い、変えることのほうが難しい。"
+       "hint": "仕組みは整い、変えることのほうが難しい。",
+       "mean": "成長が落ち着き、制度やしくみが出来上がった段階。"
       },
       {
        "id": "foundation.phase.stagnant",
        "label": "停滞",
-       "hint": "古い方法が守られ、新しい工夫は疑われる。"
+       "hint": "古い方法が守られ、新しい工夫は疑われる。",
+       "mean": "大きな変化が起きず、進みも退きもしない段階。"
       },
       {
        "id": "foundation.phase.declining",
@@ -641,7 +657,8 @@
         "alt_real",
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "今の技術では作れない過去の品だけが、飛び抜けて進んでいる状態。"
       }
      ]
     },

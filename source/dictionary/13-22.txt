@@ -267,7 +267,7 @@
 -assign|割り当てられる|適性の説明が、短すぎる。
 -connection|縁故や紹介|辞めると、紹介者の顔をつぶす。
 -guild|組合の許しを得る|親方の人数が、決まっている。
-@job_status|仕事の序列|table|d3 cols=職業,社会での見られ方,実際の収入,本人たちの誇り|尊敬と収入は、ずれることが多い。
+@job_status|仕事の序列|table|d3 cols=job:職業,view:社会での見られ方,income:実際の収入,pride:本人たちの誇り|尊敬と収入は、ずれることが多い。
 ##labor 働き方
 @day|一日の働き方|text|d2|始業と終業、昼休み、夜の仕事。
 @contract|雇われ方|multi|d2|働く側と、雇う側の約束。
@@ -330,7 +330,7 @@
 -public|公費|予算の時期に、順番が変わる。||<公費医療
 -employer|雇い主や組合|辞めれば、治療も止まる。
 -free|無償|善意が、いつまで続くか。
-@fee|医療費の目安|table|d2 cols=内容,費用,日給の何日分,払えない場合|診察、薬、出産、手術、術による治癒など。
+@fee|医療費の目安|table|d2 cols=item:内容,price:費用:money,cant:払えない場合|診察、薬、出産、手術、術による治癒など。
 ##hygiene 衛生
 @habit|清潔の習慣|multi|d2|何を、汚いと感じるか。||<衛生習慣
 -wash|手洗いと入浴|習慣の違う人に、言い出せない。||<入浴文化
@@ -667,7 +667,7 @@
 @or_place|本拠地|text|d2 of=organization naming=facility|場所と、入り方。
 @or_look|印・服装・合言葉|text|d2 of=organization|外から見分けられるか、隠しているか。
 ##relations 勢力の関係
-@relation|組織どうしの関係|table|d1 cols=組織A,組織B,関係,理由,知っている人|協力、競合、支配、内通など。
+@relation|組織どうしの関係|table|d1 cols=a:組織A:ref.organization,b:組織B:ref.organization,rel:関係,why:理由,known:知っている人|協力、競合、支配、内通など。
 @balance|勢力の均衡|single|d2|全体の力関係。
 -one|一つが抜きん出る|他は、怒らせない方法に詳しい。
 -two|二大勢力|中立でいるための費用が、高い。

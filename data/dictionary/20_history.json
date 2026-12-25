@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "history",
  "no": "20",
@@ -20,7 +20,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "era",
-     "naming": "term"
+     "naming": "term",
+     "role": "name"
     },
     {
      "id": "history.er_span",
@@ -145,7 +146,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "event",
-     "naming": "term"
+     "naming": "term",
+     "role": "name"
     },
     {
      "id": "history.ev_kind",
@@ -177,7 +179,8 @@
       {
        "id": "history.ev_kind.reform",
        "label": "改革・革命",
-       "hint": "成功した後の、仲間割れ。"
+       "hint": "成功した後の、仲間割れ。",
+       "mean": "改革は制度を変えること。革命は、支配する側そのものが入れ替わるような大きな変化。"
       },
       {
        "id": "history.ev_kind.discovery",
@@ -305,7 +308,8 @@
       {
        "id": "history.record.relic",
        "label": "遺物や遺跡",
-       "hint": "用途の分からない部屋がある。"
+       "hint": "用途の分からない部屋がある。",
+       "mean": "昔の人が残した品が遺物、住まいや施設の跡が遺跡。"
       },
       {
        "id": "history.record.witness",
@@ -343,7 +347,8 @@
       {
        "id": "history.distort.disputed",
        "label": "史料が食い違う",
-       "hint": "どちらも、嘘は書いていない。"
+       "hint": "どちらも、嘘は書いていない。",
+       "mean": "歴史を調べる手がかりになる文書や物を、史料という。"
       },
       {
        "id": "history.distort.forgotten",
@@ -371,10 +376,26 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "題",
-      "あらすじ",
-      "信じている人",
-      "本当のところ"
+      {
+       "key": "c1",
+       "label": "題",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "あらすじ",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "信じている人",
+       "type": "text"
+      },
+      {
+       "key": "c4",
+       "label": "本当のところ",
+       "type": "text"
+      }
      ]
     },
     {

@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "transport",
  "no": "10",
@@ -57,7 +57,8 @@
       {
        "id": "transport.main.canal",
        "label": "運河の船",
-       "hint": "遅いが、重い物を安く運べる。"
+       "hint": "遅いが、重い物を安く運べる。",
+       "mean": "船を通すために、人の手で掘った水路。"
       },
       {
        "id": "transport.main.rail",
@@ -116,7 +117,8 @@
         "alt_real",
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "空気より軽い気体で浮く乗り物が飛行船。飛空艇は、創作でよく使われる空飛ぶ船。"
       },
       {
        "id": "transport.main.beast",
@@ -147,7 +149,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "離れた場所へ、一瞬で移れるとされる門や装置。"
       }
      ]
     },
@@ -253,7 +256,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "transport",
-     "naming": "term"
+     "naming": "term",
+     "role": "name"
     },
     {
      "id": "transport.tr_kind",
@@ -324,18 +328,56 @@
     },
     {
      "id": "transport.tr_speed",
-     "label": "速度",
+     "label": "速さ",
      "type": "unitnumber",
      "density": 1,
-     "question": "「首都まで三日」のように書いてもよい。",
+     "question": "数字を決めないときは、自由記入に「馬より少し速い」と書いてもよい。",
      "allowFree": false,
      "allowAbsent": false,
      "allowUndecided": true,
      "units": [
       "km/時",
       "km/日",
-      "日で到着",
-      "自由記入"
+      "独自の単位"
+     ],
+     "entity": "transport"
+    },
+    {
+     "id": "transport.tr_time",
+     "label": "かかる時間",
+     "type": "table",
+     "density": 2,
+     "question": "距離を決めなくても、主な区間の日数だけで旅の感覚が伝わる。",
+     "allowFree": false,
+     "allowAbsent": false,
+     "allowUndecided": true,
+     "columns": [
+      {
+       "key": "section",
+       "label": "区間",
+       "type": "text"
+      },
+      {
+       "key": "time",
+       "label": "所要時間",
+       "type": "num"
+      },
+      {
+       "key": "unit",
+       "label": "単位",
+       "type": "pick",
+       "options": [
+        "時間",
+        "日",
+        "週",
+        "月"
+       ]
+      },
+      {
+       "key": "cond",
+       "label": "季節・天候の条件",
+       "type": "text"
+      }
      ],
      "entity": "transport"
     },
@@ -349,10 +391,21 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "区間・等級",
-      "金額",
-      "通貨",
-      "割引・無料の条件"
+      {
+       "key": "section",
+       "label": "区間・等級",
+       "type": "text"
+      },
+      {
+       "key": "price",
+       "label": "運賃",
+       "type": "money"
+      },
+      {
+       "key": "cond",
+       "label": "割引・無料の条件",
+       "type": "text"
+      }
      ],
      "entity": "transport"
     },
@@ -585,7 +638,8 @@
       {
        "id": "transport.hub.inn",
        "label": "宿場・宿駅",
-       "hint": "馬と、手紙と、噂が乗り換える。"
+       "hint": "馬と、手紙と、噂が乗り換える。",
+       "mean": "旅人が泊まり、馬や荷を替えるために、街道沿いに置かれた町や施設。"
       },
       {
        "id": "transport.hub.port",
@@ -623,7 +677,8 @@
       {
        "id": "transport.hub.caravan",
        "label": "隊商の休み場",
-       "hint": "水場の使い方に、掟がある。"
+       "hint": "水場の使い方に、掟がある。",
+       "mean": "砂漠などを、隊を組んで旅する商人たちが泊まる場所。"
       },
       {
        "id": "transport.hub.checkpoint",
@@ -673,7 +728,8 @@
       {
        "id": "transport.freight.escort",
        "label": "護衛を付ける",
-       "hint": "護衛のほうが、荷の中身を知りたがる。"
+       "hint": "護衛のほうが、荷の中身を知りたがる。",
+       "mean": "荷物や旅人を守るために、付き添う人。"
       },
       {
        "id": "transport.freight.parcel",
@@ -746,7 +802,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "comm",
-     "naming": "term"
+     "naming": "term",
+     "role": "name"
     },
     {
      "id": "transport.co_kind",
@@ -768,7 +825,8 @@
       {
        "id": "transport.co_kind.signal",
        "label": "狼煙・旗・鐘",
-       "hint": "決めておいた意味しか、伝えられない。"
+       "hint": "決めておいた意味しか、伝えられない。",
+       "mean": "狼煙は、煙を上げて遠くに知らせる合図。"
       },
       {
        "id": "transport.co_kind.bird",
@@ -801,7 +859,8 @@
         4,
         5,
         6
-       ]
+       ],
+       "mean": "電気の信号で、文字を符号にして送る通信。"
       },
       {
        "id": "transport.co_kind.phone",
@@ -955,7 +1014,8 @@
      "allowFree": false,
      "allowAbsent": false,
      "allowUndecided": true,
-     "entity": "comm"
+     "entity": "comm",
+     "mean": "封蝋は、手紙の封に垂らして印を押す蝋。開けられたかどうかが分かる。"
     }
    ]
   }

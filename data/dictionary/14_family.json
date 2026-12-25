@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "family",
  "no": "14",
@@ -24,17 +24,20 @@
       {
        "id": "family.household.nuclear",
        "label": "親と子",
-       "hint": "手が足りないときに、頼る相手を探すことになる。"
+       "hint": "手が足りないときに、頼る相手を探すことになる。",
+       "mean": "夫婦だけ、または親と未婚の子どもで成り立つ家族。"
       },
       {
        "id": "family.household.extended",
        "label": "三世代以上・親族と同居",
-       "hint": "台所の主導権が、静かに争われる。"
+       "hint": "台所の主導権が、静かに争われる。",
+       "mean": "親子のほか、祖父母やきょうだいの家族なども一緒の家族。"
       },
       {
        "id": "family.household.clan",
        "label": "一族でまとまる",
-       "hint": "個人の縁談が、全員の議題になる。"
+       "hint": "個人の縁談が、全員の議題になる。",
+       "mean": "同じ祖先をもつと考える人々の、大きな集まり。"
       },
       {
        "id": "family.household.collective",
@@ -153,12 +156,14 @@
       {
        "id": "family.tie.sworn",
        "label": "義兄弟・誓いの友",
-       "hint": "破った者の名が、物語に残っている。"
+       "hint": "破った者の名が、物語に残っている。",
+       "mean": "血のつながりはないが、兄弟姉妹として助け合うと誓った関係。"
       },
       {
        "id": "family.tie.godparent",
        "label": "名付け親・後見人",
-       "hint": "親に言えないことを、聞く役目。"
+       "hint": "親に言えないことを、聞く役目。",
+       "mean": "洗礼や命名などの場で、子どもの後ろ盾になると約束した大人。"
       },
       {
        "id": "family.tie.master",
@@ -221,7 +226,8 @@
       {
        "id": "family.marriage_form.visit",
        "label": "別々に暮らす",
-       "hint": "訪ねる夜の数を、周囲が数えている。"
+       "hint": "訪ねる夜の数を、周囲が数えている。",
+       "mean": "夫婦が同居せず、一方がもう一方の家へ通う結婚。"
       },
       {
        "id": "family.marriage_form.group",
@@ -263,7 +269,8 @@
       {
        "id": "family.marriage_choice.broker",
        "label": "仲人・紹介所",
-       "hint": "良い所だけを、上手に話す人。"
+       "hint": "良い所だけを、上手に話す人。",
+       "mean": "結婚したい人どうしを引き合わせ、話をまとめる人。"
       },
       {
        "id": "family.marriage_choice.status",
@@ -316,7 +323,8 @@
       {
        "id": "family.bride_wealth.dowry",
        "label": "持参金・嫁入り道具",
-       "hint": "別れるときに、返す決まりがある。"
+       "hint": "別れるときに、返す決まりがある。",
+       "mean": "結婚するときに、嫁ぐ側が持っていく財産。"
       },
       {
        "id": "family.bride_wealth.bride",
@@ -403,7 +411,8 @@
       {
        "id": "family.care.nurse",
        "label": "乳母・使用人",
-       "hint": "実の親より、懐いている。"
+       "hint": "実の親より、懐いている。",
+       "mean": "母親に代わって、赤ん坊に乳をあげたり、育てたりする人。"
       },
       {
        "id": "family.care.school",
@@ -493,7 +502,8 @@
       {
        "id": "family.adoption.orphan",
        "label": "親を失った子",
-       "hint": "もとの名前を、使うかどうか。"
+       "hint": "もとの名前を、使うかどうか。",
+       "mean": "親に代わって、子どもの世話や財産の管理をする人を後見人という。"
       },
       {
        "id": "family.adoption.alliance",
@@ -581,7 +591,8 @@
       {
        "id": "family.inherit.eldest",
        "label": "長子がまとめて継ぐ",
-       "hint": "下の子は、家を出る前提で育つ。"
+       "hint": "下の子は、家を出る前提で育つ。",
+       "mean": "最初に生まれた子（多くは男子）が、家や財産をまとめて受け継ぐこと。"
       },
       {
        "id": "family.inherit.youngest",
@@ -725,7 +736,8 @@
       {
        "id": "family.funeral.cremate",
        "label": "火葬",
-       "hint": "煙の行方を、目で追う。"
+       "hint": "煙の行方を、目で追う。",
+       "mean": "遺体を焼いて、骨や灰にする葬り方。"
       },
       {
        "id": "family.funeral.bury",
@@ -780,7 +792,8 @@
      "question": "期間、服、食べ物、してはいけないこと。",
      "allowFree": false,
      "allowAbsent": false,
-     "allowUndecided": true
+     "allowUndecided": true,
+     "mean": "亡くなった人をしのび、一定の期間、行いを慎むこと。"
     },
     {
      "id": "family.memorial",

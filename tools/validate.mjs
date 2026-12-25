@@ -11,6 +11,9 @@ const same=opts.filter(o=>opts.some(p=>p!==o&&p.hint===o.hint));ok('説明文の
 const strip=o=>o.hint.replaceAll(o.label,'◯');const tpl={};opts.forEach(o=>(tpl[strip(o)]??=[]).push(o.id));ok('名前だけ差し替えた定型文がない',Object.values(tpl).every(a=>a.length===1));
 const bg=s=>new Set([...s].slice(0,-1).map((c,i)=>c+s[i+1]));const near=[];for(let i=0;i<opts.length;i++)for(let j=i+1;j<opts.length;j++){const a=opts[i].bg??=bg(opts[i].hint),b=opts[j].bg??=bg(opts[j].hint);let n=0;for(const x of a)if(b.has(x))n++;const s=2*n/(a.size+b.size);if(s>=.7)near.push(opts[i].id+'〜'+opts[j].id+' '+s.toFixed(2));}
 ok('説明文のほぼ同文（類似度0.7以上）がない',!near.length,near.join(' / '));
+const mean=[...opts,...fields].filter(o=>o.mean);const sim=(a,b)=>{const x=bg(a),y=bg(b);let n=0;for(const c of x)if(y.has(c))n++;return 2*n/(x.size+y.size);};const mx=mean.filter(o=>o.hint&&sim(o.mean,o.hint)>=.5);
+ok('意味説明が、ヒントの言い換えになっていない',!mx.length,mx.map(o=>o.id).join());ok('意味説明が80字以内で、「。」で終わる',mean.every(o=>o.mean.length<=80&&o.mean.endsWith('。')),mean.filter(o=>o.mean.length>80||!o.mean.endsWith('。')).map(o=>o.id).join());
+ok('名前の項目が、登録14種すべてにある',new Set(fields.filter(f=>f.role==='name').map(f=>f.entity)).size===14);ok('表の列キーが、同じ表の中で重ならない',fields.filter(f=>f.columns).every(f=>new Set(f.columns.map(c=>c.key)).size===f.columns.length));
 const dl=fields.filter(f=>f.options&&new Set(f.options.map(o=>o.label)).size!==f.options.length);ok('同じ項目の中に同名の選択肢がない',!dl.length,dl.map(f=>f.id).join());
 const long=opts.filter(o=>o.label.length>18);ok('選択肢名が18字以内',!long.length,long.map(o=>o.label).join(' / '));
 const lvls=opts.filter(o=>o.levels&&(o.levels.some(n=>n<0||n>9)));ok('時代タグの範囲',!lvls.length);

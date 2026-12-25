@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "nation",
  "no": "03",
@@ -20,7 +20,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "nation",
-     "naming": "nation"
+     "naming": "nation",
+     "role": "name"
     },
     {
      "id": "nation.alias",
@@ -53,27 +54,32 @@
       {
        "id": "nation.form.empire",
        "label": "帝国",
-       "hint": "出自の違う地域を、一つの中心がまとめて支配する。"
+       "hint": "出自の違う地域を、一つの中心がまとめて支配する。",
+       "mean": "多くの民族や地域を、一つの中央の権力がまとめて支配する国。君主が皇帝とは限らない。"
       },
       {
        "id": "nation.form.republic",
        "label": "共和国",
-       "hint": "君主を置かず、公の代表が国を運ぶ。代表を選べる人の範囲が焦点。"
+       "hint": "君主を置かず、公の代表が国を運ぶ。代表を選べる人の範囲が焦点。",
+       "mean": "君主を置かず、選ばれた代表などが治める国。"
       },
       {
        "id": "nation.form.federation",
        "label": "連邦・連合",
-       "hint": "各地が自分の法を持ち、共通の課題だけを中央に預ける。"
+       "hint": "各地が自分の法を持ち、共通の課題だけを中央に預ける。",
+       "mean": "自治をもつ州や国が集まり、一つの国や連合として動くしくみ。"
       },
       {
        "id": "nation.form.citystate",
        "label": "都市国家",
-       "hint": "一つの街と周辺だけの国。交易と外交で生き延びる。"
+       "hint": "一つの街と周辺だけの国。交易と外交で生き延びる。",
+       "mean": "一つの都市と周りの土地だけで、独立した国になっているもの。"
       },
       {
        "id": "nation.form.theocracy",
        "label": "神聖国家",
-       "hint": "信仰の指導者や教義が、国の正統性の根拠になる。"
+       "hint": "信仰の指導者や教義が、国の正統性の根拠になる。",
+       "mean": "宗教の教えや指導者が、国を治める根拠になっている国。"
       },
       {
        "id": "nation.form.tribal",
@@ -98,14 +104,16 @@
       {
        "id": "nation.form.colony",
        "label": "植民地・従属地域",
-       "hint": "決定は遠い本国で下され、現地の役人が板挟みになる。"
+       "hint": "決定は遠い本国で下され、現地の役人が板挟みになる。",
+       "mean": "別の国に支配され、政治や経済を決める権利が限られている地域。"
       },
       {
        "id": "nation.form.stateless",
        "label": "国家をもたない地域",
        "hint": "名乗る者はいても、税と裁判が行き届かない。"
       }
-     ]
+     ],
+     "mean": "主権は、国のことを最終的に決める力。ここでは、それを誰がもつ建前かを選ぶ。"
     },
     {
      "id": "nation.origin",
@@ -142,7 +150,8 @@
       {
        "id": "nation.origin.successor",
        "label": "滅びた国の後継",
-       "hint": "複数の国が、同じ過去の正統を名乗る。"
+       "hint": "複数の国が、同じ過去の正統を名乗る。",
+       "mean": "滅びた国の地位や伝統を受け継いだと主張する国。"
       }
      ]
     },
@@ -291,7 +300,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "place",
-     "naming": "city"
+     "naming": "city",
+     "role": "name"
     },
     {
      "id": "nation.place_type",
@@ -374,7 +384,8 @@
        "levels": [
         7,
         8
-       ]
+       ],
+       "mean": "星のまわりを回る軌道の上に作られた、人の住む施設。"
       },
       {
        "id": "nation.place_type.institution",
@@ -514,7 +525,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "culture",
-     "naming": "term"
+     "naming": "term",
+     "role": "name"
     },
     {
      "id": "nation.cl_shared",
@@ -672,7 +684,8 @@
       {
        "id": "nation.border.disputed",
        "label": "線が定まっていない",
-       "hint": "同じ村が、二つの国の地図に載っている。"
+       "hint": "同じ村が、二つの国の地図に載っている。",
+       "mean": "複数の国が、同じ土地を自国のものだと主張している状態。"
       }
      ]
     },
@@ -686,11 +699,33 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "国A",
-      "国B",
-      "関係",
-      "表向き",
-      "本音"
+      {
+       "key": "a",
+       "label": "国A",
+       "type": "ref",
+       "ref": "nation"
+      },
+      {
+       "key": "b",
+       "label": "国B",
+       "type": "ref",
+       "ref": "nation"
+      },
+      {
+       "key": "rel",
+       "label": "関係",
+       "type": "text"
+      },
+      {
+       "key": "front",
+       "label": "表向き",
+       "type": "text"
+      },
+      {
+       "key": "real",
+       "label": "本音",
+       "type": "text"
+      }
      ]
     },
     {
@@ -707,7 +742,8 @@
       {
        "id": "nation.treaty.defense",
        "label": "共同防衛",
-       "hint": "一方の戦争が、自動的に自国の戦争になる。"
+       "hint": "一方の戦争が、自動的に自国の戦争になる。",
+       "mean": "どちらかが攻められたら、もう一方も一緒に守るという約束。"
       },
       {
        "id": "nation.treaty.trade",
@@ -727,7 +763,8 @@
       {
        "id": "nation.treaty.tribute",
        "label": "朝貢・貢納",
-       "hint": "対等でないことを、儀礼が毎年確認する。"
+       "hint": "対等でないことを、儀礼が毎年確認する。",
+       "mean": "力の弱い国が、強い国へ定期的に品物を納めて関係を保つこと。"
       },
       {
        "id": "nation.treaty.arcane",

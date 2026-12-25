@@ -4,11 +4,15 @@ import {rules,rejected} from '../source/rules.mjs';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const rd=f=>fs.readFileSync(path.join(root,f),'utf8');
 const wr=(f,o)=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,typeof o==='string'?o:JSON.stringify(o,null,1)+'\n');};
-export const DICT_VERSION='0.1.0';
+export const DICT_VERSION='0.2.0';
 const MODE={R:'realistic',A:'alt_real',F:'fantasy',S:'sf'};
 const TYPES=['single','multi','text','longtext','number','unitnumber','table'];
 const errs=[];const cats=[];const cites={}; // 統合元の名前 → 対応先
 const cite=(names,target)=>names.forEach(n=>(cites[n]??=[]).push(target));
+// 表の列。「名前」だけなら文字の列（キーは c1, c2 …。公開後は順番を変えず、末尾にだけ足す）。「キー:名前:型」で型つき
+const COLT=/^(text|num|money|ownunit|ref\.(nation|faith|species|organization|currency|era|scope)|pick(\.[^.]+)+)$/;
+const column=(c,n,at)=>{const p=c.split(':');if(p.length===1)return{key:'c'+(n+1),label:c,type:'text'};const type=p[2]||'text';if(!COLT.test(type))errs.push(at+' 列の型が不正 '+type);
+ const[t,...rest]=type.split('.');return{key:p[0],label:p[1],type:t,...(t==='ref'?{ref:rest[0]}:{}),...(t==='pick'?{options:rest}:{})};};
 let cat,sub,field;
 for(const f of fs.readdirSync(path.join(root,'source/dictionary')).sort()){
  rd('source/dictionary/'+f).split('\n').forEach((line,i)=>{
@@ -19,7 +23,7 @@ for(const f of fs.readdirSync(path.join(root,'source/dictionary')).sort()){
   if(line.startsWith('@')){
    const[slug,label,type,flags='',q='']=line.slice(1).split('|');if(!TYPES.includes(type))errs.push(at+' 型が不正 '+type);if(!q)errs.push(at+' 説明がない');
    field={id:cat.id+'.'+slug,label,type,density:2,question:q,allowFree:['single','multi'].includes(type),allowAbsent:false,allowUndecided:true};
-   const cm=flags.match(/cols=(.+)$/);let fl=flags;if(cm){field.columns=cm[1].split(',');fl=flags.slice(0,cm.index);if(/\s(naming|of|unit)=/.test(cm[1]))errs.push(at+' 列名に属性が混入');}
+   const cm=flags.match(/cols=(.+)$/);let fl=flags;if(cm){field.columns=cm[1].split(',').map((c,n)=>column(c,n,at));fl=flags.slice(0,cm.index);if(/\s(naming|of|unit)=/.test(cm[1]))errs.push(at+' 列名に属性が混入');}
    const um=fl.match(/units=(\S+)/);if(um){field.units=um[1].split(',');fl=fl.replace(um[0],'');}
    for(const t of fl.split(/\s+/).filter(Boolean)){if(/^d[123]$/.test(t))field.density=+t[1];else if(t==='abs')field.allowAbsent=true;else if(t==='tech')field.axis='tech';
     else if(t.startsWith('of='))field.entity=t.slice(3);else if(t.startsWith('naming='))field.naming=t.slice(7);else if(t.startsWith('unit='))field.unit=t.slice(5);else errs.push(at+' 不明な属性 '+t);}
@@ -34,8 +38,13 @@ for(const f of fs.readdirSync(path.join(root,'source/dictionary')).sort()){
   errs.push(at+' 解釈できない行');
  });
 }
+// 名前を表す項目。画面では登録データの名前と一体にする
+const NAME_FIELDS={nation:'nation.name',place:'nation.place_name',culture:'nation.cl_name',species:'species.sp_name',faith:'religion.faith_name',ability:'magic.ab_name',currency:'economy.cu_name',transport:'transport.tr_name',comm:'transport.co_name',facility:'housing.fa_name',festival:'arts.fe_name',era:'history.er_name',event:'history.ev_name',organization:'organization.or_name'};
 const fields=cats.flatMap(c=>c.subcategories.flatMap(s=>s.fields)),options=fields.flatMap(f=>f.options||[]);
 const F=new Map(fields.map(f=>[f.id,f])),O=new Map(options.map(o=>[o.id,o]));
+for(const[t,id]of Object.entries(NAME_FIELDS)){if(!F.has(id)||F.get(id).entity!==t)errs.push('名前の項目が不正 '+id);else F.get(id).role='name';}
+fields.forEach(f=>{if(f.entity&&!NAME_FIELDS[f.entity])errs.push('未知の登録種別 '+f.id);});
+let means=0;rd('source/glossary.txt').split('\n').forEach((l,i)=>{if(!l||l[0]==='#')return;const[id,mean]=l.split('|');const t=O.get(id)||F.get(id);if(!t)errs.push(`glossary:${i+1} 不明なID ${id}`);else if(t.mean)errs.push('意味が二重 '+id);else{t.mean=mean;means++;}});
 // 名前が完全に一致する選択肢・項目は自動で対応づける
 const byLabel={};options.forEach(o=>(byLabel[o.label]??=[]).push(o.id));fields.forEach(f=>(byLabel[f.label]??=[]).push(f.id));
 // 種族
@@ -66,5 +75,7 @@ wr('data/index.json',{schema:'wbs-index',version:DICT_VERSION,categories:cats.ma
 wr('data/species.json',{schema:'wbs-species',version:DICT_VERSION,note:'suggestionsは編集できる候補。選んだだけでは確定しない。文化・信仰・価値観・道徳性・職業は提示しない。',species});
 wr('data/setup.json',setup);wr('data/presets.json',presets);wr('data/price-samples.json',JSON.parse(rd('source/price-samples.json')));
 wr('data/rules.json',{schema:'wbs-rules',version:DICT_VERSION,levels:{A:'明示的な設定矛盾',B:'確認が必要な組み合わせ',C:'深掘り提案'},rules});
+const bundle={version:DICT_VERSION,cats:cats.map(c=>({id:c.id,no:c.no,label:c.label,subs:c.subcategories})),species,setup,presets:presets.presets,rules,priceSamples:JSON.parse(rd('source/price-samples.json')),nameFields:NAME_FIELDS};
+fs.writeFileSync(path.join(root,'data/bundle.json'),JSON.stringify(bundle));
 wr('work/cites.json',{cites,byLabel,rejected,ruleFrom:rules.map(r=>[r.id,r.from])});
-console.log(`カテゴリ${cats.length} 小分類${cats.reduce((n,c)=>n+c.subcategories.length,0)} 項目${fields.length} 選択肢${options.length} 種族${species.length} ルール${rules.length}(${['A','B','C'].map(l=>l+rules.filter(r=>r.level===l).length)}) プリセット${presets.presets.length} エラー${errs.length}`);
+console.log(`カテゴリ${cats.length} 小分類${cats.reduce((n,c)=>n+c.subcategories.length,0)} 項目${fields.length} 選択肢${options.length} 種族${species.length} ルール${rules.length}(${['A','B','C'].map(l=>l+rules.filter(r=>r.level===l).length)}) プリセット${presets.presets.length} 意味説明${means} エラー${errs.length}`);

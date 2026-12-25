@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "species",
  "no": "06",
@@ -173,7 +173,8 @@
        "label": "つなぎ手として重んじられる",
        "hint": "通訳や外交の役を、当然のように期待される。"
       }
-     ]
+     ],
+     "mean": "違う種族や民族の親をもつことを指す。現実の人に向けて使う場合は、傷つける響きをもつこともある。"
     },
     {
      "id": "species.innate_class",
@@ -183,7 +184,8 @@
      "question": "種族とは別に、体質や能力で分かれる区分がある世界で使う（第二の性、属性、適合型など）。判定の時期・制度・偏見も書ける。",
      "allowFree": false,
      "allowAbsent": true,
-     "allowUndecided": true
+     "allowUndecided": true,
+     "mean": "第二の性は、男女とは別に生まれもった区分があるという、創作の設定の一つ。"
     }
    ]
   },
@@ -201,7 +203,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "species",
-     "naming": "species"
+     "naming": "species",
+     "role": "name"
     },
     {
      "id": "species.sp_alias",
@@ -213,9 +216,21 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "呼び名",
-      "誰が使うか",
-      "響き"
+      {
+       "key": "c1",
+       "label": "呼び名",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "誰が使うか",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "響き",
+       "type": "text"
+      }
      ],
      "entity": "species"
     },
@@ -284,7 +299,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "多くの個体の心がつながり、全体で一つのように考える存在。"
       },
       {
        "id": "species.sp_kind.divine",
@@ -293,7 +309,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "神、または神に近いとされる位。"
       }
      ]
     },
@@ -624,7 +641,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "変態は、幼虫が成虫になるように、育つ途中で体の形が大きく変わること。"
       },
       {
        "id": "species.sp_growth.born_adult",
@@ -682,7 +700,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "体が分かれて、新しい個体になる増え方。"
       },
       {
        "id": "species.sp_birth.made",
@@ -1428,10 +1447,27 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "相手",
-      "関係",
-      "理由",
-      "例外"
+      {
+       "key": "to",
+       "label": "相手の種族",
+       "type": "ref",
+       "ref": "species"
+      },
+      {
+       "key": "rel",
+       "label": "関係",
+       "type": "text"
+      },
+      {
+       "key": "why",
+       "label": "理由",
+       "type": "text"
+      },
+      {
+       "key": "except",
+       "label": "例外",
+       "type": "text"
+      }
      ],
      "entity": "species"
     },

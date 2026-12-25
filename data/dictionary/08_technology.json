@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "technology",
  "no": "08",
@@ -49,7 +49,8 @@
         0,
         1,
         2
-       ]
+       ],
+       "mean": "銅に錫を混ぜた金属。銅だけより硬い。"
       },
       {
        "id": "technology.materials.iron",
@@ -78,7 +79,8 @@
         7,
         8,
         9
-       ]
+       ],
+       "mean": "炭素の量を調整した、強い鉄。"
       },
       {
        "id": "technology.materials.plastic",
@@ -138,7 +140,8 @@
       {
        "id": "technology.power.water",
        "label": "水力",
-       "hint": "川沿いに工場と町が並ぶ。涸れれば止まる。"
+       "hint": "川沿いに工場と町が並ぶ。涸れれば止まる。",
+       "mean": "水の流れや落ちる力で、水車などを回すこと。"
       },
       {
        "id": "technology.power.wind",
@@ -154,7 +157,8 @@
         5,
         6,
         9
-       ]
+       ],
+       "mean": "水を沸かした蒸気の圧力で、機械を動かすしくみ。"
       },
       {
        "id": "technology.power.engine",
@@ -166,7 +170,8 @@
         7,
         8,
         9
-       ]
+       ],
+       "mean": "燃料を機関の内部で燃やし、その力で動かすしくみ。自動車のエンジンなど。"
       },
       {
        "id": "technology.power.electric",
@@ -192,7 +197,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "原子核が分かれたり、くっついたりするときのエネルギーを使うしくみ。"
       },
       {
        "id": "technology.power.arcane",
@@ -288,7 +294,8 @@
         3,
         4,
         5
-       ]
+       ],
+       "mean": "多くの人が一か所に集まり、手作業を分担して作る工場。機械工場より前の段階。"
       },
       {
        "id": "technology.manufacture.factory",
@@ -577,7 +584,8 @@
        "levels": [
         7,
         8
-       ]
+       ],
+       "mean": "義肢・人工の感覚器・端末などを、体や神経につなぐ技術。"
       },
       {
        "id": "technology.frontier.virtual",
@@ -630,7 +638,8 @@
        "levels": [
         4,
         5
-       ]
+       ],
+       "mean": "ぜんまいや歯車で、自動で動く人形や機械。"
       },
       {
        "id": "technology.frontier.alchemy",
@@ -639,7 +648,8 @@
        "modes": [
         "fantasy",
         "sf"
-       ]
+       ],
+       "mean": "ある物質を、金などの別の物質に変えようとする技術や学問。"
       }
      ]
     },

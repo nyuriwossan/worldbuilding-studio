@@ -1,8 +1,9 @@
 {
  "format": "worldbuilding-studio.world",
- "schemaVersion": 1,
- "dictionaryVersion": "0.1.0",
+ "schemaVersion": 2,
+ "dictionaryVersion": "0.2.0",
  "id": "w_small",
+ "rev": 0,
  "meta": {
   "title": "放課後の部室",
   "memo": "少数の項目だけで作る例。",
@@ -19,38 +20,46 @@
   "tech": [
    6
   ],
+  "specials": [],
   "scale": "facility",
-  "density": 1
+  "density": 1,
+  "note": ""
  },
  "settings": [
   {
    "id": "s1",
-   "field": "foundation.concept",
    "scope": null,
    "era": null,
    "state": "set",
-   "text": "海沿いの高校の、廃部寸前の天文部。"
+   "field": "foundation.concept",
+   "text": "海沿いの高校の、廃部寸前の天文部。",
+   "use": "active"
   },
   {
    "id": "s2",
-   "field": "foundation.tone",
    "scope": null,
    "era": null,
    "state": "set",
+   "field": "foundation.tone",
    "picks": [
     "foundation.tone.quiet"
    ],
    "labels": {
     "foundation.tone.quiet": "静かな日常"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s3",
-   "field": "magic.exists",
    "scope": null,
    "era": null,
-   "state": "absent"
+   "state": "absent",
+   "field": "magic.exists",
+   "use": "active"
   }
  ],
- "entities": {}
+ "entities": {},
+ "marks": {},
+ "outputs": [],
+ "ext": {}
 }

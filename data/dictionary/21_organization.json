@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "organization",
  "no": "21",
@@ -20,7 +20,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "organization",
-     "naming": "organization"
+     "naming": "organization",
+     "role": "name"
     },
     {
      "id": "organization.or_kind",
@@ -57,7 +58,8 @@
       {
        "id": "organization.or_kind.guild",
        "label": "同業組合",
-       "hint": "値段と、弟子の人数を決めている。"
+       "hint": "値段と、弟子の人数を決めている。",
+       "mean": "同じ職業の人々が、利益や質を守るために作る団体。"
       },
       {
        "id": "organization.or_kind.company",
@@ -81,7 +83,8 @@
       {
        "id": "organization.or_kind.secret",
        "label": "秘密結社",
-       "hint": "入会の理由を、互いに知らない。"
+       "hint": "入会の理由を、互いに知らない。",
+       "mean": "目的や会員を、外に明かさない団体。"
       },
       {
        "id": "organization.or_kind.crime",
@@ -91,7 +94,8 @@
       {
        "id": "organization.or_kind.charity",
        "label": "支援・非営利の団体",
-       "hint": "善意の配分をめぐって、もめる。"
+       "hint": "善意の配分をめぐって、もめる。",
+       "mean": "利益を目的とせず、支援などの活動をする団体。"
       },
       {
        "id": "organization.or_kind.local",
@@ -106,12 +110,14 @@
       {
        "id": "organization.or_kind.mercenary",
        "label": "傭兵団",
-       "hint": "昨日の敵と、今日は同じ鍋を囲む。"
+       "hint": "昨日の敵と、今日は同じ鍋を囲む。",
+       "mean": "報酬を受け取って戦う、雇われの兵士。"
       },
       {
        "id": "organization.or_kind.intel",
        "label": "情報機関",
-       "hint": "本部の場所を、職員も知らない。"
+       "hint": "本部の場所を、職員も知らない。",
+       "mean": "他国や敵について、秘密に情報を集めて調べる機関。"
       },
       {
        "id": "organization.or_kind.school",
@@ -201,10 +207,26 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "階級・役職",
-      "人数",
-      "役目",
-      "目印"
+      {
+       "key": "c1",
+       "label": "階級・役職",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "人数",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "役目",
+       "type": "text"
+      },
+      {
+       "key": "c4",
+       "label": "目印",
+       "type": "text"
+      }
      ],
      "entity": "organization"
     }
@@ -268,9 +290,21 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "掟",
-      "破ったときの罰",
-      "理由"
+      {
+       "key": "c1",
+       "label": "掟",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "破ったときの罰",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "理由",
+       "type": "text"
+      }
      ],
      "entity": "organization"
     },
@@ -379,11 +413,33 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "組織A",
-      "組織B",
-      "関係",
-      "理由",
-      "知っている人"
+      {
+       "key": "a",
+       "label": "組織A",
+       "type": "ref",
+       "ref": "organization"
+      },
+      {
+       "key": "b",
+       "label": "組織B",
+       "type": "ref",
+       "ref": "organization"
+      },
+      {
+       "key": "rel",
+       "label": "関係",
+       "type": "text"
+      },
+      {
+       "key": "why",
+       "label": "理由",
+       "type": "text"
+      },
+      {
+       "key": "known",
+       "label": "知っている人",
+       "type": "text"
+      }
      ]
     },
     {

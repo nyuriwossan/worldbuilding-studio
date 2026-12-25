@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界観設計工房</title>
+<meta name="description" content="世界の理から、物語を紡ぐ。選択肢と自由記入で、オリジナルの世界観を設計する無料のWebツール。">
+<meta name="claude:search" content="世界観設計工房（Worldbuilding Studio）のPhase 2検証版。22カテゴリの海図から項目を選び、選択肢や自由記入で架空の世界を設計する。国・地域・文化圏・種族・組織ごとの違い、時代ごとの違い、おまかせ抽選、プリセット、命名候補、物価と賃金の比較に対応。決めたところから海が陸に変わる。">
+<meta name="wbs-channel" content="dev">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe3e8'/%3E%3Cellipse cx='17' cy='17' rx='11' ry='9' fill='%23f6e6b4'/%3E%3Cellipse cx='18' cy='16' rx='5' ry='4' fill='%23eccf82'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/app.css"></head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="#map"><h1>世界観設計工房</h1></a><span id="saved" role="status"></span><div class="hist"><button type="button" class="b sm" data-a="undo" id="undo" disabled>元に戻す</button><button type="button" class="b sm" data-a="redo" id="redo" disabled>やり直す</button></div></div></header>
+<div id="notice"></div>
+<div class="layout w"><aside id="side" aria-label="カテゴリ"></aside><main id="main" tabindex="-1"><p class="s">辞書を読み込んでいます…</p><noscript>このツールはJavaScriptで動きます。</noscript></main></div>
+<nav class="dock" aria-label="画面"><a href="#map">海図</a><a href="#base">基本</a><a href="#entries">登録</a><a href="#sheet">まとめ</a></nav>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog><div id="toast" role="status"></div>
+<script type="module" src="src/ui/app.js"></script>
+</body></html>

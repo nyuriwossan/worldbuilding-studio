@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "clothing",
  "no": "13",
@@ -109,7 +109,8 @@
       {
        "id": "clothing.material.silk",
        "label": "絹",
-       "hint": "音がする布。盗まれやすい。"
+       "hint": "音がする布。盗まれやすい。",
+       "mean": "蚕の繭から取った糸で織る、光沢のある布。"
       },
       {
        "id": "clothing.material.leather",
@@ -275,7 +276,8 @@
       {
        "id": "clothing.formal.court",
        "label": "宮廷の装い",
-       "hint": "一人では着られない。"
+       "hint": "一人では着られない。",
+       "mean": "君主の宮廷に出るときの、決められた装い。"
       },
       {
        "id": "clothing.formal.ethnic",
@@ -352,7 +354,8 @@
       {
        "id": "clothing.show.crest",
        "label": "紋章・記章",
-       "hint": "外すことが、離反の宣言になる。"
+       "hint": "外すことが、離反の宣言になる。",
+       "mean": "家や団体を表す、決まった図柄の印。"
       },
       {
        "id": "clothing.show.ornament",

@@ -1,11 +1,12 @@
 {
  "format": "worldbuilding-studio.world",
- "schemaVersion": 1,
- "dictionaryVersion": "0.1.0",
+ "schemaVersion": 2,
+ "dictionaryVersion": "0.2.0",
  "id": "w_sample",
+ "rev": 0,
  "meta": {
   "title": "霧の三国",
-  "memo": "検証用の見本。曜日の食い違いなど、点検に出る箇所をわざと残している。",
+  "memo": "見本",
   "createdAt": "2026-12-25T00:00:00Z",
   "updatedAt": "2026-12-25T00:00:00Z"
  },
@@ -20,110 +21,113 @@
    3,
    4
   ],
+  "specials": [
+   "魔法"
+  ],
   "scale": "continent",
-  "density": 2
+  "density": 1,
+  "note": ""
  },
  "settings": [
   {
    "id": "s1",
-   "field": "foundation.name",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
-   "text": "霧の三国（見本）"
+   "field": "foundation.name",
+   "text": "霧の三国",
+   "use": "active"
   },
   {
    "id": "s2",
-   "field": "foundation.tone",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "foundation.tone",
    "picks": [
     "foundation.tone.uneasy"
    ],
    "labels": {
     "foundation.tone.uneasy": "張りつめた平和"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s3",
-   "field": "foundation.supernatural",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "foundation.supernatural",
    "picks": [
     "foundation.supernatural.open"
    ],
    "labels": {
     "foundation.supernatural.open": "公然の事実"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s4",
-   "field": "geography.terrain",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "geography.terrain",
    "picks": [
     "geography.terrain.islands"
    ],
    "labels": {
     "geography.terrain.islands": "群島・海岸"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s5",
-   "field": "geography.climate",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "geography.climate",
    "picks": [
     "geography.climate.cold"
    ],
    "labels": {
     "geography.climate.cold": "寒冷"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s6",
-   "field": "housing.light",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "housing.light",
    "picks": [
     "housing.light.fire"
    ],
    "labels": {
     "housing.light.fire": "ろうそく・油・薪"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s7",
-   "field": "housing.light",
    "scope": "n2",
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "housing.light",
    "picks": [
     "housing.light.gas"
    ],
    "labels": {
     "housing.light.gas": "ガス灯"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s8",
-   "field": "housing.water",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "housing.water",
    "picks": [
     "housing.water.well",
     "housing.water.aqueduct"
@@ -131,15 +135,15 @@
    "labels": {
     "housing.water.well": "井戸",
     "housing.water.aqueduct": "水路や水道橋で街へ"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s9",
-   "field": "food.staple",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "food.staple",
    "picks": [
     "food.staple.fish",
     "food.staple.root"
@@ -147,15 +151,15 @@
    "labels": {
     "food.staple.fish": "魚介",
     "food.staple.root": "芋・根菜"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s10",
-   "field": "food.preserve",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "food.preserve",
    "picks": [
     "food.preserve.smoke",
     "food.preserve.salt"
@@ -163,43 +167,43 @@
    "labels": {
     "food.preserve.smoke": "燻す",
     "food.preserve.salt": "塩漬け"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s11",
-   "field": "species.composition",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "species.composition",
    "picks": [
     "species.composition.mixed"
    ],
    "labels": {
     "species.composition.mixed": "複数種族が並び立つ"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s12",
-   "field": "species.living",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "species.living",
    "picks": [
     "species.living.together"
    ],
    "labels": {
     "species.living.together": "同じ街区に混ざる"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s13",
-   "field": "transport.main",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "transport.main",
    "picks": [
     "transport.main.sail",
     "transport.main.walk"
@@ -207,153 +211,261 @@
    "labels": {
     "transport.main.sail": "帆船",
     "transport.main.walk": "徒歩"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s14",
-   "field": "calendar.week_days",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
-   "num": 7
-  },
-  {
-   "id": "s15",
    "field": "calendar.week_days",
-   "scope": "n2",
-   "era": null,
-   "state": "set",
-   "enabled": true,
-   "num": 8
+   "num": 7,
+   "use": "active"
   },
   {
    "id": "s16",
-   "field": "calendar.weekday_names",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "calendar.weekday_names",
    "rows": [
-    [
-     "灯",
-     "",
-     ""
-    ],
-    [
-     "潮",
-     "",
-     ""
-    ],
-    [
-     "霧",
-     "",
-     ""
-    ],
-    [
-     "帆",
-     "",
-     ""
-    ],
-    [
-     "鐘",
-     "",
-     ""
-    ],
-    [
-     "塩",
-     "",
-     ""
-    ],
-    [
-     "星",
-     "",
-     ""
-    ],
-    [
-     "眠",
-     "",
-     ""
-    ]
-   ]
+    {
+     "c1": "灯の日"
+    },
+    {
+     "c1": "潮の日"
+    },
+    {
+     "c1": "霧の日"
+    },
+    {
+     "c1": "帆の日"
+    },
+    {
+     "c1": "鐘の日"
+    },
+    {
+     "c1": "塩の日"
+    },
+    {
+     "c1": "星の日"
+    }
+   ],
+   "use": "active"
   },
   {
    "id": "s17",
-   "field": "magic.law",
    "scope": "n1",
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "magic.law",
    "picks": [
     "magic.law.ban"
    ],
    "labels": {
     "magic.law.ban": "全面的に禁止"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s18",
-   "field": "work.school",
    "scope": "c1",
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "work.school",
    "picks": [
     "work.school.arcane"
    ],
    "labels": {
     "work.school.arcane": "能力者の学校"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s19",
-   "field": "economy.money_state",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "economy.money_state",
    "picks": [
     "economy.money_state.several"
    ],
    "labels": {
     "economy.money_state.several": "複数が混在"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s20",
-   "field": "family.funeral",
    "scope": null,
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "family.funeral",
    "picks": [
     "family.funeral.water"
    ],
    "labels": {
     "family.funeral.water": "水葬・舟で送る"
-   }
+   },
+   "use": "active"
   },
   {
    "id": "s21",
-   "field": "religion.landscape",
    "scope": null,
    "era": null,
    "state": "undecided",
-   "enabled": true
+   "field": "religion.landscape",
+   "use": "active"
   },
   {
    "id": "s22",
-   "field": "politics.class",
    "scope": "n1",
    "era": null,
    "state": "set",
-   "enabled": true,
+   "field": "politics.class",
    "picks": [
     "politics.class.fixed"
    ],
    "labels": {
     "politics.class.fixed": "生まれで決まり動かない"
+   },
+   "use": "active"
+  },
+  {
+   "id": "s-my29awxj011nyi",
+   "field": "foundation.concept",
+   "scope": null,
+   "era": null,
+   "state": "set",
+   "use": "active",
+   "origin": "author",
+   "text": "一年の半分を霧に包まれた湾で、灯りの色を頼りに暮らす人々の世界。"
+  },
+  {
+   "id": "s-my29awxj02ryys",
+   "field": "economy.wages",
+   "scope": null,
+   "era": null,
+   "state": "set",
+   "use": "active",
+   "origin": "author",
+   "rows": [
+    {
+     "job": "港の荷運び",
+     "pay": {
+      "n": 3,
+      "cur": "cu1",
+      "unit": "銀リラ"
+     },
+     "per": "日",
+     "inkind": "昼の汁物"
+    },
+    {
+     "job": "灯台守の見習い",
+     "pay": {
+      "n": 14,
+      "cur": "cu1",
+      "unit": "銀リラ"
+     },
+     "per": "週",
+     "inkind": "部屋"
+    },
+    {
+     "job": "霧詠み",
+     "pay": {
+      "n": 2,
+      "cur": "cu1",
+      "unit": "銀リラ"
+     },
+     "per": "一仕事"
+    }
+   ]
+  },
+  {
+   "id": "s-my29awxj03uipy",
+   "field": "economy.prices",
+   "scope": null,
+   "era": null,
+   "state": "set",
+   "use": "active",
+   "origin": "author",
+   "rows": [
+    {
+     "item": "燻した魚と芋の皿",
+     "price": {
+      "n": 9,
+      "cur": "cu1",
+      "unit": "霧銭"
+     },
+     "quality": "港の屋台"
+    },
+    {
+     "item": "相部屋の一泊",
+     "price": {
+      "n": 1,
+      "cur": "cu1",
+      "unit": "銀リラ"
+     }
+    },
+    {
+     "item": "油を通した外套",
+     "price": {
+      "n": 24,
+      "cur": "cu1",
+      "unit": "銀リラ"
+     },
+     "note": "親から譲ることが多い"
+    }
+   ]
+  },
+  {
+   "id": "s-my29awxk057yip",
+   "field": "housing.light",
+   "scope": null,
+   "era": "era1",
+   "state": "set",
+   "use": "active",
+   "origin": "author",
+   "picks": [
+    "housing.light.moon"
+   ],
+   "labels": {
+    "housing.light.moon": "月明かりだけ"
    }
+  },
+  {
+   "id": "s-my29awxk069ypy",
+   "field": "magic.exists",
+   "scope": null,
+   "era": "era1",
+   "state": "absent",
+   "use": "active",
+   "origin": "author"
+  },
+  {
+   "id": "s-my29awxk07lxpr",
+   "field": "magic.exists",
+   "scope": null,
+   "era": null,
+   "state": "set",
+   "use": "active",
+   "origin": "author",
+   "picks": [
+    "magic.exists.rare"
+   ],
+   "labels": {
+    "magic.exists.rare": "ごく一部の人だけ"
+   }
+  },
+  {
+   "id": "s-my29awxk091a79",
+   "field": "species.living",
+   "scope": "n2",
+   "era": null,
+   "state": "set",
+   "use": "blocked",
+   "origin": "author"
   }
  ],
  "entities": {
@@ -367,20 +479,24 @@
    "fields": {
     "nation.form": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "nation.form.kingdom"
      ],
      "labels": {
       "nation.form.kingdom": "王国"
-     }
+     },
+     "use": "active"
     },
     "nation.features": {
      "state": "set",
-     "enabled": true,
-     "text": "霧の湾に面した古い国。灯りの色で家の身分が分かる。"
+     "text": "霧の湾に面した古い国。灯りの色で家の身分が分かる。",
+     "use": "active"
     }
-   }
+   },
+   "use": "active",
+   "template": null,
+   "links": [],
+   "memo": ""
   },
   "n2": {
    "id": "n2",
@@ -392,15 +508,19 @@
    "fields": {
     "nation.form": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "nation.form.federation"
      ],
      "labels": {
       "nation.form.federation": "連邦・連合"
-     }
+     },
+     "use": "active"
     }
-   }
+   },
+   "use": "active",
+   "template": null,
+   "links": [],
+   "memo": ""
   },
   "c1": {
    "id": "c1",
@@ -412,25 +532,29 @@
    "fields": {
     "nation.place_type": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "nation.place_type.port"
      ],
      "labels": {
       "nation.place_type.port": "港湾都市"
-     }
+     },
+     "use": "active"
     },
     "nation.place_scale": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "nation.place_scale.city"
      ],
      "labels": {
       "nation.place_scale.city": "都市"
-     }
+     },
+     "use": "active"
     }
-   }
+   },
+   "use": "active",
+   "template": null,
+   "links": [],
+   "memo": ""
   },
   "sp1": {
    "id": "sp1",
@@ -442,31 +566,34 @@
    "fields": {
     "species.sp_kind": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "species.sp_kind.organic"
      ],
      "labels": {
       "species.sp_kind.organic": "生き物"
-     }
+     },
+     "use": "active"
     },
     "species.sp_lifespan": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "species.sp_lifespan.human"
      ],
      "labels": {
       "species.sp_lifespan.human": "人間と同じくらい"
-     }
+     },
+     "use": "active"
     },
     "species.sp_adult": {
      "state": "set",
-     "enabled": true,
-     "num": 16
+     "num": 16,
+     "use": "active"
     }
    },
-   "template": "human"
+   "template": "human",
+   "use": "active",
+   "links": [],
+   "memo": ""
   },
   "sp2": {
    "id": "sp2",
@@ -478,41 +605,44 @@
    "fields": {
     "species.sp_kind": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "species.sp_kind.long"
      ],
      "labels": {
       "species.sp_kind.long": "長く生きる生き物"
-     }
+     },
+     "use": "active"
     },
     "species.sp_lifespan": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "species.sp_lifespan.long"
      ],
      "labels": {
       "species.sp_lifespan.long": "数百年"
-     }
+     },
+     "use": "active"
     },
     "species.sp_look": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "species.sp_look.translucent"
      ],
      "labels": {
       "species.sp_look.translucent": "体が透ける・光る"
-     }
+     },
+     "use": "active"
     },
     "species.sp_adult": {
      "state": "set",
-     "enabled": true,
-     "num": 60
+     "num": 60,
+     "use": "active"
     }
    },
-   "template": "elf"
+   "template": "elf",
+   "use": "active",
+   "links": [],
+   "memo": ""
   },
   "ab1": {
    "id": "ab1",
@@ -526,17 +656,16 @@
    "fields": {
     "magic.ab_source": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "magic.ab_source.ambient"
      ],
      "labels": {
       "magic.ab_source.ambient": "空間に満ちる力"
-     }
+     },
+     "use": "active"
     },
     "magic.ab_effect": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "magic.ab_effect.heal",
       "magic.ab_effect.know"
@@ -544,49 +673,170 @@
      "labels": {
       "magic.ab_effect.heal": "癒やし・回復",
       "magic.ab_effect.know": "察知・予知・鑑定"
-     }
+     },
+     "use": "active"
     },
     "magic.ab_cost": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "magic.ab_cost.memory"
      ],
      "labels": {
       "magic.ab_cost.memory": "記憶や感情"
-     }
+     },
+     "use": "active"
     }
-   }
+   },
+   "use": "active",
+   "template": null,
+   "links": [],
+   "memo": ""
   },
   "cu1": {
    "id": "cu1",
    "type": "currency",
-   "name": "リラ銀貨",
+   "name": "リラ",
    "parent": null,
    "scope": [],
    "era": [],
    "fields": {
     "economy.cu_form": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "economy.cu_form.coin"
      ],
      "labels": {
       "economy.cu_form.coin": "金属の硬貨"
-     }
+     },
+     "use": "active"
     },
     "economy.cu_issuer": {
      "state": "set",
-     "enabled": true,
      "picks": [
       "economy.cu_issuer.state"
      ],
      "labels": {
       "economy.cu_issuer.state": "国・君主"
+     },
+     "use": "active"
+    },
+    "economy.cu_units": {
+     "state": "set",
+     "use": "active",
+     "rows": [
+      {
+       "name": "霧銭",
+       "ratio": 1,
+       "form": "小さな銅貨",
+       "use": "市場の買い物"
+      },
+      {
+       "name": "銀リラ",
+       "ratio": 20,
+       "form": "銀貨",
+       "use": "賃金と家賃"
+      }
+     ]
+    }
+   },
+   "use": "active",
+   "template": null,
+   "links": [],
+   "memo": ""
+  },
+  "era1": {
+   "id": "era1",
+   "type": "era",
+   "name": "大霧以前",
+   "use": "active",
+   "template": null,
+   "parent": null,
+   "links": [],
+   "scope": [],
+   "era": [],
+   "fields": {
+    "history.er_feature": {
+     "state": "set",
+     "use": "active",
+     "text": "霧がまだ、冬の朝だけのものだった頃。"
+    }
+   },
+   "memo": ""
+  },
+  "cul1": {
+   "id": "cul1",
+   "type": "culture",
+   "name": "灯読みの習わし",
+   "use": "active",
+   "template": null,
+   "parent": null,
+   "links": [
+    {
+     "to": "sp1",
+     "kind": "担い手"
+    },
+    {
+     "to": "sp2",
+     "kind": "担い手"
+    },
+    {
+     "to": "n1",
+     "kind": "広がる土地"
+    }
+   ],
+   "scope": [],
+   "era": [],
+   "fields": {
+    "nation.cl_shared": {
+     "state": "set",
+     "use": "active",
+     "origin": "author",
+     "picks": [
+      "nation.cl_shared.custom",
+      "nation.cl_shared.memory"
+     ],
+     "labels": {
+      "nation.cl_shared.custom": "作法や暮らし方",
+      "nation.cl_shared.memory": "過去の出来事"
      }
     }
-   }
+   },
+   "memo": ""
+  },
+  "tr1": {
+   "id": "tr1",
+   "type": "transport",
+   "name": "霧笛船",
+   "use": "active",
+   "template": null,
+   "parent": null,
+   "links": [],
+   "scope": [],
+   "era": [],
+   "fields": {
+    "transport.tr_speed": {
+     "state": "set",
+     "use": "active",
+     "origin": "author",
+     "num": 60,
+     "unit": "km/日"
+    },
+    "transport.tr_risk": {
+     "state": "set",
+     "use": "active",
+     "origin": "author",
+     "picks": [
+      "transport.tr_risk.delay"
+     ],
+     "labels": {
+      "transport.tr_risk.delay": "遅れ"
+     }
+    }
+   },
+   "memo": ""
   }
- }
+ },
+ "marks": {},
+ "outputs": [],
+ "ext": {}
 }

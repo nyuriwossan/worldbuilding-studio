@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "religion",
  "no": "05",
@@ -44,7 +44,8 @@
       {
        "id": "religion.landscape.secular",
        "label": "信仰は個人の問題",
-       "hint": "公の場で宗教を語らないことが、礼儀になる。"
+       "hint": "公の場で宗教を語らないことが、礼儀になる。",
+       "mean": "政治や公の制度を、宗教から切り離す考え方。"
       },
       {
        "id": "religion.landscape.banned",
@@ -72,7 +73,8 @@
       {
        "id": "religion.influence.legitimize",
        "label": "統治者を認める役",
-       "hint": "戴冠や任命に、司祭の手が要る。"
+       "hint": "戴冠や任命に、司祭の手が要る。",
+       "mean": "宗教の側が儀式などを通して、統治者の正しさを認めること。"
       },
       {
        "id": "religion.influence.advise",
@@ -149,11 +151,31 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "名",
-      "司るもの",
-      "姿や印",
-      "性格の言い伝え",
-      "敬う人々"
+      {
+       "key": "c1",
+       "label": "名",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "司るもの",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "姿や印",
+       "type": "text"
+      },
+      {
+       "key": "c4",
+       "label": "性格の言い伝え",
+       "type": "text"
+      },
+      {
+       "key": "c5",
+       "label": "敬う人々",
+       "type": "text"
+      }
      ],
      "naming": "deity"
     }
@@ -173,7 +195,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "faith",
-     "naming": "faith"
+     "naming": "faith",
+     "role": "name"
     },
     {
      "id": "religion.deity_view",
@@ -190,22 +213,26 @@
       {
        "id": "religion.deity_view.poly",
        "label": "多くの神々",
-       "hint": "職業や土地ごとに頼る神が違い、神々の仲も話題になる。"
+       "hint": "職業や土地ごとに頼る神が違い、神々の仲も話題になる。",
+       "mean": "いくつもの神を認め、敬う信仰。"
       },
       {
        "id": "religion.deity_view.mono",
        "label": "唯一の神",
-       "hint": "正しさが一つなので、解釈の違いが分裂を生む。"
+       "hint": "正しさが一つなので、解釈の違いが分裂を生む。",
+       "mean": "神はただ一柱だけだと考える信仰。"
       },
       {
        "id": "religion.deity_view.dual",
        "label": "対立する二つの力",
-       "hint": "悪の側にも役割があると説く流れが、異端とされる。"
+       "hint": "悪の側にも役割があると説く流れが、異端とされる。",
+       "mean": "善と悪、光と闇など、対立する二つの原理で世界を説明する考え方。"
       },
       {
        "id": "religion.deity_view.animism",
        "label": "あらゆるものに宿る",
-       "hint": "道具の供養や、伐採前の挨拶が欠かせない。"
+       "hint": "道具の供養や、伐採前の挨拶が欠かせない。",
+       "mean": "動物・植物・物・自然現象などに、霊や命が宿ると考える信仰。"
       },
       {
        "id": "religion.deity_view.principle",
@@ -316,7 +343,8 @@
       {
        "id": "religion.afterlife_belief.rebirth",
        "label": "生まれ変わる",
-       "hint": "今の境遇を、前世の結果と受け取る危うさもある。"
+       "hint": "今の境遇を、前世の結果と受け取る危うさもある。",
+       "mean": "死んだ後、別の命として生まれ変わるという考え方。輪廻ともいう。"
       },
       {
        "id": "religion.afterlife_belief.ancestor",
@@ -355,12 +383,14 @@
       {
        "id": "religion.clergy.monastic",
        "label": "修道者",
-       "hint": "俗世を離れたはずの場所に、また社会ができる。"
+       "hint": "俗世を離れたはずの場所に、また社会ができる。",
+       "mean": "信仰に専念するため、俗世を離れて規則のある共同生活を送る人。"
       },
       {
        "id": "religion.clergy.shaman",
        "label": "霊と交わる者",
-       "hint": "選ばれるというより、逃れられない役目になる。"
+       "hint": "選ばれるというより、逃れられない役目になる。",
+       "mean": "霊や神と直接やりとりするとされ、治療や占いを担う人。"
       },
       {
        "id": "religion.clergy.lay",
@@ -375,7 +405,8 @@
       {
        "id": "religion.clergy.oracle",
        "label": "神託を伝える者",
-       "hint": "言葉を解釈する係のほうが、力を持つ。"
+       "hint": "言葉を解釈する係のほうが、力を持つ。",
+       "mean": "神の言葉とされるお告げを受け取り、人々に伝える人。"
       }
      ]
     },
@@ -409,7 +440,8 @@
       {
        "id": "religion.rites.confession",
        "label": "告白・懺悔",
-       "hint": "秘密を知る者の、重さと危うさ。"
+       "hint": "秘密を知る者の、重さと危うさ。",
+       "mean": "自分の罪や過ちを打ち明け、赦しを求めること。"
       },
       {
        "id": "religion.rites.sacrifice",
@@ -419,7 +451,8 @@
       {
        "id": "religion.rites.purify",
        "label": "清め",
-       "hint": "穢れとされたものが、人なのか物なのかを決めておく。"
+       "hint": "穢れとされたものが、人なのか物なのかを決めておく。",
+       "mean": "身や場所から、穢れを取り除くとされる行い。"
       },
       {
        "id": "religion.rites.exorcism",
@@ -470,7 +503,8 @@
        "label": "像や絵にしてはならない",
        "hint": "記録がないため、姿の説が分かれている。"
       }
-     ]
+     ],
+     "mean": "宗教や習わしで、してはならないとされること。"
     },
     {
      "id": "religion.sacred_place",
@@ -509,7 +543,8 @@
       {
        "id": "religion.organization.order",
        "label": "修道会・騎士団をもつ",
-       "hint": "武力や病院を持つ教団は、国の中の国になる。"
+       "hint": "武力や病院を持つ教団は、国の中の国になる。",
+       "mean": "同じ誓いと規則のもとで、祈りや奉仕を行う人々の団体。"
       },
       {
        "id": "religion.organization.network",
@@ -532,7 +567,8 @@
      "allowFree": false,
      "allowAbsent": false,
      "allowUndecided": true,
-     "entity": "faith"
+     "entity": "faith",
+     "mean": "信仰をめぐる解釈の違いなどで、集団が分かれること。"
     }
    ]
   },
@@ -631,10 +667,28 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "信仰A",
-      "信仰B",
-      "関係",
-      "きっかけ"
+      {
+       "key": "a",
+       "label": "信仰A",
+       "type": "ref",
+       "ref": "faith"
+      },
+      {
+       "key": "b",
+       "label": "信仰B",
+       "type": "ref",
+       "ref": "faith"
+      },
+      {
+       "key": "rel",
+       "label": "関係",
+       "type": "text"
+      },
+      {
+       "key": "why",
+       "label": "きっかけ",
+       "type": "text"
+      }
      ]
     }
    ]

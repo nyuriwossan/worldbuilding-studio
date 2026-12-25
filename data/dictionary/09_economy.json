@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "economy",
  "no": "09",
@@ -34,7 +34,8 @@
       {
        "id": "economy.exchange.credit",
        "label": "つけ・掛け売り",
-       "hint": "年に数回の精算日が、一家の山場になる。"
+       "hint": "年に数回の精算日が、一家の山場になる。",
+       "mean": "代金を後で払う約束で、品物を先に受け取る買い方。"
       },
       {
        "id": "economy.exchange.gift",
@@ -44,7 +45,8 @@
       {
        "id": "economy.exchange.ration",
        "label": "配給・割り当て",
-       "hint": "券の偽造と、列の順番が問題になる。"
+       "hint": "券の偽造と、列の順番が問題になる。",
+       "mean": "限られた品物を、決めた量ずつ配ること。"
       },
       {
        "id": "economy.exchange.labor",
@@ -107,7 +109,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "currency",
-     "naming": "currency"
+     "naming": "currency",
+     "role": "name"
     },
     {
      "id": "economy.cu_form",
@@ -129,7 +132,8 @@
       {
        "id": "economy.cu_form.bullion",
        "label": "地金を量って使う",
-       "hint": "秤を持つ商人が、有利になる。"
+       "hint": "秤を持つ商人が、有利になる。",
+       "mean": "貨幣の形にしていない金属のかたまり。重さと純度で値打ちを決める。"
       },
       {
        "id": "economy.cu_form.paper",
@@ -181,7 +185,8 @@
       {
        "id": "economy.cu_form.ledger",
        "label": "帳簿の上の数字",
-       "hint": "実物を見た者は、ほとんどいない。"
+       "hint": "実物を見た者は、ほとんどいない。",
+       "mean": "口座の残高のように、記録された数字だけでやりとりするお金。"
       }
      ]
     },
@@ -248,39 +253,99 @@
        "label": "発行者がいない",
        "hint": "珍しさと習慣だけが、値打ちを支えている。"
       }
-     ]
+     ],
+     "mean": "お金を作り、その値打ちを保証する人や組織。"
     },
     {
      "id": "economy.cu_units",
      "label": "額面と補助単位",
      "type": "table",
      "density": 1,
-     "question": "最小単位を1として書くと、換算が自動で計算できる。",
+     "question": "いちばん小さい単位を1として書くと、値段と日給を比べられるようになる。",
      "allowFree": false,
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "単位名",
-      "最小単位のいくつ分",
-      "形・材質",
-      "よく使う場面"
+      {
+       "key": "name",
+       "label": "単位名",
+       "type": "text"
+      },
+      {
+       "key": "ratio",
+       "label": "最小単位のいくつ分",
+       "type": "num"
+      },
+      {
+       "key": "form",
+       "label": "形・材質",
+       "type": "text"
+      },
+      {
+       "key": "use",
+       "label": "よく使う場面",
+       "type": "text"
+      }
      ],
-     "entity": "currency"
+     "entity": "currency",
+     "mean": "額面は、貨幣に書かれた金額。補助単位は、円に対する銭のような、より小さい単位。"
     },
     {
      "id": "economy.cu_rate",
      "label": "他の通貨との交換比率",
      "type": "table",
      "density": 2,
-     "question": "相場が動く場合は「おおよそ」と書く。",
+     "question": "時代・場所・相場の種類が同じものどうしだけを比べる。空欄は「決めていない」扱い。",
      "allowFree": false,
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "相手の通貨",
-      "この通貨1に対する量",
-      "両替の手数料",
-      "備考"
+      {
+       "key": "from",
+       "label": "この通貨の1つ分",
+       "type": "ownunit"
+      },
+      {
+       "key": "to",
+       "label": "相手の通貨でいくら",
+       "type": "money"
+      },
+      {
+       "key": "kind",
+       "label": "相場の種類",
+       "type": "pick",
+       "options": [
+        "公定",
+        "民間の両替",
+        "非公式"
+       ]
+      },
+      {
+       "key": "fee",
+       "label": "手数料",
+       "type": "pick",
+       "options": [
+        "なし",
+        "あり"
+       ]
+      },
+      {
+       "key": "era",
+       "label": "いつの相場",
+       "type": "ref",
+       "ref": "era"
+      },
+      {
+       "key": "place",
+       "label": "どこの相場",
+       "type": "ref",
+       "ref": "scope"
+      },
+      {
+       "key": "note",
+       "label": "備考",
+       "type": "text"
+      }
      ],
      "entity": "currency"
     },
@@ -299,12 +364,14 @@
       {
        "id": "economy.cu_rate_type.fixed",
        "label": "固定",
-       "hint": "公定の比率と、裏通りの比率が違う。"
+       "hint": "公定の比率と、裏通りの比率が違う。",
+       "mean": "公的に決めた比率で交換し、毎日は変わらないしくみ。"
       },
       {
        "id": "economy.cu_rate_type.float",
        "label": "日々変わる",
-       "hint": "港の掲示板の前に、人だかりができる。"
+       "hint": "港の掲示板の前に、人だかりができる。",
+       "mean": "市場の売り買いによって、比率が変わり続けるしくみ。"
       },
       {
        "id": "economy.cu_rate_type.season",
@@ -316,7 +383,8 @@
        "label": "交換できない",
        "hint": "持ち出しても、記念品にしかならない。"
       }
-     ]
+     ],
+     "mean": "相場は、そのときどきの交換の値段。"
     },
     {
      "id": "economy.cu_area",
@@ -349,7 +417,8 @@
       {
        "id": "economy.cu_problem.debase",
        "label": "質を落とした改鋳",
-       "hint": "古い硬貨が、引き出しに隠される。"
+       "hint": "古い硬貨が、引き出しに隠される。",
+       "mean": "金属の割合を減らして、貨幣を作り直すこと。発行する側の利益になる。"
       },
       {
        "id": "economy.cu_problem.short",
@@ -359,7 +428,8 @@
       {
        "id": "economy.cu_problem.inflation",
        "label": "値上がり",
-       "hint": "給料は、もらった日に使い切る。"
+       "hint": "給料は、もらった日に使い切る。",
+       "mean": "物の値段が全体に上がり続け、お金の値打ちが下がること。"
       },
       {
        "id": "economy.cu_problem.hoard",
@@ -379,16 +449,31 @@
      "label": "物価表",
      "type": "table",
      "density": 1,
-     "question": "パンや米、食堂の食事、宿代、服、運賃、薬代など。通貨を登録すると日給との比率を表示できる。",
+     "question": "パンや米、食堂の食事、宿代、服、運賃、薬代など。通貨と賃金を決めると、働いた何日分かを比べられる。",
      "allowFree": false,
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "品目",
-      "価格",
-      "単位",
-      "品質・場所",
-      "備考"
+      {
+       "key": "item",
+       "label": "品目",
+       "type": "text"
+      },
+      {
+       "key": "price",
+       "label": "値段",
+       "type": "money"
+      },
+      {
+       "key": "quality",
+       "label": "品質・場所",
+       "type": "text"
+      },
+      {
+       "key": "note",
+       "label": "備考",
+       "type": "text"
+      }
      ]
     },
     {
@@ -396,16 +481,44 @@
      "label": "賃金表",
      "type": "table",
      "density": 1,
-     "question": "日給・月給・年俸。食事や住まいが付くかも書く。",
+     "question": "食事や住まいが付くなら、現物の支給に書く。",
      "allowFree": false,
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "仕事",
-      "金額",
-      "期間",
-      "現物の支給",
-      "備考"
+      {
+       "key": "job",
+       "label": "仕事",
+       "type": "text"
+      },
+      {
+       "key": "pay",
+       "label": "賃金",
+       "type": "money"
+      },
+      {
+       "key": "per",
+       "label": "期間",
+       "type": "pick",
+       "options": [
+        "時間",
+        "日",
+        "週",
+        "月",
+        "年",
+        "一仕事"
+       ]
+      },
+      {
+       "key": "inkind",
+       "label": "現物の支給",
+       "type": "text"
+      },
+      {
+       "key": "note",
+       "label": "備考",
+       "type": "text"
+      }
      ]
     },
     {
@@ -451,11 +564,31 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "段階",
-      "一日の費用",
-      "住まい",
-      "食事",
-      "体面"
+      {
+       "key": "tier",
+       "label": "段階",
+       "type": "text"
+      },
+      {
+       "key": "cost",
+       "label": "一日の費用",
+       "type": "money"
+      },
+      {
+       "key": "home",
+       "label": "住まい",
+       "type": "text"
+      },
+      {
+       "key": "meal",
+       "label": "食事",
+       "type": "text"
+      },
+      {
+       "key": "face",
+       "label": "体面",
+       "type": "text"
+      }
      ]
     },
     {
@@ -567,7 +700,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "お金を貸したり、集めたり、投資したりする仕事。"
       },
       {
        "id": "economy.industry.info",
@@ -623,7 +757,8 @@
       {
        "id": "economy.market.periodic",
        "label": "定期市",
-       "hint": "市の日に合わせて、婚礼も裁判も組まれる。"
+       "hint": "市の日に合わせて、婚礼も裁判も組まれる。",
+       "mean": "毎週や毎月など、決まった日にだけ開かれる市。"
       },
       {
        "id": "economy.market.peddler",
@@ -649,12 +784,14 @@
       {
        "id": "economy.market.black",
        "label": "闇市",
-       "hint": "禁じられた物と、単に足りない物が並ぶ。"
+       "hint": "禁じられた物と、単に足りない物が並ぶ。",
+       "mean": "法律や統制に反して、品物が売り買いされる場。"
       },
       {
        "id": "economy.market.auction",
        "label": "競り",
-       "hint": "値を付ける合図を、間違えると大変なことになる。"
+       "hint": "値を付ける合図を、間違えると大変なことになる。",
+       "mean": "買いたい人どうしが値段を出し合い、最も高い人などが買うしくみ。"
       }
      ]
     },
@@ -677,7 +814,8 @@
       {
        "id": "economy.control.guild",
        "label": "組合が決める",
-       "hint": "質は守られ、新入りは入れない。"
+       "hint": "質は守られ、新入りは入れない。",
+       "mean": "同じ仕事の人が作る団体。値段・品質・加入の条件などを決める。"
       },
       {
        "id": "economy.control.state",
@@ -687,7 +825,8 @@
       {
        "id": "economy.control.monopoly",
        "label": "少数の大手",
-       "hint": "競争しているように見せるのも、仕事のうち。"
+       "hint": "競争しているように見せるのも、仕事のうち。",
+       "mean": "一つ、または少数の売り手が、市場のほとんどを占めること。"
       },
       {
        "id": "economy.control.custom",
@@ -754,7 +893,8 @@
       {
        "id": "economy.tax_form.goods",
        "label": "収穫物などの現物",
-       "hint": "不作の年も、量が変わらないことがある。"
+       "hint": "不作の年も、量が変わらないことがある。",
+       "mean": "お金ではなく、米や布などの品物で納める税。"
       },
       {
        "id": "economy.tax_form.money",
@@ -769,12 +909,14 @@
       {
        "id": "economy.tax_form.head",
        "label": "人の数で",
-       "hint": "届け出ない子どもが増える。"
+       "hint": "届け出ない子どもが増える。",
+       "mean": "収入に関係なく、一人あたりいくらと決めてかける税。"
       },
       {
        "id": "economy.tax_form.trade",
        "label": "売買や通行に",
-       "hint": "裏道が発達する。"
+       "hint": "裏道が発達する。",
+       "mean": "品物が国境や関所を通るときの税は、関税や通行税と呼ばれる。"
       },
       {
        "id": "economy.tax_form.income",
@@ -799,10 +941,26 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "名目",
-      "割合・額",
-      "誰が払う",
-      "誰が集める"
+      {
+       "key": "c1",
+       "label": "名目",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "割合・額",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "誰が払う",
+       "type": "text"
+      },
+      {
+       "key": "c4",
+       "label": "誰が集める",
+       "type": "text"
+      }
      ]
     },
     {
@@ -819,7 +977,8 @@
       {
        "id": "economy.finance.pawn",
        "label": "質屋",
-       "hint": "冬服が、夏の間だけ預けられる。"
+       "hint": "冬服が、夏の間だけ預けられる。",
+       "mean": "品物を預けてお金を借りる店。返せなければ、品物は店のものになる。"
       },
       {
        "id": "economy.finance.lender",
@@ -842,7 +1001,8 @@
       {
        "id": "economy.finance.mutual",
        "label": "仲間内の積み立て",
-       "hint": "くじで順番が決まり、逃げた者の話が語り継がれる。"
+       "hint": "くじで順番が決まり、逃げた者の話が語り継がれる。",
+       "mean": "仲間で少しずつお金を出し、順番に受け取るしくみ。講や無尽と呼ばれるものがある。"
       },
       {
        "id": "economy.finance.insurance",

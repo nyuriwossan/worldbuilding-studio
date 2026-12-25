@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "work",
  "no": "15",
@@ -44,12 +44,14 @@
       {
        "id": "work.school.craft",
        "label": "親方のもと",
-       "hint": "最初の一年は、掃除しかさせてもらえない。"
+       "hint": "最初の一年は、掃除しかさせてもらえない。",
+       "mean": "弟子が親方のもとで働きながら、長い時間をかけて技を身につけるしくみ。"
       },
       {
        "id": "work.school.vocational",
        "label": "職業学校",
-       "hint": "卒業制作が、そのまま看板になる。"
+       "hint": "卒業制作が、そのまま看板になる。",
+       "mean": "特定の仕事に必要な技術や知識を教える学校。"
       },
       {
        "id": "work.school.academy",
@@ -240,7 +242,8 @@
        "label": "ほとんどの人",
        "hint": "読めることを前提に、書類が作られる。"
       }
-     ]
+     ],
+     "mean": "文字を読み書きできることを識字という。その割合が識字率。"
     },
     {
      "id": "work.literacy_step",
@@ -288,7 +291,8 @@
      "question": "代書屋、書記、聖職者、宿の主人など。料金と、口の堅さ。",
      "allowFree": false,
      "allowAbsent": false,
-     "allowUndecided": true
+     "allowUndecided": true,
+     "mean": "代書屋は、手紙や書類を、頼まれて代わりに書く仕事。"
     }
    ]
   },
@@ -457,10 +461,26 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "職業",
-      "社会での見られ方",
-      "実際の収入",
-      "本人たちの誇り"
+      {
+       "key": "job",
+       "label": "職業",
+       "type": "text"
+      },
+      {
+       "key": "view",
+       "label": "社会での見られ方",
+       "type": "text"
+      },
+      {
+       "key": "income",
+       "label": "実際の収入",
+       "type": "text"
+      },
+      {
+       "key": "pride",
+       "label": "本人たちの誇り",
+       "type": "text"
+      }
      ]
     }
    ]
@@ -503,7 +523,8 @@
       {
        "id": "work.contract.year",
        "label": "年季・年契約",
-       "hint": "残りの日数を、壁に刻む。"
+       "hint": "残りの日数を、壁に刻む。",
+       "mean": "決めた年数だけ働く約束。年季奉公ともいう。"
       },
       {
        "id": "work.contract.life",
@@ -543,7 +564,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "働く人が集まり、賃金や働き方について雇い主と交渉する団体。"
       },
       {
        "id": "work.protect.guild",

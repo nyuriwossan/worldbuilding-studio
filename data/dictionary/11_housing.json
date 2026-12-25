@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "housing",
  "no": "11",
@@ -111,7 +111,8 @@
       {
        "id": "housing.home_type.row",
        "label": "長屋・連なった家",
-       "hint": "隣の夫婦喧嘩の内容を、知っている。"
+       "hint": "隣の夫婦喧嘩の内容を、知っている。",
+       "mean": "壁を共有して、横に長くつながった住まい。"
       },
       {
        "id": "housing.home_type.shop",
@@ -342,12 +343,14 @@
       {
        "id": "housing.water.shared_tap",
        "label": "共同の水栓・水汲み場",
-       "hint": "朝の列で、一日の話題が決まる。"
+       "hint": "朝の列で、一日の話題が決まる。",
+       "mean": "道ばたや広場にあり、近所の人が一緒に使う水の出口。"
       },
       {
        "id": "housing.water.aqueduct",
        "label": "水路や水道橋で街へ",
-       "hint": "止める権限をもつ者が、街の喉元を押さえている。"
+       "hint": "止める権限をもつ者が、街の喉元を押さえている。",
+       "mean": "水源から街まで、傾きを使って水を流す施設。橋の形になる部分もある。"
       },
       {
        "id": "housing.water.well",
@@ -376,7 +379,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "一度使った水を、きれいにしてもう一度使うもの。"
       },
       {
        "id": "housing.water.magic",
@@ -446,7 +450,8 @@
       {
        "id": "housing.sewer.pit",
        "label": "溜めて汲み取る",
-       "hint": "集める仕事が、農村と都市をつないでいる。"
+       "hint": "集める仕事が、農村と都市をつないでいる。",
+       "mean": "溜まった排泄物をくみ出し、運び出すこと。肥料にされることもある。"
       },
       {
        "id": "housing.sewer.open",
@@ -464,7 +469,8 @@
         8
        ]
       }
-     ]
+     ],
+     "mean": "使った後の汚れた水を、下水という。"
     },
     {
      "id": "housing.toilet",
@@ -606,7 +612,8 @@
        "levels": [
         4,
         5
-       ]
+       ],
+       "mean": "管で送られたガスを燃やす灯り。"
       },
       {
        "id": "housing.light.electric",
@@ -692,7 +699,8 @@
       {
        "id": "housing.heat.hearth",
        "label": "炉・いろり",
-       "hint": "火のそばの席を、譲り合う。"
+       "hint": "火のそばの席を、譲り合う。",
+       "mean": "床を切って火をたく場所を、いろりという。"
       },
       {
        "id": "housing.heat.stove",
@@ -722,7 +730,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "一か所で作った熱を、管などで建物全体に送るしくみ。"
       },
       {
        "id": "housing.heat.clothes",
@@ -817,7 +826,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "電線やガス管のように、広い範囲をつなぐ供給のしくみ。"
       },
       {
        "id": "housing.energy_supply.local",
@@ -851,11 +861,31 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "設備",
-      "どこまで普及",
-      "使える人",
-      "管理する者",
-      "費用"
+      {
+       "key": "c1",
+       "label": "設備",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "どこまで普及",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "使える人",
+       "type": "text"
+      },
+      {
+       "key": "c4",
+       "label": "管理する者",
+       "type": "text"
+      },
+      {
+       "key": "c5",
+       "label": "費用",
+       "type": "text"
+      }
      ]
     }
    ]
@@ -976,7 +1006,8 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "entity": "facility",
-     "naming": "facility"
+     "naming": "facility",
+     "role": "name"
     },
     {
      "id": "housing.fa_type",

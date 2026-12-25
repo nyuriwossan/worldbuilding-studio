@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "food",
  "no": "12",
@@ -92,10 +92,26 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "料理名",
-      "材料",
-      "誰がいつ食べる",
-      "思い出や由来"
+      {
+       "key": "c1",
+       "label": "料理名",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "材料",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "誰がいつ食べる",
+       "type": "text"
+      },
+      {
+       "key": "c4",
+       "label": "思い出や由来",
+       "type": "text"
+      }
      ]
     },
     {
@@ -117,7 +133,8 @@
       {
        "id": "food.taste.ferment",
        "label": "発酵調味料",
-       "hint": "家ごとに味が違い、嫁いだ先で戸惑う。"
+       "hint": "家ごとに味が違い、嫁いだ先で戸惑う。",
+       "mean": "味噌・醤油・魚醤・チーズなど、微生物の働きで作る調味料や食品。"
       },
       {
        "id": "food.taste.spice",
@@ -274,9 +291,21 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "時期",
-      "食べ物",
-      "行事や気分"
+      {
+       "key": "c1",
+       "label": "時期",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "食べ物",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "行事や気分",
+       "type": "text"
+      }
      ]
     },
     {
@@ -308,7 +337,8 @@
       {
        "id": "food.shortage.leave",
        "label": "移住・口減らし",
-       "hint": "語られないことが、家にはある。"
+       "hint": "語られないことが、家にはある。",
+       "mean": "口減らしは、食べる人数を減らすために、家族を奉公や養子に出すことなど。"
       },
       {
        "id": "food.shortage.aid",
@@ -352,12 +382,14 @@
       {
        "id": "food.preserve.smoke",
        "label": "燻す",
-       "hint": "煙の木の種類に、こだわりがある。"
+       "hint": "煙の木の種類に、こだわりがある。",
+       "mean": "煙でいぶして、水分を減らし、傷みにくくすること。"
       },
       {
        "id": "food.preserve.ferment",
        "label": "発酵させる",
-       "hint": "成功と失敗の境目は、匂いで分かる。"
+       "hint": "成功と失敗の境目は、匂いで分かる。",
+       "mean": "微生物の働きで、食べ物の味や保存性を変えること。"
       },
       {
        "id": "food.preserve.sugar",
@@ -456,7 +488,8 @@
       {
        "id": "food.kitchen.hearth",
        "label": "家の炉やかまど",
-       "hint": "火種を絶やさない係がいる。"
+       "hint": "火種を絶やさない係がいる。",
+       "mean": "かまどは、土や石で囲い、上に鍋をかけて煮炊きする設備。"
       },
       {
        "id": "food.kitchen.common",
@@ -634,7 +667,8 @@
         "sf"
        ]
       }
-     ]
+     ],
+     "mean": "栄養のためではなく、味や香り、気分を楽しむための飲食物や品。"
     }
    ]
   },

@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "language",
  "no": "18",
@@ -29,7 +29,8 @@
       {
        "id": "language.situation.common",
        "label": "共通語と地元の言葉",
-       "hint": "怒ったときに、地元の言葉が出る。"
+       "hint": "怒ったときに、地元の言葉が出る。",
+       "mean": "違う言葉を話す人どうしが、通じ合うために使う言葉。"
       },
       {
        "id": "language.situation.many",
@@ -127,7 +128,8 @@
       {
        "id": "language.special.sign",
        "label": "手話",
-       "hint": "声の代わりではなく、語彙も文法もある一つの言語。"
+       "hint": "声の代わりではなく、語彙も文法もある一つの言語。",
+       "mean": "手や顔の動きなどで表す、文法をもった言語。"
       },
       {
        "id": "language.special.signal",
@@ -137,7 +139,8 @@
       {
        "id": "language.special.trade",
        "label": "商売の隠語",
-       "hint": "値段を、客の前で相談できる。"
+       "hint": "値段を、客の前で相談できる。",
+       "mean": "仲間うちだけで通じるように作られた言葉。"
       },
       {
        "id": "language.special.criminal",
@@ -170,9 +173,21 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "場面",
-      "言い回し",
-      "意味や由来"
+      {
+       "key": "c1",
+       "label": "場面",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "言い回し",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "意味や由来",
+       "type": "text"
+      }
      ]
     },
     {
@@ -185,10 +200,23 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "相手",
-      "呼び方",
-      "間違えるとどうなるか"
-     ]
+      {
+       "key": "c1",
+       "label": "相手",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "呼び方",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "間違えるとどうなるか",
+       "type": "text"
+      }
+     ],
+     "mean": "相手への敬意や関係を表す呼び方。「様」「陛下」「先生」など。"
     },
     {
      "id": "language.sound",
@@ -220,12 +248,14 @@
       {
        "id": "language.script.sound",
        "label": "音を表す文字",
-       "hint": "習えばすぐ読めるが、意味は別に覚える。"
+       "hint": "習えばすぐ読めるが、意味は別に覚える。",
+       "mean": "ひらがなやアルファベットのように、主に音を表す文字。"
       },
       {
        "id": "language.script.meaning",
        "label": "意味を表す文字",
-       "hint": "言葉が違っても、筆談ができる。"
+       "hint": "言葉が違っても、筆談ができる。",
+       "mean": "漢字のように、一字が意味と結びついた文字。"
       },
       {
        "id": "language.script.mixed",
@@ -235,7 +265,8 @@
       {
        "id": "language.script.knot",
        "label": "結び目・刻み・模様",
-       "hint": "読む指の動きが、美しい。"
+       "hint": "読む指の動きが、美しい。",
+       "mean": "縄や紐の結び目などで、数や事柄を記録する方法。"
       },
       {
        "id": "language.script.sacred",
@@ -386,7 +417,8 @@
       {
        "id": "language.name_life.child",
        "label": "幼名から成人の名へ",
-       "hint": "幼名で呼ぶ人が、残り少ない。"
+       "hint": "幼名で呼ぶ人が、残り少ない。",
+       "mean": "子どもの間だけ使う名前。"
       },
       {
        "id": "language.name_life.marriage",
@@ -469,10 +501,26 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "名",
-      "読み",
-      "性別・印象",
-      "意味や由来"
+      {
+       "key": "c1",
+       "label": "名",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "読み",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "性別・印象",
+       "type": "text"
+      },
+      {
+       "key": "c4",
+       "label": "意味や由来",
+       "type": "text"
+      }
      ],
      "naming": "person"
     },
@@ -486,10 +534,26 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "家名",
-      "読み",
-      "格や立場",
-      "由来"
+      {
+       "key": "c1",
+       "label": "家名",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "読み",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "格や立場",
+       "type": "text"
+      },
+      {
+       "key": "c4",
+       "label": "由来",
+       "type": "text"
+      }
      ],
      "naming": "house"
     },
@@ -503,10 +567,26 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "用語",
-      "読み",
-      "意味",
-      "使う人"
+      {
+       "key": "c1",
+       "label": "用語",
+       "type": "text"
+      },
+      {
+       "key": "c2",
+       "label": "読み",
+       "type": "text"
+      },
+      {
+       "key": "c3",
+       "label": "意味",
+       "type": "text"
+      },
+      {
+       "key": "c4",
+       "label": "使う人",
+       "type": "text"
+      }
      ],
      "naming": "term"
     },

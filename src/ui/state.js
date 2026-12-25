@@ -1,0 +1,25 @@
+// 画面の状態、変更の記録（元に戻す）、自動保存。
+import {Conflict} from '../core/storage.js';
+import {newWorld} from '../core/model.js';
+export const S={w:newWorld(),dict:null,store:null,rev:0,scope:null,era:null,open:new Set(),draft:new Set(),more:new Set(),q:'',cq:'',used:false,names:null,undo:[],redo:[]};
+let listeners={render(){},status(){},conflict(){}},timer=null,last='',lastAt=0,saving=Promise.resolve(),pending=false,stopped=false;
+export const on=o=>Object.assign(listeners,o);
+export const status=t=>listeners.status(t);
+const LIMIT=60;
+/* すべての変更はここを通す。同じ入力欄への続けての入力は、一回分の「元に戻す」にまとめる */
+export function change(fn,{key='',render=true}={}){
+  const t=Date.now();if(!key||key!==last||t-lastAt>4000){S.undo.push(structuredClone(S.w));if(S.undo.length>LIMIT)S.undo.shift();S.redo=[];}last=key;lastAt=t;
+  const r=fn(S.w);touch();if(render)listeners.render();else listeners.status();return r;
+}
+export function back(){if(!S.undo.length)return;S.redo.push(S.w);S.w=S.undo.pop();last='';touch();listeners.render();}
+export function forward(){if(!S.redo.length)return;S.undo.push(S.w);S.w=S.redo.pop();last='';touch();listeners.render();}
+function touch(){S.w.meta.updatedAt=new Date().toISOString();S.w.dictionaryVersion=S.dict.version;schedule();}
+export function schedule(){pending=true;status('保存中…');clearTimeout(timer);timer=setTimeout(flush,500);}
+export function flush(){
+  clearTimeout(timer);if(!pending||stopped)return saving;pending=false;const w=S.w;
+  return saving=saving.then(async()=>{if(stopped)return;try{S.rev=await S.store.save(w,{baseRev:S.rev});status(S.store.kind==='memory'?'この画面を閉じると消えます':'保存しました');}
+    catch(e){pending=true;if(e instanceof Conflict){stopped=true;listeners.conflict();}else status('保存できませんでした。'+(e?.name==='QuotaExceededError'?'保存領域がいっぱいです':'少し待って、もう一度変更してください'));}});
+}
+export async function overwrite(){stopped=false;pending=false;S.rev=await S.store.save(S.w,{baseRev:S.rev,force:true});status('この画面の内容で保存しました');}
+// 別の作品へ切り替える。いまの作品を保存し終えてから替える
+export async function open(w,{fresh=false}={}){await flush();S.w=w;S.rev=fresh?0:w.rev||0;S.undo=[];S.redo=[];last='';stopped=false;Object.assign(S,{scope:null,era:null,q:'',cq:''});S.open.clear();S.draft.clear();pending=true;await flush();}

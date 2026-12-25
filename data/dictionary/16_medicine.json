@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "medicine",
  "no": "16",
@@ -39,7 +39,8 @@
       {
        "id": "medicine.medicine.surgery",
        "label": "外科の手術",
-       "hint": "痛みを抑える手段の有無で、場面がまるで違う。"
+       "hint": "痛みを抑える手段の有無で、場面がまるで違う。",
+       "mean": "手術など、切る・縫う・取り除くといった方法で治す医療。"
       },
       {
        "id": "medicine.medicine.modern",
@@ -64,7 +65,8 @@
       {
        "id": "medicine.medicine.implant",
        "label": "義肢や人工臓器",
-       "hint": "調整に通う日が、一生続く。"
+       "hint": "調整に通う日が、一生続く。",
+       "mean": "失った手足の代わりにつける器具を義肢という。"
       },
       {
        "id": "medicine.medicine.regen",
@@ -78,7 +80,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "失われた組織や臓器の働きを、細胞などを使って取り戻そうとする医療。"
       },
       {
        "id": "medicine.medicine.remote",
@@ -125,7 +128,8 @@
       {
        "id": "medicine.healer.midwife",
        "label": "産婆・助産師",
-       "hint": "町の大人のほとんどを、取り上げた人。"
+       "hint": "町の大人のほとんどを、取り上げた人。",
+       "mean": "出産を助け、母子の世話をする人。"
       },
       {
        "id": "medicine.healer.pharmacist",
@@ -277,12 +281,14 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "皆が少しずつお金を出し合い、病気になった人の費用に充てるしくみ。"
       },
       {
        "id": "medicine.payment.public",
        "label": "公費",
-       "hint": "予算の時期に、順番が変わる。"
+       "hint": "予算の時期に、順番が変わる。",
+       "mean": "国や地域が、税金などから費用を出すこと。"
       },
       {
        "id": "medicine.payment.employer",
@@ -306,10 +312,21 @@
      "allowAbsent": false,
      "allowUndecided": true,
      "columns": [
-      "内容",
-      "費用",
-      "日給の何日分",
-      "払えない場合"
+      {
+       "key": "item",
+       "label": "内容",
+       "type": "text"
+      },
+      {
+       "key": "price",
+       "label": "費用",
+       "type": "money"
+      },
+      {
+       "key": "cant",
+       "label": "払えない場合",
+       "type": "text"
+      }
      ]
     }
    ]
@@ -404,7 +421,8 @@
         8
        ]
       }
-     ]
+     ],
+     "mean": "衛生は、清潔を保ち、病気を防いで健康を守ること。"
     },
     {
      "id": "medicine.epidemic",
@@ -420,7 +438,8 @@
       {
        "id": "medicine.epidemic.quarantine",
        "label": "検疫・封鎖",
-       "hint": "門の外で、四十の夜を数える。"
+       "hint": "門の外で、四十の夜を数える。",
+       "mean": "病気が入り込むのを防ぐため、人や荷物を一定の期間とどめて調べること。"
       },
       {
        "id": "medicine.epidemic.flee",
@@ -442,7 +461,8 @@
         6,
         7,
         8
-       ]
+       ],
+       "mean": "病気に備える力を、あらかじめ体につけさせる処置。"
       },
       {
        "id": "medicine.epidemic.blame",

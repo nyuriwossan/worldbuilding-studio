@@ -1,6 +1,6 @@
 {
  "schema": "wbs-dictionary",
- "version": "0.1.0",
+ "version": "0.2.0",
  "basis": "creative",
  "id": "geography",
  "no": "02",
@@ -34,7 +34,8 @@
       {
        "id": "geography.terrain.delta",
        "label": "大河と三角州",
-       "hint": "肥えた土と洪水が一組になり、治水が権力の根拠になる。"
+       "hint": "肥えた土と洪水が一組になり、治水が権力の根拠になる。",
+       "mean": "川が運んだ土砂が、河口に積もってできた平らな土地。"
       },
       {
        "id": "geography.terrain.islands",
@@ -147,7 +148,8 @@
       {
        "id": "geography.climate.temperate",
        "label": "温暖で四季がある",
-       "hint": "農作業も祭りも、季節の区切りに沿って組まれる。"
+       "hint": "農作業も祭りも、季節の区切りに沿って組まれる。",
+       "mean": "暑すぎず寒すぎず、季節の変化がある気候。"
       },
       {
        "id": "geography.climate.cold",
@@ -167,7 +169,8 @@
       {
        "id": "geography.climate.monsoon",
        "label": "雨季と乾季",
-       "hint": "道が消える時期と畑が割れる時期が交互に来る。"
+       "hint": "道が消える時期と畑が割れる時期が交互に来る。",
+       "mean": "一年が、雨の多い時期と少ない時期に分かれる気候。"
       },
       {
        "id": "geography.climate.polar",
@@ -277,7 +280,8 @@
       {
        "id": "geography.wildlife.invasive",
        "label": "外から来た生き物",
-       "hint": "元からいた種が押され、駆除と保護で意見が割れる。"
+       "hint": "元からいた種が押され、駆除と保護で意見が割れる。",
+       "mean": "もともとその土地にいなかった生き物。"
       },
       {
        "id": "geography.wildlife.domestic",
@@ -520,7 +524,8 @@
       {
        "id": "geography.danger.toxic",
        "label": "汚染・瘴気の地",
-       "hint": "防護具と滞在時間の管理が必要で、住み続ける人もいる。"
+       "hint": "防護具と滞在時間の管理が必要で、住み続ける人もいる。",
+       "mean": "瘴気は、病を起こすと考えられた悪い空気のこと。"
       },
       {
        "id": "geography.danger.monster",
