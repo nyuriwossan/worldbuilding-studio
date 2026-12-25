@@ -69,8 +69,22 @@ async def main():
         await go('map'); ok('海図でも、どこの話を決めているか分かる', '大霧以前だけの設定' in await txt(pg.locator('main'))); await pg.locator('[data-a=common]').click(); await pg.fill('#q', '神判'); await pg.wait_for_selector('#hits a'); await pg.locator('#hits a').first.click(); await pg.wait_for_timeout(250); ok('検索から項目へ', await F('politics.proof').locator('.ed').count() == 1)
         # 入力の直後にボタンを押しても、押し損ねない
         await go('c-foundation'); f = await openf('foundation.physics'); await f.locator('[data-b=free]').fill('月が二つある'); await F('foundation.physics').locator('[data-a=lock]').click(); ok('入力直後のボタンが効く', '固定' in await txt(F('foundation.physics').locator('.fh')))
+        # 指でのタップ：1回で選べる。二重に反応しない。スクロールでは選ばない
+        cdp = await c.new_cdp_session(pg)
+        async def touch(sel, dy=0, hold=50):
+            e = pg.locator(sel).first; await e.scroll_into_view_if_needed(); await pg.wait_for_timeout(180); r = await e.bounding_box(); x, y = r['x'] + r['width'] / 2, r['y'] + r['height'] / 2; P = lambda t, pts: cdp.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': pts})
+            await P('touchStart', [{'x': x, 'y': y}])
+            for i in range(1, 6 if dy else 1): await P('touchMove', [{'x': x, 'y': y + dy * i / 5}])
+            await pg.wait_for_timeout(hold); await P('touchEnd', []); await pg.wait_for_timeout(60)
+        await go('c-clothing'); f = await openf('clothing.daily'); vs = await f.locator('.op button').evaluate_all('e=>e.map(x=>x.dataset.v)'); pr = lambda v: pg.locator(f'[data-v="{v}"]').get_attribute('aria-pressed'); r = []
+        await pg.evaluate("v=>{window.__n=document.querySelector(`[data-v=\"${v}\"]`)}", vs[0])
+        for v in vs[:5]: await touch(f'[data-v="{v}"]'); r.append(await pr(v))
+        ok('続けて5つ、1回ずつのタップで選べる', r == ['true'] * 5, r); ok('選んでも、選択肢を作り直さない', await pg.evaluate('window.__n.isConnected')); await touch(f'[data-v="{vs[0]}"]'); ok('もう1回のタップで外れる', await pr(vs[0]) == 'false')
+        await touch(f'[data-v="{vs[5]}"]', dy=-90); ok('スクロールの指では選ばない', await pr(vs[5]) == 'false'); await touch(f'[data-v="{vs[5]}"]', hold=800); 
+        await touch('.f[data-k="clothing.daily@~"] [data-b=free]'); await pg.keyboard.type('麻の上着'); await touch(f'[data-v="{vs[4]}"]'); ok('文字を打った直後も、1回で外せる', await pr(vs[4]) == 'false' and '麻の上着' in await txt(F('clothing.daily').locator('.fh .v')))
+        await touch('.f[data-k="clothing.daily@~"] .fh'); ok('見出しも1回で閉じる', await F('clothing.daily').locator('.ed').count() == 0)
         # 別のタブとの競合
-        await saved(); p2 = await c.new_page(); p2.set_default_timeout(6000); await p2.goto(U + '#c-foundation'); await p2.wait_for_selector('.f'); await p2.locator('.f[data-k="foundation.tone@~"] .fh').click(); await p2.locator('[data-v="foundation.tone.quiet"]').click(); await p2.wait_for_function("document.querySelector('#saved').textContent==='保存しました'")
+        await go('c-foundation'); await saved(); p2 = await c.new_page(); p2.set_default_timeout(6000); await p2.goto(U + '#c-foundation'); await p2.wait_for_selector('.f'); await p2.locator('.f[data-k="foundation.tone@~"] .fh').click(); await p2.locator('[data-v="foundation.tone.quiet"]').click(); await p2.wait_for_function("document.querySelector('#saved').textContent==='保存しました'")
         f = await openf('foundation.tone'); await f.locator('[data-v="foundation.tone.wonder"]').click(); await pg.wait_for_selector('#notice button'); ok('別の画面との競合を知らせ、上書きしない', '先に変更' in await txt(pg.locator('#notice'))); await shot('14_conflict'); await pg.locator('[data-a=reload]').click(); await pg.wait_for_selector('.f'); ok('別の画面の内容を開ける', '静かな日常' in await txt(F('foundation.tone').locator('.fh .v'))); await p2.close()
         await go('base'); await pg.locator('[data-a=switch]').click(); await pg.wait_for_selector('#dlg .nm'); ok('前の世界が残っている', '灯の島' in await txt(pg.locator('#dlg'))); await pg.locator('[data-a=switch2]').first.click(); await pg.wait_for_function("document.querySelector('main h2')?.textContent==='灯の島'"); ok('前の世界を開ける', True)
         # 幅と、押せる大きさ

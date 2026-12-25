@@ -70,7 +70,10 @@ const A={
   common(){S.scope=S.era=null;S.draft.clear();render();},
   used(){S.used=!S.used;render();},more2(t){const v=t.dataset.v;S.more.has(v)?S.more.delete(v):S.more.add(v);render();},
   more(t,k){S.more.has(k)?S.more.delete(k):S.more.add(k);render();},
-  pick(t,k,f,x){change(w=>togglePick(w,S.dict,f,x,t.dataset.v));if(isSpecific(x)&&!getRec(S.w,f,x)){S.draft.add(k);render();}},
+  // 選ぶたびに画面を作り直さず、その項目の表示だけを直す（iPhoneで次のタップが効かなくなるのを避ける）
+  pick(t,k,f,x){const had=!!getRec(S.w,f,x);change(w=>togglePick(w,S.dict,f,x,t.dataset.v),{render:false});const r=getRec(S.w,f,x);
+    if(isSpecific(x)&&!f.entity&&had!==!!r){if(!r)S.draft.add(k);return render();}
+    t.closest('.op').querySelectorAll('[data-a=pick]').forEach(b=>b.setAttribute('aria-pressed',!!r?.picks?.includes(b.dataset.v)));patch(f,x,k);},
   state(t,k,f,x){change(w=>{const r=ensureRec(w,f,x);r.state=t.dataset.v;r.origin='author';tidy(w,f,x);});if(isSpecific(x)&&!f.entity&&!getRec(S.w,f,x)){S.draft.add(k);render();}},
   merge(t,k,f,x){change(w=>{getRec(w,f,x).merge=t.dataset.v;});},lock(t,k,f,x){change(w=>{const r=getRec(w,f,x);r.locked=!r.locked;tidy(w,f,x);});},
   park(t,k,f,x){change(w=>setHandling(w,f,x,'parked'));toast('値を残したまま外しました',true);},use(t,k,f,x){change(w=>setHandling(w,f,x,'active'));},
@@ -131,7 +134,15 @@ function namesBody(first){
   const p=pool(D,nm.target,nm),ref=nm.source==='myth';nm.list=ref?p.slice(0,30):sample(p,6);
   $('#nmlist').innerHTML=`<p class="s">${p.length}件から${nm.list.length}件。${w?D.words.notice.split('。')[1]+'。':esc((D[nm.source].notice||''))}</p>`+(nm.list.map((c,i)=>`<div class="nm"><span><b>${esc(c.name)}</b>${c.reading&&c.reading!==c.name?` <small>${esc(c.reading)}</small>`:''}<br><small>${esc(c.origin)}　${esc(c.gloss)}${c.overlap?'　'+esc(c.overlap):''}${c.verify?`　［${esc(c.verify)}］`:''}</small></span>${ref?'':`<button type="button" class="b sm" data-a="usename" data-i="${i}">使う</button>`}</div>`).join('')||'<p class="empty">見つかりません。別の言葉で探してください。</p>');
 }
-document.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const t=e.target.closest('[data-a]');if(!t||t.dataset.a==='hand')return;const k=t.closest('.f')?.dataset.k,x=k?ctxOf(k):{};A[t.dataset.a]?.(t,k,x.f,x.ctx);});
+const act=t=>{const k=t.closest('.f')?.dataset.k,x=k?ctxOf(k):{};A[t.dataset.a]?.(t,k,x.f,x.ctx);};
+document.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const t=e.target.closest('[data-a]');if(t&&t.dataset.a!=='hand')act(t);});
+/* 指でのタップは、離した時点で確定する。iPhoneでは、clickが届かず二度押しが必要になることがあるため。
+   スクロール、長押し、複数の指、流れている画面を止めるための接触では動かさない */
+let tp=null,scrolled=0;addEventListener('scroll',()=>{scrolled=Date.now();},{passive:true,capture:true});
+document.addEventListener('touchstart',e=>{const b=e.target.closest?.('button[data-a]');tp=b&&e.touches.length===1&&Date.now()-scrolled>120?{b,x:e.touches[0].clientX,y:e.touches[0].clientY,at:Date.now()}:null;},{passive:true});
+document.addEventListener('touchmove',e=>{if(tp&&Math.hypot(e.touches[0].clientX-tp.x,e.touches[0].clientY-tp.y)>10)tp=null;},{passive:true});
+document.addEventListener('touchcancel',()=>{tp=null;});
+document.addEventListener('touchend',e=>{const p=tp;tp=null;if(!p||!e.cancelable||p.b.disabled||!p.b.isConnected||Date.now()-p.at>600||scrolled>p.at)return;e.preventDefault();const a=document.activeElement;if(a!==p.b&&/^(INPUT|TEXTAREA)$/.test(a?.tagName))a.blur();act(p.b);},{passive:false});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)){e.preventDefault();e.shiftKey?forward():back();}});
 /* ---------- 起動 ---------- */
 on({render,status(t){if(t)$('#saved').textContent=t;$('#undo').disabled=!S.undo.length;},conflict(){status('保存を止めています');$('#notice').innerHTML=`<div class="w"><p><b>この作品は、別の画面で先に変更されています。</b> 上書きを防ぐため、この画面の保存を止めました。</p><div class="row"><button type="button" class="b sm" data-a="reload">別の画面の内容を開く</button><button type="button" class="b sm" data-a="overwrite">この画面の内容で上書きする</button></div></div>`;}});
