@@ -98,6 +98,10 @@
 | Chrome：`phase3.py` | 75項目すべて合格 |
 | WebKitGTK：`webkit.py` | 17項目すべて合格 |
 
+### 公開後の確認
+
+https://nyuriwossan.github.io/worldbuilding-studio/ を、クラウド上のChrome（幅500px）で開いて確かめた。起動、5つのタブ、見本の読み込み、依頼文の用途の切り替え、リセットの確認・実行・取り消し、点検の表示。コピー・ファイル保存・JSONの読み込みは、公開URLでは試していない（手元の試験では合格）。
+
 ### 未検証
 
 - iPhoneのSafariでの動作。
