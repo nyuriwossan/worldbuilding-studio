@@ -11,9 +11,9 @@ import {esc,ctxOf,headTag,headValue,tools,derive,isSpecific} from './field.js';
 import {toggleLevel,toggleSpecies,addSpecies} from '../core/easy.js';
 import * as V from './views.js';
 import {easy,outHTML} from './easy.js';
-import {exportPage,outRefresh,outActions} from './out.js';
+import {exportPage,outRefresh,outNote,outActions} from './out.js';
 import {checkPage,checkActions,note as checkNote} from './check.js';
-import {worksPage,worksActions,loadList} from './works.js';
+import {dataPage,worksActions,loadList} from './works.js';
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
 /* ---------- 描画 ---------- */
 let pendingGo=null,byTouch=false,openedAt=0,held=null;
@@ -26,9 +26,9 @@ function render(){
   const h=decodeURIComponent(location.hash.slice(1))||home(),fk=document.activeElement?.dataset?.fk,sc=[document.activeElement?.selectionStart,document.activeElement?.selectionEnd],y=scrollY,a=held?.isConnected&&main.contains(held)?held:null,aB=a?.closest('.f'),aK=a?.dataset.fk?['fk',a.dataset.fk]:aB?['k',aB.dataset.k]:null,aT=aK?topOf(aK[0]==='fk'?a:aB):null;
   if(S.scope&&!S.w.entities[S.scope])S.scope=null;if(S.era&&!S.w.entities[S.era])S.era=null;
   const c=h.startsWith('c-')?h.slice(2):null,e=h.startsWith('e-')?h.slice(2):null;
-  main.innerHTML=c?V.category(c):e?V.entry(e):({map:V.map,easy,base:V.base,entries:V.entries,sheet:V.sheetPage,export:exportPage,check:checkPage,works:worksPage}[h]||V.map)();
+  main.innerHTML=c?V.category(c):e?V.entry(e):({map:V.map,easy,base:V.base,entries:V.entries,sheet:V.sheetPage,export:exportPage,check:checkPage,data:dataPage,works:dataPage}[h]||V.map)();
   $('#side').innerHTML=V.side(c||(e&&S.w.entities[e]?HOME[S.w.entities[e].type]:null));
-  const ez=S.w.setup.method==='easy',tab=c?'map':e?'entries':{export:'sheet',check:'sheet',works:'base'}[h]||h;$('.dock').innerHTML=(ez?[['easy','かんたん'],['map','海図'],['base','基本'],['sheet','まとめ']]:[['map','海図'],['base','基本'],['entries','登録'],['sheet','まとめ']]).map(([v,l])=>`<a href="#${v}">${l}</a>`).join('');document.querySelectorAll('.dock a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const ez=S.w.setup.method==='easy',tab=c?'map':e?'entries':{export:'sheet',check:'sheet',works:'data'}[h]||h;$('.dock').innerHTML=(ez?[['easy','かんたん'],['map','海図'],['base','基本'],['sheet','まとめ'],['data','データ']]:[['map','海図'],['base','基本'],['entries','登録'],['sheet','まとめ'],['data','データ']]).map(([v,l])=>`<a href="#${v}">${l}</a>`).join('');document.querySelectorAll('.dock a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#undo').disabled=!S.undo.length;$('#redo').disabled=!S.redo.length;
   if(fk&&!byTouch){const n=[...main.querySelectorAll('[data-fk]')].find(x=>x.dataset.fk===fk);if(n){n.focus({preventScroll:true});if(sc[0]!=null&&n.setSelectionRange)try{n.setSelectionRange(...sc);}catch{}}}
   scrollTo(0,y);if(aT!=null){const b=topOf(byData(...aK));if(b!=null&&Math.abs(b-aT)>=1)scrollBy(0,b-aT);}
@@ -37,8 +37,9 @@ function patch(f,ctx,k){ // 入力中は、その項目の見出しと計算欄�
   const n=byData('k',k);if(n?.querySelector('.fh'))steady(main.contains(document.activeElement)&&document.activeElement!==main?document.activeElement:null,()=>{n.querySelector('.fh .t').innerHTML=headTag(f,ctx);n.querySelector('.fh .v').innerHTML=headValue(f,ctx);const t=n.querySelector('.tools'),d=n.querySelector('.derive');if(t&&!t.contains(document.activeElement))t.innerHTML=tools(f,ctx);if(d&&!d.contains(document.activeElement))d.innerHTML=derive(f,ctx);});
   $('#undo').disabled=!S.undo.length;$('#redo').disabled=true;
 }
-const works=()=>loadList().then(c=>{if(c&&location.hash==='#works')render();}).catch(()=>toast('一覧を読み込めませんでした'));
-addEventListener('hashchange',()=>{S.cq='';const g=pendingGo;pendingGo=null;render();if(location.hash==='#works')works();if(g){const n=[...main.querySelectorAll('.f')].find(x=>x.dataset.k.startsWith(g+'@'));if(n){n.scrollIntoView({block:'center'});n.querySelector('.fh').focus({preventScroll:true});return;}}scrollTo(0,0);main.focus({preventScroll:true});});
+const onData=()=>['#data','#works'].includes(location.hash);
+const works=()=>loadList().then(c=>{if(c&&onData())render();}).catch(()=>toast('一覧を読み込めませんでした'));
+addEventListener('hashchange',()=>{if(dlg.open)dlg.close();S.cq='';const g=pendingGo;pendingGo=null;render();if(onData())works();if(g){const n=[...main.querySelectorAll('.f')].find(x=>x.dataset.k.startsWith(g+'@'));if(n){n.scrollIntoView({block:'center'});n.querySelector('.fh').focus({preventScroll:true});return;}}scrollTo(0,0);main.focus({preventScroll:true});});
 let tt;function toast(m,undo=false){const b=$('#toast');b.innerHTML=`<div><span>${esc(m)}</span>${undo?`<button type="button" data-a="${undo===true?'undo':undo}">元に戻す</button>`:''}</div>`;clearTimeout(tt);tt=setTimeout(()=>b.innerHTML='',undo?8000:3500);}
 // 小窓は見出しに焦点を置く。選択欄に当てると、iPhoneでは次のタップがその欄を閉じるのに使われてしまう
 function modal(html,foot){dlg.innerHTML=`<div class="in">${html}</div><div class="foot row">${foot||''}<button type="button" class="b q" data-a="close">閉じる</button></div>`;const h=dlg.querySelector('h2');h.tabIndex=-1;h.autofocus=true;if(!dlg.open){dlg.showModal();openedAt=Date.now();}h.focus({preventScroll:true});dlg.scrollTop=0;}
@@ -56,7 +57,7 @@ function bind(t,ev){
   const b=t.dataset.b;if(!b)return;const sel=t.tagName==='SELECT',v=t.value;if(sel!==(ev==='change'))return;
   if(b==='q'){S.q=v.trim();$('#hits').innerHTML=V.hitsHTML();return;}if(b==='cq'){S.cq=v.trim();$('#clist').innerHTML=V.categoryList(location.hash.slice(3));return;}
   if(b==='scope'){S.scope=v||null;S.draft.clear();return render();}if(b==='era'){S.era=v||null;S.draft.clear();return render();}if(b==='wage'){S.wage=+v;return render();}
-  if(b==='oextra'){S.out.extra=v;return outRefresh();}if(b==='cknote')return checkNote(t.dataset.v,v);if(b==='impfile')return;
+  if(b==='oextra'){S.out.extra=v;return outRefresh();}if(b==='onote')return outNote(t.dataset.k,v);if(b==='cknote')return checkNote(t.dataset.v,v);if(b==='impfile')return;
   if(b==='note')return change(w=>w.setup.note=v,{key:'note',render:false});
   if(b==='quick'){const f=S.dict.fields.get(t.dataset.v);return change(w=>{ensureRec(w,f,{}).text=v;tidy(w,f,{});},{key:'q'+f.id,render:false});}
   const id=location.hash.startsWith('#e-')?location.hash.slice(3):null;
@@ -192,5 +193,5 @@ addEventListener('pagehide',flush);document.addEventListener('visibilitychange',
   try{const n=await adopt(S.store,dbName('dev'));if(n)note.push(`これまでの検証版で作った${n}作品を引き継ぎました。`);}catch{}
   try{const r=await restore(S.store);if(r.world){S.w=r.world;S.rev=r.world.rev;}else S.w=newWorld();if(r.unreadable)note.push(`「${r.unreadable.title}」を開けませんでした。${r.unreadable.why}。消さずに残し、新しい世界を開いています。`);}catch{S.w=newWorld();note.push('保存してある作品を読み込めませんでした。元のデータには触れていません。');}
   if(note.length)$('#notice').innerHTML=`<div class="w">${note.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
-  status(S.store.kind==='memory'?'この画面を閉じると消えます':'自動で保存します');render();window.__booted=true;if(location.hash==='#works')works();matchMedia('(min-width:700px)').addEventListener('change',render);
+  status(S.store.kind==='memory'?'この画面を閉じると消えます':'自動で保存します');render();window.__booted=true;if(onData())works();matchMedia('(min-width:700px)').addEventListener('change',render);
 })();

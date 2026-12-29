@@ -8,6 +8,10 @@ export function newWorld(title=''){
   return{format:FORMAT,schemaVersion:SCHEMA_VERSION,dictionaryVersion:'',id:uid('w'),rev:0,meta:{title,memo:'',createdAt:now(),updatedAt:now()},
     setup:{modes:[],era:[],tech:[],specials:[],scale:'',density:1,method:'',note:''},settings:[],entities:{},marks:{},outputs:[],ext:{}};
 }
+// 何か入力してあるか。作品名と設計方法は、入力に数えない
+export const hasInput=w=>!isUntouched({...w,meta:{...w.meta,title:''}});
+// 入力をすべて消す。作品そのもの（番号・作品名・作った日時）と、見せ方の選択は残す
+export function resetWorld(w){const n=newWorld();Object.assign(w,{settings:[],entities:{},marks:{},outputs:[],ext:{},setup:{...n.setup,method:w.setup.method,density:w.setup.density}});w.meta.memo='';}
 // 何も書いていない作品。別の作品へ移るときに、一覧へ残さない
 export const isUntouched=w=>!w.settings.length&&!Object.keys(w.entities).length&&!w.meta.title&&!w.meta.memo&&!w.setup.note.trim()&&!w.setup.scale&&[w.setup.modes,w.setup.era,w.setup.tech,w.setup.specials].every(a=>!a.length);
 export const isBlankRow=r=>!r||!Object.values(r).some(v=>v&&typeof v==='object'?Object.values(v).some(x=>x!==''&&x!=null):v!==''&&v!=null);

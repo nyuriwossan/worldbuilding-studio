@@ -63,7 +63,7 @@ export function base(){
   <h3>世界の規模</h3><div class="row">${D.scales.map(x=>c(x.label,s.scale===x.id,'scale',x.id)).join('')}</div>
   ${methodOf(s)==='free'?`<h3>設計密度</h3><p class="s">じっくり設計で、最初に見せる項目の多さです。どれを選んでも、必ず書く項目はありません。</p><div class="op">${D.densities.map(x=>`<button type="button" data-a="setup" data-k2="density" data-v="${x.n}" data-fk="sud${x.n}" aria-pressed="${s.density===x.n}"><b>${x.label}</b><span class="s">${x.desc}</span></button>`).join('')}</div>`:''}
   <h3>プリセットを重ねる</h3><p class="s">出発点の提案です。入れる前に中身を確かめられ、すでに決めたこととぶつかるときは一つずつ選べます。いくつ重ねても構いません。</p><div class="op">${S.dict.presets.map(p=>`<button type="button" data-a="preset" data-v="${p.id}"><b>${esc(p.label)}</b><span class="s">${esc(p.desc)}</span></button>`).join('')}</div>
-  <h3>作品</h3><p class="s">いま開いているのは「${esc(workTitle(S.w))}」です。自動で、このブラウザの中に保存します。</p><div class="row"><a class="b sm" href="#works">作品の一覧と控え</a><button type="button" class="b sm" data-a="newworld">新しい世界を始める</button><button type="button" class="b sm" data-a="opensample">見本を開く</button></div>
+  <h3>作品</h3><p class="s">いま開いているのは「${esc(workTitle(S.w))}」です。切り替えや控えは、「データ」にまとめてあります。</p><div class="row"><a class="b sm" href="#data">データを開く</a><button type="button" class="b sm" data-a="opensample">見本を開く</button></div>
   <p class="s" style="margin-top:32px">世界観設計工房 ${APP_VERSION}（辞書 ${S.dict.version}）。書いた内容を、外部へ送ることはありません。</p>`;
 }
 /* ---------- 登録 ---------- */

@@ -87,16 +87,17 @@ async def main():
         # 別のタブとの競合
         await go('c-foundation'); await saved(); p2 = await c.new_page(); p2.set_default_timeout(6000); await p2.goto(U + '#c-foundation'); await p2.wait_for_selector('.f'); await p2.locator('.f[data-k="foundation.tone@~"] .fh').click(); await p2.locator('[data-v="foundation.tone.quiet"]').click(); await p2.wait_for_function("document.querySelector('#saved').textContent==='保存しました'")
         f = await openf('foundation.tone'); await f.locator('[data-v="foundation.tone.wonder"]').click(); await pg.wait_for_selector('#notice button'); ok('別の画面との競合を知らせ、上書きしない', '先に変更' in await txt(pg.locator('#notice'))); await shot('14_conflict'); await pg.locator('[data-a=reload]').click(); await pg.wait_for_selector('.f'); ok('別の画面の内容を開ける', '静かな日常' in await txt(F('foundation.tone').locator('.fh .v'))); await p2.close()
-        await go('works'); await pg.wait_for_selector('.wk'); ok('前の世界が残っている', '灯の島' in await txt(pg.locator('#wlist'))); await pg.locator('.wk', has_text='灯の島').locator('[data-a=wopen]').click(); await pg.wait_for_function("document.querySelector('main h2')?.textContent==='灯の島'"); ok('前の世界を開ける', True)
+        await go('data'); await pg.wait_for_selector('.wk'); ok('前の世界が残っている', '灯の島' in await txt(pg.locator('#wlist'))); await pg.locator('.wk', has_text='灯の島').locator('[data-a=wopen]').click(); await pg.wait_for_function("document.querySelector('main h2')?.textContent==='灯の島'"); ok('前の世界を開ける', True)
         # 幅と、押せる大きさ
         await go('base'); await pg.locator('main [data-a=opensample]').click(); await pg.wait_for_timeout(500)
         for w in (320, 390, 1100):
             await pg.set_viewport_size({'width': w, 'height': 800}); bad = []
-            for h in ['easy', 'map', 'base', 'entries', 'sheet', 'export', 'check', 'works', 'e-sp2', 'e-cu1', 'e-tr1'] + ['c-' + x for x in ['foundation', 'nation', 'economy', 'transport', 'housing', 'calendar']]:
+            for h in ['easy', 'map', 'base', 'entries', 'sheet', 'export', 'check', 'data', 'e-sp2', 'e-cu1', 'e-tr1'] + ['c-' + x for x in ['foundation', 'nation', 'economy', 'transport', 'housing', 'calendar']]:
                 await go(h)
                 if h[:2] == 'c-' or h[:2] == 'e-': await pg.evaluate("()=>{for(let i=0;i<4;i++){const x=[...document.querySelectorAll('.fh[aria-expanded=false]')][0];if(x)x.click();}}")
                 o = await pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth"); s = await pg.evaluate("[...document.querySelectorAll('main button,main select,main input:not([type=radio],[type=checkbox]),.dock a')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43.5).length")
                 if o > 0 or s: bad.append((h, o, s))
+            dk = await pg.evaluate("[...document.querySelectorAll('.dock a')].map(a=>{const r=a.getBoundingClientRect(),g=document.createRange();g.selectNodeContents(a);const t=g.getBoundingClientRect();return[a.textContent,Math.round(r.width),Math.round(r.height),t.left>=r.left+2&&t.right<=r.right-2&&t.height<30]})"); ok(f'幅{w}pxで、5つのタブが収まり、文字が折れない', len(dk) == 5 and all(x[1] >= 60 and x[2] >= 44 and x[3] for x in dk), dk)
             ok(f'幅{w}pxで、横にはみ出さず、押せる部分が44px以上', not bad, bad)
         await go('c-housing'); await shot('15_desktop'); await pg.emulate_media(color_scheme='dark'); await go('map'); await shot('16_dark')
         # キーボードだけで開いて選ぶ

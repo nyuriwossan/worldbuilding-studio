@@ -3,6 +3,7 @@
 import {TYPES,HOME,SCOPE_TYPES} from './dict.js';
 import {getRec,isActive,hasValue,filledRows,linksOf} from './model.js';
 import {valueText,rowText} from './text.js';
+import {useOf,loreOf,useText,loreText,LORE_ASK} from './purpose.js';
 export const NONAME='まだ名前のない世界';
 export const worldName=w=>(w.settings||[]).find(s=>s.field==='foundation.name'&&!s.scope&&!s.era&&isActive(s)&&(s.state||'set')==='set')?.text?.trim()||'';
 // 作品名：一覧で見分けるための名前。付けていなければ世界の名前を使う
@@ -75,7 +76,8 @@ export const ASKS=[
   {id:'organize',label:'整理する',desc:'並べ直し、食い違いと分かりにくい所を知らせてもらう',text:'【整理】確定設定を、読みやすい順に並べ直してください。意味は変えず、分かりにくい所と、食い違って見える所を別に挙げてください。'},
   {id:'fill',label:'足りないところを補う',desc:'まだ書いていないことの案を、いくつか出してもらう',text:'【補完】書かれていない事柄のうち、この世界を使ううえで先に決めたほうがよいものを選び、それぞれに方向の違う案を2〜3個出してください。'},
   {id:'grow',label:'発展させる',desc:'暮らしの場面、対立、物語の種を出してもらう',text:'【発展】確定設定どうしの組み合わせから生まれる、暮らしの場面・人々の利害の対立・物語の種を挙げてください。どの確定設定から考えたかも添えてください。'}];
-export function toRequest(d,{asks=['fill'],extra='',todo=true,accepted=[]}={}){
+export function toRequest(d,{asks=['fill'],extra='',todo=true,accepted=[],use='',useNote='',lore='',loreNote=''}={}){
+  const U=useOf(use,useNote),R=loreOf(lore,loreNote),say=s=>md(one(s));
   const o=['# 依頼',`これは、作者が作っている創作世界「${md(one(d.title))}」の設定です。下の「頼みたいこと」に沿って、手伝ってください。`,'## 守ってほしいこと',
    ['「確定設定」は、作者が決めたことです。書き換えたり、省いたり、別の意味に言い換えたりしないでください。',
     '確定設定に書かれていないことは、まだ決まっていません。よくある設定で埋めて、決まったこととして扱わないでください。',
@@ -84,8 +86,9 @@ export function toRequest(d,{asks=['fill'],extra='',todo=true,accepted=[]}={}){
     '「存在しない」は、無いと決めたという意味です。「適用しない」は、その土地や時代では、上位の設定を使わないと決めたという意味です。',
     ...(todo&&d.todo.length?['「まだ決めていないこと」は、作者が保留にしている事柄です。勝手に決めず、案を出すときも「補完案」としてください。']:[]),
     ...(accepted.length?['「承知のうえの食い違い」は、作者がわざと残しているものです。誤りとして扱わないでください。']:[])].map(x=>'- '+x).join('\n'),
-   '## 頼みたいこと',[...ASKS.filter(a=>asks.includes(a.id)).map(a=>a.text),...(extra.trim()?[md(extra.trim())]:[])].map((x,i)=>`${i+1}. ${lines(x,'   ')}`).join('\n')||'1. この設定を読み、作者が次に決めるとよいことを質問してください。',
-   '## 答え方','1. 確定設定（言い換えずに使ったもの）\n2. 補完案（関係する確定設定と、採用すると変わることを一行ずつ添える）\n3. 作者に確かめたいこと','## 確定設定'];
+   '## 頼みたいこと',[...ASKS.filter(a=>asks.includes(a.id)).map(a=>a.text),...(R?[LORE_ASK]:[]),...(extra.trim()?[md(extra.trim())]:[])].map((x,i)=>`${i+1}. ${lines(x,'   ')}`).join('\n')||'1. この設定を読み、作者が次に決めるとよいことを質問してください。',
+   ...(U?['## 利用目的',useText(U,say)]:[]),...(R?['## ロアブックの作り方',loreText(R,say)]:[]),
+   '## 答え方',['確定設定（言い換えずに使ったもの）','補完案（関係する確定設定と、採用すると変わることを一行ずつ添える）',...(R?['ロアブック（ほかの文章と混ぜず、ここだけを写して使えるようにする）']:[]),'作者に確かめたいこと'].map((x,i)=>`${i+1}. ${x}`).join('\n'),'## 確定設定'];
   if(d.partial)o.push('ここに載せたのは、設定の一部です。ほかにも決めたことがあるかもしれません。');
   const body=toMarkdown(d,{level:2,todo:false,title:false}).trim(),nm=d.name?`- **世界の名前**：${md(one(d.name))}`:'';o.push([nm,body].filter(Boolean).join('\n\n')||'（まだありません）');
   if(todo&&d.todo.length)o.push('## まだ決めていないこと',d.todo.map(x=>'- '+md(one(todoText(x)))).join('\n'));

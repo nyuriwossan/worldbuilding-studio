@@ -1,12 +1,12 @@
-// 作品の一覧、控え、読み込み。
-import {S,flush,open,halt,change} from './state.js';
+// データ。作品の一覧・切り替え、控え、読み込み、新規作成、リセット。
+import {S,flush,open,halt,change,clearView} from './state.js';
 import {esc} from './field.js';
 import {workTitle,worldName,fileName} from '../core/document.js';
-import {newWorld,migrate} from '../core/model.js';
+import {newWorld,migrate,hasInput,resetWorld} from '../core/model.js';
 import {parse,bring,duplicate,toJSON,toBackup,ImportError} from '../core/io.js';
-import {saveFile} from './out.js';
+import {saveFile,copyText} from './out.js';
 const when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('ja-JP',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});};
-const all=()=>(S.list||[]).map(w=>w.id===S.w.id?S.w:w).sort((a,b)=>String(b.meta?.updatedAt||'').localeCompare(String(a.meta?.updatedAt||'')));
+const all=()=>(S.list||[]).map(w=>w.id===S.w.id?S.w:w).sort((a,b)=>(b.id===S.w.id)-(a.id===S.w.id)||String(b.meta?.updatedAt||'').localeCompare(String(a.meta?.updatedAt||'')));
 const by=id=>all().find(w=>w.id===id),readable=w=>{try{migrate(w);return true;}catch{return false;}};
 // 保存領域の一覧を読み直す。変わっていれば真
 export async function loadList(){await flush();const l=await S.store.list(),k=x=>JSON.stringify((x||[]).map(w=>[w.id,w.rev,w.meta?.title]));const c=k(l)!==k(S.list)||!S.list;S.list=l;return c;}
@@ -14,16 +14,17 @@ const title=w=>{try{return workTitle(w);}catch{return w.meta?.title||'名前の�
 function item(w){
   const cur=w.id===S.w.id,ok=readable(w),k='wk:'+w.id,more=S.more.has(k),n=ok?worldName(w):'',v=`data-v="${esc(w.id)}"`;
   return`<section class="wk"><h3>${esc(title(w))}</h3><p class="s">${cur?'<span class="tag">いま開いている</span> ':''}${n&&n!==title(w)?`世界の名前：${esc(n)}　`:''}${esc(when(w.meta?.updatedAt))}${ok?'':'　この版では開けません。データは残しています。'}</p>
-  <div class="row">${cur?'<a class="b sm" href="#map">続きを作る</a>':ok?`<button type="button" class="b sm" data-a="wopen" ${v}>開く</button>`:''}<button type="button" class="b sm q" data-a="flag" data-v="${esc(k)}" aria-expanded="${more}">${more?'操作を閉じる':'ほかの操作'}</button></div>
-  ${more?`<div class="row gap">${ok?`<button type="button" class="b sm" data-a="wname" ${v}>作品名を変える</button><button type="button" class="b sm" data-a="wcopy" ${v}>複製する</button>`:''}<button type="button" class="b sm" data-native data-a="wsave" ${v}>JSONで保存</button><button type="button" class="b sm" data-a="wdel" ${v}>削除する</button></div>`:''}</section>`;
+  <div class="row">${cur?`<button type="button" class="b sm" data-native data-a="wsave" ${v}>JSONで保存</button>`:ok?`<button type="button" class="b sm" data-a="wopen" ${v}>開く</button>`:''}<button type="button" class="b sm q" data-a="flag" data-v="${esc(k)}" aria-expanded="${more}">${more?'操作を閉じる':'ほかの操作'}</button></div>
+  ${more?`<div class="row gap">${ok?`<button type="button" class="b sm" data-a="wname" ${v}>作品名を変える</button><button type="button" class="b sm" data-a="wcopy" ${v}>複製する</button>`:''}${cur?`<button type="button" class="b sm" data-native data-a="wjson">JSONを全文コピー</button>`:`<button type="button" class="b sm" data-native data-a="wsave" ${v}>JSONで保存</button>`}<button type="button" class="b sm" data-a="wdel" ${v}>削除する</button></div>`:''}</section>`;
 }
-export function worksPage(){
-  const imp=S.more.has('imp');return`<p class="s"><a href="#base">基本</a> ＞ 作品の一覧と控え</p><h2>作品の一覧と控え</h2>
-  <div class="row"><button type="button" class="b" data-a="newworld">新しい世界を始める</button></div>
-  <div id="wlist">${S.list?all().map(item).join('')||'<p class="empty">まだ保存した作品はありません。</p>':'<p class="empty">読み込んでいます…</p>'}</div>
-  <h3>控えを取る</h3><p class="s">作品は、このブラウザの中だけにあります。閲覧データを消したときや、長く開かなかったときに、消えることがあります。大切な作品は、ファイルにも残してください。</p><div class="row"><button type="button" class="b sm" data-native data-a="wbackup" ${S.list?.length?'':'disabled'}>すべての作品を一つのファイルに保存</button></div>
-  <h3>控えから戻す・取り込む</h3><p class="s">この工房で書き出したJSONを読み込みます。いまある作品には上書きしません。</p><div class="row"><button type="button" class="b sm" data-a="flag" data-v="imp" aria-expanded="${imp}">${imp?'閉じる':'JSONを読み込む'}</button></div>
-  ${imp?`<div class="panel gap"><label class="l">ファイルを選ぶ<input type="file" id="impfile" accept=".json,application/json,text/plain" data-b="impfile"></label><label class="l">または、JSONの全文を貼り付ける<textarea id="imptext" spellcheck="false"></textarea></label><div class="row gap"><button type="button" class="b sm" data-a="imptext">中身を確かめる</button></div></div>`:''}`;
+export function dataPage(){
+  const imp=S.more.has('imp'),has=hasInput(S.w);return`<h2>データ</h2><p class="s">作品の切り替えと、控えの出し入れをする場所です。作品は、このブラウザの中に自動で保存しています。</p>
+  <h3>作品</h3><div id="wlist">${S.list?all().map(item).join('')||'<p class="empty">まだ保存した作品はありません。</p>':'<p class="empty">読み込んでいます…</p>'}</div>
+  <div class="row gap"><button type="button" class="b" data-a="newworld">新しい世界を始める</button></div><p class="s">白紙の作品を一つ増やします。いまの作品は、一覧に残ります。</p>
+  <h3>控えを取る</h3><p class="s">閲覧データを消したときや、長く開かなかったときに、作品が消えることがあります。大切な作品は、ファイルにも残してください。</p><div class="row"><button type="button" class="b sm" data-native data-a="wbackup" ${S.list?.length?'':'disabled'}>すべての作品を一つのファイルに保存</button></div>
+  <h3>読み込む・控えから戻す</h3><p class="s">この工房で保存したJSONを読み込みます。いまある作品には上書きしません。</p><div class="row"><button type="button" class="b sm" data-a="flag" data-v="imp" aria-expanded="${imp}">${imp?'閉じる':'JSONを読み込む'}</button></div>
+  ${imp?`<div class="panel gap"><label class="l">ファイルを選ぶ<input type="file" id="impfile" accept=".json,application/json,text/plain" data-b="impfile"></label><label class="l">または、JSONの全文を貼り付ける<textarea id="imptext" spellcheck="false"></textarea></label><div class="row gap"><button type="button" class="b sm" data-a="imptext">中身を確かめる</button></div></div>`:''}
+  <section class="reset"><h3>いまの世界を白紙に戻す</h3><p class="s">「${esc(title(S.w))}」に入力した内容を、すべて消します。作品は増えません。ほかの作品には影響しません。</p><div class="row"><button type="button" class="b sm" data-a="wreset" ${has?'':'disabled'}>入力をすべてリセット</button></div>${has?'':'<p class="s">いまの世界には、まだ何も入力していません。</p>'}</section>`;
 }
 let got=null,gone=null;
 export const worksActions=({render,toast,modal,goTo,home,dlg,$})=>{
@@ -40,8 +41,13 @@ export const worksActions=({render,toast,modal,goTo,home,dlg,$})=>{
       wname(t){const w=by(t.dataset.v);modal(`<h2 id="dlgt">作品名を変える</h2><p class="s">一覧とファイル名に使う名前です。世界の名前とは別に付けられます。空にすると、世界の名前を使います。</p><label class="l">作品名<input id="wn" maxlength="80" value="${esc(w.meta?.title)}" placeholder="${esc(worldName(w))}"></label>`,`<button type="button" class="b p" data-a="wname2" data-v="${esc(w.id)}">変える</button>`);},
       async wname2(t){const id=t.dataset.v,v=$('#wn').value.trim();dlg.close();if(id===S.w.id)change(w=>{w.meta.title=v;});else{const w=await S.store.load(id);w.meta={...w.meta,title:v};await putBack(w);}await reload();toast('作品名を変えました');},
       async wcopy(t){await flush();const w=by(t.dataset.v),n=duplicate(migrate(structuredClone(w)));await S.store.add(n);await reload();toast(`「${title(n)}」を作りました`);},
-      wsave(t){const w=by(t.dataset.v);saveFile(fileName(title(w),'再編集用','json',new Date()),'application/json',toJSON(w));toast('JSONを保存します');},
+      wsave(t){const w=t.dataset.v===S.w.id?S.w:by(t.dataset.v);saveFile(fileName(title(w),'再編集用','json',new Date()),'application/json',toJSON(w));toast('JSONを保存します');},
       wbackup(){saveFile(fileName('世界観設計工房','全作品の控え','json',new Date()),'application/json',toBackup(all()));toast(`${all().length}作品の控えを保存します`);},
+      async wjson(){const t=toJSON(S.w),ok=await copyText(t);toast(ok?`JSONを全文コピーしました（${[...t].length.toLocaleString()}字）`:'コピーできませんでした。「JSONで保存」を使ってください');},
+      // 開いている作品の中身だけを消す。保存されている、ほかの作品には触れない
+      wreset(){const w=S.w,n=w.settings.length+Object.values(w.entities).reduce((a,e)=>a+Object.keys(e.fields).length,0),e=Object.keys(w.entities).length;
+        modal(`<h2 id="dlgt">「${esc(title(w))}」の入力をすべて消す</h2><p>設定${n}件、登録${e}件、基本で選んだこと、点検での対応が消えて、白紙に戻ります。</p><ul><li>${w.meta.title?`作品名「${esc(w.meta.title)}」と`:''}設計方法の選択は残ります。</li><li>ほかの作品は、そのままです。</li><li>直後なら「元に戻す」で取り消せます。画面を閉じたり、別の作品を開いたりすると、戻せません。</li></ul><div class="row"><button type="button" class="b sm" data-native data-a="wsave" data-v="${esc(w.id)}">先にJSONで保存する</button></div>`,`<button type="button" class="b p" data-a="wreset2" data-v="${esc(w.id)}">すべて消す</button>`);},
+      async wreset2(t){dlg.close();if(t.dataset.v!==S.w.id)return;clearView();change(resetWorld);await reload();toast('入力をすべて消しました',true);},
       wdel(t){const w=by(t.dataset.v);modal(`<h2 id="dlgt">「${esc(title(w))}」を削除する</h2><p>この作品の設定と登録が、すべて消えます。直後なら取り消せますが、画面を閉じると戻せません。</p><div class="row"><button type="button" class="b sm" data-native data-a="wsave" data-v="${esc(w.id)}">先にJSONで保存する</button></div>`,`<button type="button" class="b p" data-a="wdel2" data-v="${esc(w.id)}">削除する</button>`);},
       async wdel2(t){const id=t.dataset.v,cur=id===S.w.id;dlg.close();await halt();gone={w:await S.store.load(id)||structuredClone(S.w),cur};await S.store.remove(id);S.more.delete('wk:'+id);await loadList0();
         if(cur){const n=all().find(readable);await open(n?migrate(structuredClone(n)):newWorld(),{fresh:!n});}await reload();toast(`「${title(gone.w)}」を削除しました`,'undel');},
