@@ -38,7 +38,7 @@ export function easy(){
   ${q('主な種族','押したものを「登録」に加えます。もう一度押すと外れます。',species())}
   ${q('魔法・特殊能力','どんな力があり、どのくらい広まっているか。',`${real&&!none?'<p class="s">現実準拠だけを選んでいるので、力の候補は出していません。入れたいときは、ジャンルを足すか、自由に書いてください。</p>':`<h4>力の種類</h4><div class="chips">${D.specials.filter(x=>on('sc')||SPECIALS.includes(x)||s.specials.includes(x)).map(x=>chip('setup',x,x,s.specials.includes(x),'data-k2="specials"')).join('')}</div><div class="row gap">${flag('sc',`ほかの候補も見る（${D.specials.filter(x=>!SPECIALS.includes(x)&&!s.specials.includes(x)).length}）`,'代表的な候補だけ見る')}</div><h4>広まり方</h4>`}${box('magic.exists',(f,r)=>picks(f,r,chip('eznone','x','この世界には無い',none))+(none?'':free(r,'例：歌える人だけが使える')))}`)}
   ${q('世界の雰囲気','暮らしている人が感じている、時代の空気。',box('foundation.tone',(f,r)=>picks(f,r)+free(r,'例：祭りの前の夜のような')))}
-  <section class="ez"><h3>できている設定資料</h3><div id="ezout">${outHTML()}</div></section>
+  <section class="ez"><h3>できている設定資料</h3><div id="ezout">${outHTML()}</div><div class="row gap"><a class="b p" href="#export">書き出す</a></div></section>
   <section class="ez"><h3>もっと決めたくなったら</h3><p class="s">ここで決めたことは、海図の島になっています。島でも海でも、押すと細かく決められます。</p><div id="ezmap">${atlas()}</div><div class="row"><button type="button" class="b" data-a="method" data-v="free">じっくり設計で続ける</button><button type="button" class="b" data-a="method" data-v="full">詳細設計で続ける</button></div></section>`;
 }
 const fitsAny=f=>f.options.some(o=>fits(f,o,S.w.setup));

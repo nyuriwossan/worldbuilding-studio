@@ -60,6 +60,9 @@ const FN={
   },
 };
 const types=c=>c.op==='fn'&&c.type?[c.type]:Array.isArray(c.of)?c.of.flatMap(types):c.of?types(c.of):[];
+// 判定のもとになった登録
+const every=c=>[...(c.type&&(c.op==='fn'||c.op==='entities')?[c.type]:[]),...(Array.isArray(c.of)?c.of:c.of?[c.of]:[]).flatMap(every)];
+const kin=(c,v,ctx)=>{const t=every(c);return t.length?v.live.filter(e=>t.includes(e.type)&&(!('era'in ctx)||here(v,e,ctx))).map(e=>e.id):[];};
 export function check(w,rules){
   const v=makeView(w),out=[],eras=[null,...v.live.filter(e=>e.type==='era').map(e=>e.id)],scopes=v.live.filter(e=>SCOPE_TYPES.includes(e.type));
   const placed=(c,id)=>{const t=types(c);return v.live.some(e=>t.includes(e.type)&&(e.scope||[]).includes(id));},dated=(c,era)=>{const t=types(c);return v.live.some(e=>t.includes(e.type)&&(e.era||[]).includes(era));};
@@ -75,7 +78,7 @@ export function check(w,rules){
         // Aは同じ範囲で明示した値どうしに限る。引き継いだ値が混ざれば確認に下げる
         inherited=!!ctx.entity&&seen.some(u=>u.scope!==ctx.entity)||!!ctx.era&&seen.some(u=>u.era!==ctx.era);if(level==='A'&&inherited)level='B';
       }
-      out.push({key:[r.id,ctx.entity||'',ctx.era||''].join('@'),rule:r.id,level,inherited,entity:ctx.entity||null,era:ctx.era||null,used:seen,detail:res?.detail||''});
+      out.push({key:[r.id,ctx.entity||'',ctx.era||''].join('@'),rule:r.id,level,inherited,entity:ctx.entity||null,era:ctx.era||null,used:seen,detail:res?.detail||'',ents:kin(r.when,v,ctx)});
     }
   }
   return out;

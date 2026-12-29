@@ -8,6 +8,8 @@ export function newWorld(title=''){
   return{format:FORMAT,schemaVersion:SCHEMA_VERSION,dictionaryVersion:'',id:uid('w'),rev:0,meta:{title,memo:'',createdAt:now(),updatedAt:now()},
     setup:{modes:[],era:[],tech:[],specials:[],scale:'',density:1,method:'',note:''},settings:[],entities:{},marks:{},outputs:[],ext:{}};
 }
+// 何も書いていない作品。別の作品へ移るときに、一覧へ残さない
+export const isUntouched=w=>!w.settings.length&&!Object.keys(w.entities).length&&!w.meta.title&&!w.meta.memo&&!w.setup.note.trim()&&!w.setup.scale&&[w.setup.modes,w.setup.era,w.setup.tech,w.setup.specials].every(a=>!a.length);
 export const isBlankRow=r=>!r||!Object.values(r).some(v=>v&&typeof v==='object'?Object.values(v).some(x=>x!==''&&x!=null):v!==''&&v!=null);
 export const filledRows=r=>(r?.rows||[]).filter(x=>!isBlankRow(x));
 export const hasValue=r=>!!r&&(r.picks?.length>0||!!r.free?.trim()||!!r.text?.trim()||typeof r.num==='number'||filledRows(r).length>0);

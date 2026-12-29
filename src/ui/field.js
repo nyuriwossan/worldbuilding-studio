@@ -90,7 +90,3 @@ export function derive(f,c){
     return`<div class="panel"><b>速さ比べ</b>${Object.entries(g.groups).map(([u,l])=>`<p class="s">${u}</p><table>${l.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.num.toLocaleString()}${u}</td></tr>`).join('')}</table>`).join('')}${g.unknown.length?`<p class="s">比べられないもの：${g.unknown.map(x=>esc(x.name+'（'+x.why+'）')).join('、')}</p>`:''}${Object.keys(g.groups).length>1?'<p class="s">時速と日速は、一日に何時間進むかが分からないため、並べて比べません。</p>':''}</div>`;}
   return'';
 }
-export function sheetValue(f,r){ // まとめ用。表は行ごとに
-  if(r.state==='set'&&r.rows&&filledRows(r).length)return`<ul>${filledRows(r).map(x=>{const t=rowText(S.w,f,x);return`<li>${t.map(([c,v],i)=>i?`<small>${esc(c.label)}</small> ${esc(v)}`:`<b>${esc(v)}</b>`).join('／')}</li>`;}).join('')}</ul>`;
-  return esc(valueText(S.w,S.dict,f,r)).replace(/\n/g,'<br>');
-}

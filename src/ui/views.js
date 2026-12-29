@@ -1,13 +1,15 @@
 import {S} from './state.js';
 import {TYPES,HOME,SCOPE_TYPES,PARENTS,fits,methodOf,depthOf} from '../core/dict.js';
-import {getRec,isActive,ofType,scopeList,parentChoices,linksOf,references,hasValue} from '../core/model.js';
-import {esc,fieldHTML,sheetValue} from './field.js';
+import {getRec,isActive,ofType,scopeList,parentChoices,linksOf,hasValue} from '../core/model.js';
+import {buildDoc,worldName,workTitle} from '../core/document.js';
+import {APP_VERSION} from '../core/version.js';
+import {esc,fieldHTML} from './field.js';
 const cats=()=>S.dict.cats,byId=id=>cats().find(c=>c.id===id);
 const catName=f=>S.dict.catOf.get(f.id).label;
 // 使っている項目の数。海図の陸の大きさにだけ使い、目標や割合としては見せない
 export function usedCount(c){let n=S.w.settings.filter(s=>S.dict.catOf.get(s.field)?.id===c.id).length;for(const e of Object.values(S.w.entities)){if(HOME[e.type]===c.id)n++;n+=Object.keys(e.fields).filter(k=>S.dict.catOf.get(k)?.id===c.id).length;}return n;}
 export function side(cur){return cats().map(c=>`<a href="#c-${c.id}" ${cur===c.id?'aria-current="page"':''} class="${usedCount(c)?'on':''}"><i>${c.no}</i><b>${c.label}</b></a>`).join('');}
-const title=()=>S.w.settings.find(s=>s.field==='foundation.name'&&!s.scope&&!s.era&&isActive(s))?.text?.trim()||'';
+const title=()=>worldName(S.w);
 const sel=(l,cur)=>l.map(([v,t])=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(t)}</option>`).join('');
 /* ---------- 設計方法 ---------- */
 // 見せ方の切り替え。決めたことは、どの方法でも同じものを見ている
@@ -61,7 +63,8 @@ export function base(){
   <h3>世界の規模</h3><div class="row">${D.scales.map(x=>c(x.label,s.scale===x.id,'scale',x.id)).join('')}</div>
   ${methodOf(s)==='free'?`<h3>設計密度</h3><p class="s">じっくり設計で、最初に見せる項目の多さです。どれを選んでも、必ず書く項目はありません。</p><div class="op">${D.densities.map(x=>`<button type="button" data-a="setup" data-k2="density" data-v="${x.n}" data-fk="sud${x.n}" aria-pressed="${s.density===x.n}"><b>${x.label}</b><span class="s">${x.desc}</span></button>`).join('')}</div>`:''}
   <h3>プリセットを重ねる</h3><p class="s">出発点の提案です。入れる前に中身を確かめられ、すでに決めたこととぶつかるときは一つずつ選べます。いくつ重ねても構いません。</p><div class="op">${S.dict.presets.map(p=>`<button type="button" data-a="preset" data-v="${p.id}"><b>${esc(p.label)}</b><span class="s">${esc(p.desc)}</span></button>`).join('')}</div>
-  <h3>作品</h3><p class="s">自動でこのブラウザの中に保存します。ファイルへの書き出しとバックアップは、次の段階で加えます。</p><div class="row"><button type="button" class="b sm" data-a="newworld">新しい世界を始める</button><button type="button" class="b sm" data-a="opensample">見本を開く</button><button type="button" class="b sm" data-a="switch">保存してある世界を開く</button></div>`;
+  <h3>作品</h3><p class="s">いま開いているのは「${esc(workTitle(S.w))}」です。自動で、このブラウザの中に保存します。</p><div class="row"><a class="b sm" href="#works">作品の一覧と控え</a><button type="button" class="b sm" data-a="newworld">新しい世界を始める</button><button type="button" class="b sm" data-a="opensample">見本を開く</button></div>
+  <p class="s" style="margin-top:32px">世界観設計工房 ${APP_VERSION}（辞書 ${S.dict.version}）。書いた内容を、外部へ送ることはありません。</p>`;
 }
 /* ---------- 登録 ---------- */
 const WHY={nation:'国',place:'街・村・地方・大きな施設',culture:'国境や種族と重ならなくても構いません',species:'文化圏とは別のものです。後で結びつけられます',faith:'',organization:'',ability:'魔法や異能の流派',currency:'物価や賃金の計算に使います',transport:'',comm:'',facility:'宿、学校、神殿など',festival:'',era:'設定を時代ごとに変えられるようになります',event:''};
@@ -72,7 +75,7 @@ export function entry(id){
   const show=f=>getRec(S.w,f,x)||f.density<=d||more,deep=(S.dict.byEntity[T]||[]).filter(f=>!getRec(S.w,f,x)&&f.density>d).length;
   return`<p class="s"><a href="#entries">登録</a> ＞ ${TYPES[T]}</p><h2>${esc(e.name)}</h2>${isActive(e)?'':'<p class="panel">この登録は一時的に外してあります。資料にも判定にも出ません。書いた内容は残っています。</p>'}
   <label class="l">名前<input data-b="ename" data-fk="ename" value="${esc(e.name)}"></label><p class="s">${esc(nf.question)}</p><div class="row"><button type="button" class="b sm q" data-a="names" data-v="${nf.naming}" data-e="${id}">名前の候補を見る</button><button type="button" class="b sm q" data-a="lottery" data-v="e:${id}">この登録を引く</button></div>
-  ${par&&(pc.length||e.parent)?`<label class="l">${T==='organization'||T==='faith'?'上位の'+TYPES[T]:'含まれる国・地域'}<select data-b="parent" data-fk="parent"><option value="">なし</option>${sel(pc.map(y=>[y.id,TYPES[y.type]+'：'+y.name]),e.parent)}</select></label>`:''}
+  ${par&&(pc.length||e.parent)?`<label class="l">${T==='organization'||T==='faith'?'上位の'+TYPES[T]:'含まれる国・地域'}<select data-b="parent" data-fk="parent"><option value="">なし</option>${e.parent&&!pc.some(y=>y.id===e.parent)?`<option value="${esc(e.parent)}" selected>${esc(S.w.entities[e.parent]?.name||'見つからない登録')}（選び直してください）</option>`:''}${sel(pc.map(y=>[y.id,TYPES[y.type]+'：'+y.name]),e.parent)}</select></label>`:''}
   ${scope?`<div class="panel gap"><b>「${esc(e.name)}」だけの暮らしや制度</b><p class="s">世界共通と違うところだけを決めます。書かなければ、上位の設定を引き継ぎます。</p>${here.length?`<p class="s">いま違うところ：${here.map(s=>esc(S.dict.fields.get(s.field)?.label||s.field)).join('、')}</p>`:''}<div class="row"><button type="button" class="b sm" data-a="there" data-v="${id}">違いを決める</button></div></div>`
    :T==='era'?`<div class="panel gap"><b>この時代だけの設定</b><p class="s">${here.length?'いま違うところ：'+here.map(s=>esc(S.dict.fields.get(s.field)?.label||s.field)).join('、'):'カテゴリの画面で「いつの話か」に選ぶと、この時代だけの設定にできます。'}</p><div class="row"><button type="button" class="b sm" data-a="there" data-v="${id}">この時代の設定を決める</button></div></div>`
    :`${scopeList(S.w).length?`<h4>使われる場所・人々</h4><p class="s">選ばなければ、世界共通です。</p><div class="row">${scopeList(S.w).map(y=>`<button type="button" class="b sm q" data-a="escope" data-v="${y.id}" data-fk="es${y.id}" aria-pressed="${e.scope.includes(y.id)}">${esc(y.name)}</button>`).join('')}</div>`:''}`}
@@ -90,30 +93,12 @@ function template(e){
   return`<label class="l">よくある種族の特徴を、候補として見る<select data-b="tpl" data-fk="tpl"><option value="">見ない</option>${sel(L.map(s=>[s.id,s.label]),e.template)}</select></label>${t?`<div class="panel sug"><p>${esc(t.desc)}</p>${rows.length?`<p class="s">押したものだけが設定になります。文化・信仰・性格・仕事は、種族からは決めません。</p><div class="row">${rows.map(x=>`<button type="button" class="b sm q" data-a="sug" data-v="${x.o||''}" data-f="${x.f.id}" data-t="${esc(x.o?'':x.t)}">${esc(x.f.label)}：${esc(x.t)}</button>`).join('')}</div>`:''}<p class="s">考えたいこと：${esc(t.ask)}</p></div>`:''}`;
 }
 /* ---------- まとめ ---------- */
-// 基本で選んだこと。作者が選んだ値だけを載せる
-function setupRows(){
-  const s=S.w.setup,D=S.dict.setup,lv=a=>a.filter(v=>v!=='free').map(v=>D.levels.find(l=>l.n===v)?.label||D.levelSpecial.find(l=>l.id===v)?.label).join('、'),same=s.era.length===s.tech.length&&s.era.every(v=>s.tech.includes(v));
-  return[['ジャンル',D.modes.filter(x=>s.modes.includes(x.id)).map(x=>x.label).join('、')],...(same?[['文明水準',lv(s.era)]]:[['時代の雰囲気',lv(s.era)],['技術水準',lv(s.tech)]]),['舞台の広さ',s.scale&&s.scale!=='free'?D.scales.find(x=>x.id===s.scale)?.label:''],['特殊な要素',s.specials.join('、')],['補足',s.note.trim()]].filter(x=>x[1]);
+const docOf=()=>buildDoc(S.w,S.dict);
+export const hasSheet=()=>!docOf().empty;
+const rowHTML=r=>`<dt>${esc(r.label)}</dt><dd>${esc(r.text).replace(/\n/g,'<br>')}${r.rows.length?`<ul>${r.rows.map(x=>`<li>${x.map(([l,v],i)=>i?`<small>${esc(l)}</small> ${esc(v)}`:`<b>${esc(v)}</b>`).join('／')}</li>`).join('')}</ul>`:''}</dd>`;
+const dl=l=>l.length?`<dl>${l.map(rowHTML).join('')}</dl>`:'';
+export function sheet(d=docOf()){
+  if(d.empty)return`<h2>まとめ</h2><p class="empty">まだ何も決めていません。名前とひとことだけでも、ここに資料ができます。</p><p><a class="b" href="#map">海図へ</a></p>`;
+  return`<article class="sheet"><p class="s">設定資料</p><h2>${esc(d.title)}</h2>${d.lead?`<p class="lead">${esc(d.lead).replace(/\n/g,'<br>')}</p>`:''}${dl(d.head.map(([a,b])=>({label:a,text:b,rows:[]})))}${d.sections.map(s=>`<section><h3><a href="#c-${s.id}">${s.label}</a></h3>${s.groups.map(g=>(g.title?`<h4>${esc(g.title)}</h4>`:'')+dl(g.rows)).join('')}</section>`).join('')}${d.todo.length?`<section><h3>まだ決めていないこと</h3><p>${d.todo.map(x=>esc([x.where,x.label].filter(Boolean).join('：'))).join('、')}</p></section>`:''}</article>`;
 }
-export const hasSheet=()=>setupRows().length>0||S.w.settings.some(s=>isActive(s))||Object.values(S.w.entities).some(isActive);
-export function sheet(){
-  const live=e=>!e||isActive(S.w.entities[e]),D=S.dict,con=D.fields.get('foundation.concept'),t=title(),cr=getRec(S.w,con,{}),o=[];
-  const line=(f,r)=>{if(!f)return'';if(r.use==='parked'||r.state==='set'&&r.use!=='blocked'&&!hasValue(r))return'';return`<dt>${esc(f.label)}</dt><dd>${r.use==='blocked'?'適用しない（上位の設定を使わない）':sheetValue(f,r)+(r.merge==='add'?' <small>（上位の設定に加えて）</small>':'')}</dd>`;};
-  const dl=l=>l.join('')?`<dl>${l.join('')}</dl>`:'';
-  for(const c of D.cats){
-    const fs=c.subs.flatMap(s=>s.fields),b=[],set=(sc,er)=>fs.filter(f=>!f.entity&&!(!sc&&!er&&['foundation.name','foundation.concept'].includes(f.id))).map(f=>{const r=getRec(S.w,f,{scope:sc,era:er});return r?line(f,r):'';});
-    b.push(dl(set(null,null)));
-    const pairs=[...new Set(S.w.settings.filter(s=>(s.scope||s.era)&&D.catOf.get(s.field)===c&&live(s.scope)&&live(s.era)).map(s=>(s.scope||'')+'~'+(s.era||'')))];
-    for(const p of pairs){const[sc,er]=p.split('~');const x=dl(set(sc||null,er||null));if(x)b.push(`<h4>${[sc&&S.w.entities[sc]?.name,er&&S.w.entities[er]?.name].filter(Boolean).map(esc).join('・')}では</h4>${x}`);}
-    const names={};for(const e of Object.values(S.w.entities)){if(HOME[e.type]!==c.id||!isActive(e))continue;const n=i=>esc(S.w.entities[i]?.name),ln=linksOf(S.w,e.id).filter(l=>isActive(S.w.entities[l.id]));
-      const x=dl([e.parent&&live(e.parent)?`<dt>${e.type==='organization'||e.type==='faith'?'上位':'含まれる場所'}</dt><dd>${n(e.parent)}</dd>`:'',e.scope.filter(live).length?`<dt>使われる場所・人々</dt><dd>${e.scope.filter(live).map(n).join('、')}</dd>`:'',e.era.filter(live).length?`<dt>時代</dt><dd>${e.era.filter(live).map(n).join('、')}</dd>`:'',...(D.byEntity[e.type]||[]).map(f=>e.fields[f.id]?line(f,e.fields[f.id]):''),ln.length?`<dt>つながり</dt><dd>${ln.map(l=>n(l.id)+(l.kind?`（${esc(l.kind)}）`:'')).join('、')}</dd>`:'']);if(x)b.push(`<h4>${TYPES[e.type]}：${esc(e.name)}</h4>${x}`);else(names[e.type]??=[]).push(esc(e.name));}
-    // 名前だけの登録は、一行にまとめる
-    b.push(dl(Object.entries(names).map(([k,l])=>`<dt>${TYPES[k]}</dt><dd>${l.join('、')}</dd>`)));
-    const h=b.join('');if(h)o.push(`<section><h3><a href="#c-${c.id}">${c.label}</a></h3>${h}</section>`);
-  }
-  const lead=cr&&isActive(cr)?valueLead(con,cr):'';
-  const head=setupRows();if(!o.length&&!t&&!lead&&!head.length)return`<h2>まとめ</h2><p class="empty">まだ何も決めていません。名前とひとことだけでも、ここに資料ができます。</p><p><a class="b" href="#map">海図へ</a></p>`;
-  return`<article class="sheet"><p class="s">設定資料</p><h2>${esc(t||'まだ名前のない世界')}</h2>${lead?`<p class="lead">${lead}</p>`:''}${dl(head.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`))}${o.join('')}</article><p class="s gap">載るのは、選んだ名前と、書いた内容だけです。候補の意味やヒントは載りません。文章としての書き出しは、次の段階で加えます。</p>`;
-}
-const valueLead=(f,r)=>r.state==='set'||r.state==='undecided'?sheetValue(f,r):'';
-export {references};
+export const sheetPage=()=>{const d=docOf();return d.empty?sheet(d):`<div class="row acts"><a class="b p" href="#export">書き出す</a><a class="b" href="#check">点検する</a></div>${sheet(d)}<p class="s gap">載るのは、選んだ名前と、書いた内容だけです。候補の意味やヒントは載りません。</p>`;};
