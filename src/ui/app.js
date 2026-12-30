@@ -119,6 +119,7 @@ const A={
   /* 作品 */
   async newworld(){const kept=await open(newWorld(),{fresh:true});goTo('map');toast('新しい世界を始めました'+(kept?'。前の世界も残っています':''));},
   async opensample(){try{const w=migrate(await(await fetch('samples/mist.world.json')).json());w.id=uid('w');const kept=await open(w,{fresh:true});goTo('map');toast('見本を開きました'+(kept?'。前の世界も残っています':''));}catch{toast('見本を読み込めませんでした');}},
+  homeseen(){try{localStorage.setItem(HOME_SEEN,'1');}catch{}$('#homenote')?.remove();main.focus({preventScroll:true});toast('「使い方と注意」で、いつでも読めます');},
   async overwrite(){await overwrite();$('#notice').innerHTML='';},reload(){location.reload();},
   /* プリセット */
   preset(t){const p=S.dict.presets.find(x=>x.id===t.dataset.v);pl=plan(S.w,S.dict,p);const lab=a=>a.map(x=>S.dict.options.get(x).label).join('、'),SL={modes:'世界の基盤',era:'時代の雰囲気',tech:'技術水準',scale:'世界の規模'},D=S.dict.setup,st=(k,v)=>[].concat(v).map(x=>k==='modes'?D.modes.find(m=>m.id===x)?.label:k==='scale'?D.scales.find(m=>m.id===x)?.label:D.levels.find(m=>m.n===x)?.label||D.levelSpecial.find(m=>m.id===x)?.label).join('、');
@@ -142,6 +143,8 @@ const A={
   sample2(){const s=S.dict.priceSamples.samples[+$('#smk').value],g=toNum($('#smw').value),[cur,unit]=($('#smc')?.value||'|').split('|');if(!(g>0)){toast('賃金は、0より大きい数で書いてください');return;}const r2=n=>n*g/s.wage>=10?Math.round(n*g/s.wage):+(n*g/s.wage).toPrecision(2);
     change(w=>{const r=ensureRec(w,sm.f,sm.x);r.state='set';r.rows=[...(r.rows||[]).filter(x=>!isBlankRow(x)),...s.items.map(([item,n])=>({item,price:{n:r2(n),cur,unit},note:'創作の参考例'}))];});dlg.close();toast(`${s.items.length}行を足しました`,true);},
 };
+// ホーム画面の注意を閉じたかどうか。作品の保存領域とは別に置くので、作品の切り替え・削除・リセットでは変わらない
+const HOME_SEEN='worldbuildingStudio.homeNoteClosed',homeSeen=()=>{try{return localStorage.getItem(HOME_SEEN)==='1';}catch{return false;}};
 const WK=worksActions({render,toast,modal,goTo,home,dlg,$});Object.assign(A,outActions({render,toast}),checkActions({toast}),WK.A);
 main.addEventListener('change',e=>{if(e.target.id==='impfile')WK.file(e.target);});
 let pl,lot,nm,sm;
@@ -194,7 +197,7 @@ addEventListener('pagehide',flush);document.addEventListener('visibilitychange',
   try{const n=await adopt(S.store,dbName('dev'));if(n)note.push(`これまでの検証版で作った${n}作品を引き継ぎました。`);}catch{}
   try{const r=await restore(S.store);if(r.world){S.w=r.world;S.rev=r.world.rev;}else S.w=newWorld();if(r.unreadable)note.push(`「${r.unreadable.title}」を開けませんでした。${r.unreadable.why}。消さずに残し、新しい世界を開いています。`);}catch{S.w=newWorld();note.push('保存してある作品を読み込めませんでした。元のデータには触れていません。');}
   // iPhoneのホーム画面から「Webアプリ」として開くと、保存場所がSafariと別になる。作品が消えたように見えるので知らせる
-  if(navigator.standalone===true&&!hasInput(S.w))note.push('ホーム画面から開いたときの保存場所は、Safariとは別です。Safariで作った作品は、消えていません。使いたいときは、Safariの「データ」でJSONを保存し、ここの「データ」で読み込んでください。');
-  if(note.length)$('#notice').innerHTML=`<div class="w">${note.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
+  const home=navigator.standalone===true&&!hasInput(S.w)&&!homeSeen();
+  $('#notice').innerHTML=(note.length?`<div class="w">${note.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:'')+(home?`<div class="w shut" id="homenote" role="note"><p>ホーム画面から開いたときの保存場所は、Safariとは別です。Safariで作った作品は、消えていません。使いたいときは、Safariの「データ」でJSONを保存し、ここの「データ」で読み込んでください。</p><button type="button" class="x" data-a="homeseen" aria-label="この注意を閉じる">×</button></div>`:'');
   status(S.store.kind==='memory'?'この画面を閉じると消えます':'自動で保存します');render();window.__booted=true;if(onData())works();matchMedia('(min-width:700px)').addEventListener('change',render);
 })();

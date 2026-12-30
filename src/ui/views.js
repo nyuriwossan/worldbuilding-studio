@@ -64,7 +64,7 @@ export function base(){
   ${methodOf(s)==='free'?`<h3>設計密度</h3><p class="s">じっくり設計で、最初に見せる項目の多さです。どれを選んでも、必ず書く項目はありません。</p><div class="op">${D.densities.map(x=>`<button type="button" data-a="setup" data-k2="density" data-v="${x.n}" data-fk="sud${x.n}" aria-pressed="${s.density===x.n}"><b>${x.label}</b><span class="s">${x.desc}</span></button>`).join('')}</div>`:''}
   <h3>プリセットを重ねる</h3><p class="s">出発点の提案です。入れる前に中身を確かめられ、すでに決めたこととぶつかるときは一つずつ選べます。いくつ重ねても構いません。</p><div class="op">${S.dict.presets.map(p=>`<button type="button" data-a="preset" data-v="${p.id}"><b>${esc(p.label)}</b><span class="s">${esc(p.desc)}</span></button>`).join('')}</div>
   <h3>作品</h3><p class="s">いま開いているのは「${esc(workTitle(S.w))}」です。切り替えや控えは、「データ」にまとめてあります。</p><div class="row"><a class="b sm" href="#data">データを開く</a><button type="button" class="b sm" data-a="opensample">見本を開く</button></div>
-  <p class="s" style="margin-top:32px">世界観設計工房 ${APP_VERSION}（辞書 ${S.dict.version}）。書いた内容を、外部へ送ることはありません。<a href="#help">使い方と注意</a></p>`;
+  <p class="s" style="margin-top:32px">世界観設計工房 ${APP_VERSION}（辞書 ${S.dict.version}）。書いた内容を、外部へ送ることはありません。<a href="#help">使い方・注意・利用条件</a><br>制作：にゅりヲ</p>`;
 }
 /* ---------- 登録 ---------- */
 const WHY={nation:'国',place:'街・村・地方・大きな施設',culture:'国境や種族と重ならなくても構いません',species:'文化圏とは別のものです。後で結びつけられます',faith:'',organization:'',ability:'魔法や異能の流派',currency:'物価や賃金の計算に使います',transport:'',comm:'',facility:'宿、学校、神殿など',festival:'',era:'設定を時代ごとに変えられるようになります',event:''};
