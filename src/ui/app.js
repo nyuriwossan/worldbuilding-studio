@@ -1,6 +1,6 @@
 import {S,on,change,setMethod,back,forward,flush,status,open,overwrite} from './state.js';
 import {indexDict,TYPES,SCOPE_TYPES,HOME,depthOf} from '../core/dict.js';
-import {newWorld,migrate,getRec,ensureRec,dropRec,tidy,togglePick,setHandling,hasValue,isActive,addEntity,deleteEntity,references,toggleLink,ofType,uid,isBlankRow} from '../core/model.js';
+import {hasInput,newWorld,migrate,getRec,ensureRec,dropRec,tidy,togglePick,setHandling,hasValue,isActive,addEntity,deleteEntity,references,toggleLink,ofType,uid,isBlankRow} from '../core/model.js';
 import {targets,draw,applyDraw} from '../core/lottery.js';
 import {plan,applyPlan} from '../core/preset.js';
 import {pool,sample} from '../core/naming.js';
@@ -13,6 +13,7 @@ import * as V from './views.js';
 import {easy,outHTML} from './easy.js';
 import {exportPage,outRefresh,outNote,outActions} from './out.js';
 import {checkPage,checkActions,note as checkNote} from './check.js';
+import {helpPage} from './help.js';
 import {dataPage,worksActions,loadList} from './works.js';
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#dlg');
 /* ---------- 描画 ---------- */
@@ -26,9 +27,9 @@ function render(){
   const h=decodeURIComponent(location.hash.slice(1))||home(),fk=document.activeElement?.dataset?.fk,sc=[document.activeElement?.selectionStart,document.activeElement?.selectionEnd],y=scrollY,a=held?.isConnected&&main.contains(held)?held:null,aB=a?.closest('.f'),aK=a?.dataset.fk?['fk',a.dataset.fk]:aB?['k',aB.dataset.k]:null,aT=aK?topOf(aK[0]==='fk'?a:aB):null;
   if(S.scope&&!S.w.entities[S.scope])S.scope=null;if(S.era&&!S.w.entities[S.era])S.era=null;
   const c=h.startsWith('c-')?h.slice(2):null,e=h.startsWith('e-')?h.slice(2):null;
-  main.innerHTML=c?V.category(c):e?V.entry(e):({map:V.map,easy,base:V.base,entries:V.entries,sheet:V.sheetPage,export:exportPage,check:checkPage,data:dataPage,works:dataPage}[h]||V.map)();
+  main.innerHTML=c?V.category(c):e?V.entry(e):({map:V.map,easy,base:V.base,entries:V.entries,sheet:V.sheetPage,export:exportPage,check:checkPage,data:dataPage,works:dataPage,help:helpPage}[h]||V.map)();
   $('#side').innerHTML=V.side(c||(e&&S.w.entities[e]?HOME[S.w.entities[e].type]:null));
-  const ez=S.w.setup.method==='easy',tab=c?'map':e?'entries':{export:'sheet',check:'sheet',works:'data'}[h]||h;$('.dock').innerHTML=(ez?[['easy','かんたん'],['map','海図'],['base','基本'],['sheet','まとめ'],['data','データ']]:[['map','海図'],['base','基本'],['entries','登録'],['sheet','まとめ'],['data','データ']]).map(([v,l])=>`<a href="#${v}">${l}</a>`).join('');document.querySelectorAll('.dock a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const ez=S.w.setup.method==='easy',tab=c?'map':e?'entries':{export:'sheet',check:'sheet',works:'data',help:'base'}[h]||h;$('.dock').innerHTML=(ez?[['easy','かんたん'],['map','海図'],['base','基本'],['sheet','まとめ'],['data','データ']]:[['map','海図'],['base','基本'],['entries','登録'],['sheet','まとめ'],['data','データ']]).map(([v,l])=>`<a href="#${v}">${l}</a>`).join('');document.querySelectorAll('.dock a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#undo').disabled=!S.undo.length;$('#redo').disabled=!S.redo.length;
   if(fk&&!byTouch){const n=[...main.querySelectorAll('[data-fk]')].find(x=>x.dataset.fk===fk);if(n){n.focus({preventScroll:true});if(sc[0]!=null&&n.setSelectionRange)try{n.setSelectionRange(...sc);}catch{}}}
   scrollTo(0,y);if(aT!=null){const b=topOf(byData(...aK));if(b!=null&&Math.abs(b-aT)>=1)scrollBy(0,b-aT);}
@@ -192,6 +193,8 @@ addEventListener('pagehide',flush);document.addEventListener('visibilitychange',
   try{S.store=await openStore(dbName(document.querySelector('meta[name=wbs-channel]')?.content));}catch(e){S.store=memoryStore();note.push(`このブラウザでは保存できません（${e.message}）。この画面を閉じると、書いた内容は消えます。`);}
   try{const n=await adopt(S.store,dbName('dev'));if(n)note.push(`これまでの検証版で作った${n}作品を引き継ぎました。`);}catch{}
   try{const r=await restore(S.store);if(r.world){S.w=r.world;S.rev=r.world.rev;}else S.w=newWorld();if(r.unreadable)note.push(`「${r.unreadable.title}」を開けませんでした。${r.unreadable.why}。消さずに残し、新しい世界を開いています。`);}catch{S.w=newWorld();note.push('保存してある作品を読み込めませんでした。元のデータには触れていません。');}
+  // iPhoneのホーム画面から「Webアプリ」として開くと、保存場所がSafariと別になる。作品が消えたように見えるので知らせる
+  if(navigator.standalone===true&&!hasInput(S.w))note.push('ホーム画面から開いたときの保存場所は、Safariとは別です。Safariで作った作品は、消えていません。使いたいときは、Safariの「データ」でJSONを保存し、ここの「データ」で読み込んでください。');
   if(note.length)$('#notice').innerHTML=`<div class="w">${note.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
   status(S.store.kind==='memory'?'この画面を閉じると消えます':'自動で保存します');render();window.__booted=true;if(onData())works();matchMedia('(min-width:700px)').addEventListener('change',render);
 })();

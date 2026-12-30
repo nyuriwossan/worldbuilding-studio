@@ -92,7 +92,7 @@ async def main():
         await go('base'); await pg.locator('main [data-a=opensample]').click(); await pg.wait_for_timeout(500)
         for w in (320, 390, 1100):
             await pg.set_viewport_size({'width': w, 'height': 800}); bad = []
-            for h in ['easy', 'map', 'base', 'entries', 'sheet', 'export', 'check', 'data', 'e-sp2', 'e-cu1', 'e-tr1'] + ['c-' + x for x in ['foundation', 'nation', 'economy', 'transport', 'housing', 'calendar']]:
+            for h in ['easy', 'map', 'base', 'entries', 'sheet', 'export', 'check', 'data', 'help', 'e-sp2', 'e-cu1', 'e-tr1'] + ['c-' + x for x in ['foundation', 'nation', 'economy', 'transport', 'housing', 'calendar']]:
                 await go(h)
                 if h[:2] == 'c-' or h[:2] == 'e-': await pg.evaluate("()=>{for(let i=0;i<4;i++){const x=[...document.querySelectorAll('.fh[aria-expanded=false]')][0];if(x)x.click();}}")
                 o = await pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth"); s = await pg.evaluate("[...document.querySelectorAll('main button,main select,main input:not([type=radio],[type=checkbox]),.dock a')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43.5).length")

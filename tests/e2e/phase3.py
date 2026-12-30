@@ -87,6 +87,12 @@ async def main():
         # 検証版の保存領域からの引き継ぎ
         c3, g = await fresh(); await g.goto(U + 'README.md'); await g.evaluate("js=>new Promise(r=>{const q=indexedDB.open('worldbuildingStudio-dev',1);q.onupgradeneeded=()=>{q.result.createObjectStore('worlds',{keyPath:'id'});q.result.createObjectStore('meta',{keyPath:'key'})};q.onsuccess=()=>{const t=q.result.transaction(['worlds','meta'],'readwrite');t.objectStore('worlds').put({...JSON.parse(js),rev:4});t.objectStore('worlds').put({...JSON.parse(js),id:'w9',rev:2});t.objectStore('meta').put({key:'current',id:JSON.parse(js).id});t.oncomplete=()=>{q.result.close();r()}}})", js)
         await g.goto(U); await g.wait_for_selector('.atlas'); ok('これまでの検証版の作品を引き継ぐ', '2作品を引き継ぎました' in await T('#notice') and '霧の三国' in await T('main h2'), await T('#notice')); await go('data'); await g.wait_for_selector('.wk'); ok('引き継ぎは一度だけ', await L('.wk').count() == 2); await g.reload(); await g.wait_for_selector('.wk'); ok('開き直しても増えない', await L('.wk').count() == 2 and '引き継ぎ' not in await T('#notice')); await c3.close(); g = g1
+        # ホーム画面・使い方
+        await go('base'); await tap('#main a[href="#help"]'); t = await T(); ok('使い方・保存・ホーム画面・注意・出典がある', all(x in t for x in ['使い方', '作品の保存', 'ホーム画面に置く', 'Webアプリとして開く', '注意', '出典']) and await L('.dock [aria-current]').inner_text() == '基本', t[:200])
+        for standalone, made, want in [(True, False, True), (True, True, False), (False, False, False)]:
+            c4, g4 = await fresh(); await g4.add_init_script(f"Object.defineProperty(navigator,'standalone',{{value:{str(standalone).lower()}}})"); await g4.goto(U); await g4.wait_for_selector('.atlas')
+            if made: await g4.locator('[data-a=opensample]').tap(); await g4.wait_for_timeout(900); await g4.reload(); await g4.wait_for_selector('.atlas')
+            n = await g4.locator('#notice').inner_text(); ok(f'保存場所の知らせ：Webアプリ={standalone}・作品あり={made} → {"出す" if want else "出さない"}', ('Safariとは別' in n) == want, n); await c4.close()
         # 大きな作品
         big = json.loads(js); big['id'] = 'big'; big['meta']['title'] = '大きな世界'
         for i in range(120): big['entities'][f'p{i}'] = {'id': f'p{i}', 'type': 'place', 'name': f'街{i}', 'use': 'active', 'parent': None, 'links': [], 'scope': [], 'era': [], 'fields': {}, 'memo': ''}
