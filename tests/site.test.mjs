@@ -6,3 +6,4 @@ test('HTML：アイコンの参照先が実在し、公開先の下位フォル�
 test('Service Worker を登録しない。外部の部品を読み込まない',()=>{const src=fs.readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync('src/'+f,'utf8')).join('');assert.ok(!src.includes('serviceWorker'));assert.ok(!/<(script|link rel="stylesheet")[^>]*(src|href)="https?:/.test(html));});
 test('版の表記がそろっている',()=>{assert.equal(JSON.parse(fs.readFileSync('package.json')).version,APP_VERSION);assert.match(fs.readFileSync('CHANGELOG.md','utf8'),new RegExp('## '+APP_VERSION.replaceAll('.','\\.')));});
 test('制作者名と利用条件が画面にある',()=>{assert.match(html,/name="author" content="にゅりヲ"/);const h=fs.readFileSync('src/ui/help.js','utf8');for(const s of['制作：にゅりヲ','商用利用のどちらにも使えます','クレジットの表記はいりません','再配布は含みません'])assert.ok(h.includes(s),s);});
+test('正式版：検索を妨げる指定と、準備中の表記がない',()=>{assert.ok(!/noindex/.test(html));assert.ok(!/準備中/.test(fs.readFileSync('README.md','utf8')+fs.readFileSync('CHANGELOG.md','utf8')));});

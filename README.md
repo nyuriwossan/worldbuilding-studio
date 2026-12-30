@@ -4,7 +4,7 @@
 
 選択肢と自由記入で、オリジナルの世界観を設計する無料のWebツールです。登録・APIキーは不要で、書いた内容を外部に送りません。
 
-**https://nyuriwossan.github.io/worldbuilding-studio/** （v1.0.0 準備中）
+**https://nyuriwossan.github.io/worldbuilding-studio/** （v1.0.0）
 
 ## できること
 
